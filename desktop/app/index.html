@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5B3E9E">
+<title>美少女战士之豆豆打怪兽</title>
+<!-- 广东省中山市 1-6 年级人教版教材对齐 · 美少女战士之豆豆打怪兽 · 错题本 · 爱心游乐园 · WorkBuddy 资料库数据表在线同步 -->
+<style>
+:root{
+  --purple:#7B4FD8; --purple-d:#3B2368; --pink:#FF6FAE; --pink-l:#FFE4F0;
+  --gold:#FFC93C; --gold-l:#FFF4D6; --blue:#54B8F5; --blue-l:#DFF2FE;
+  --mint:#5FD69B; --mint-l:#DFF7EB; --red:#E8547A; --red-l:#FFE5EC;
+  --ink:#2F2450; --ink2:#7C7298; --line:#EDE5F6; --card:#fff;
+  --shadow:0 6px 20px rgba(90,55,150,.13); --shadow-lg:0 12px 34px rgba(90,55,150,.22);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#FAF6FF;
+  background-image:radial-gradient(circle at 10% 6%,#FFE4F0 0,transparent 30%),
+                   radial-gradient(circle at 90% 10%,#E5D9FF 0,transparent 28%),
+                   radial-gradient(circle at 85% 88%,#DFF2FE 0,transparent 30%),
+                   radial-gradient(circle at 8% 92%,#FFF4D6 0,transparent 28%);
+  background-attachment:fixed;
+  color:var(--ink);font-size:16px;min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;height:auto}
+.layout{display:flex;min-height:100vh}
+
+/* 侧边栏 */
+.sidebar{
+  width:244px;flex:0 0 244px;padding:18px 14px;
+  background:linear-gradient(165deg,#341E61 0%,#4C2B84 58%,#6A3AA3 100%);
+  color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;
+  box-shadow:4px 0 24px rgba(60,30,110,.18);
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.brand h1{font-size:18px;letter-spacing:.4px;line-height:1.25}
+.brand p{font-size:11px;color:#E3D5FF;margin-top:3px}
+.hero-mini{background:rgba(255,255,255,.12);border:1px solid rgba(255,214,110,.35);border-radius:20px;padding:12px;text-align:center;margin-bottom:14px}
+.hero-mini svg{display:block;margin:0 auto 6px}
+.hero-mini .lv{font-size:17px;font-weight:900;color:#FFD86B}
+.hero-mini .expbar{height:9px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:8px}
+.hero-mini .expfill{height:100%;background:linear-gradient(90deg,#FF6FAE,#FFD86B);border-radius:99px;transition:width .4s}
+.hero-mini .exptxt{font-size:11px;color:#E3D5FF;margin-top:5px}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav-item{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:16px;font-size:15px;font-weight:700;color:#EDE4FF;text-align:left;width:100%;transition:.18s}
+.nav-item:hover{background:rgba(255,255,255,.12)}
+.nav-item.on{background:linear-gradient(90deg,#FF6FAE,#FF9CC8);color:#fff;box-shadow:0 6px 16px rgba(255,111,174,.35)}
+.nav-dot{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.side-foot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:11px;color:#D9C9F7;line-height:1.7}
+.code-chip{display:inline-block;background:rgba(255,255,255,.14);border-radius:9px;padding:4px 9px;font-weight:800;color:#FFD86B;margin-top:5px}
+
+/* 主区 */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;background:rgba(250,246,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top-title{font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;background:#fff;box-shadow:var(--shadow)}
+.chip.star{color:#D68A00}.chip.lv{color:#7B4FD8}
+.sync-ok{background:var(--mint-l);color:#1E8A57}
+.sync-ing{background:var(--blue-l);color:#1A7DB8}
+.sync-off{background:#F1EDF5;color:#8C83A6}
+.content{padding:16px 20px 40px;max-width:1120px;width:100%;margin:0 auto}
+
+/* 今天要处理 */
+.today-card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow-lg);border:3px solid var(--pink-l);margin-bottom:18px}
+.today-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.today-head h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.today-date{font-size:12px;color:var(--ink2);font-weight:700}
+.today-list{display:flex;flex-direction:column;gap:9px}
+.task-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:#FBF8FE;border:2px solid var(--line)}
+.task-row.over{background:var(--red-l);border-color:#FFC2D2}
+.task-ic{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.task-main{flex:1;min-width:0}
+.task-title{font-size:15px;font-weight:800;display:block}
+.task-sub{font-size:12px;color:var(--ink2);display:block;margin-top:2px}
+.task-row.over .task-sub{color:var(--red);font-weight:800}
+.task-go{min-height:44px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:800;color:#fff;background:var(--pink);white-space:nowrap}
+.task-done{min-height:44px;padding:0 13px;border-radius:14px;font-size:13px;font-weight:800;background:var(--mint-l);color:#1E8A57;white-space:nowrap}
+
+/* 通用卡片 */
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;flex-wrap:wrap}
+.card-h h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.hint{font-size:12px;color:var(--ink2)}
+.view{display:none}.view.on{display:block}
+
+/* 按钮 */
+.btn{min-height:50px;padding:0 20px;border-radius:16px;font-size:16px;font-weight:800;background:var(--purple);color:#fff;box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.pink{background:linear-gradient(90deg,#FF6FAE,#FF94C4)}
+.btn.gold{background:linear-gradient(90deg,#FFB82E,#FFD86B);color:#5C3A00}
+.btn.blue{background:var(--blue)}.btn.mint{background:var(--mint)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{min-height:46px;padding:0 14px;font-size:14px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* 年级/学科选择 */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.sel-chip{min-width:52px;min-height:48px;padding:0 14px;border-radius:15px;background:#F6F1FC;border:2px solid var(--line);font-size:16px;font-weight:900;color:var(--ink2)}
+.sel-chip.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:var(--shadow)}
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sub-tab{min-height:46px;padding:0 16px;border-radius:14px;background:#F6F1FC;border:2px solid var(--line);font-size:15px;font-weight:800;color:var(--ink2)}
+.sub-tab.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.sub-tab.on.c-sy{background:var(--purple);border-color:var(--purple)}
+.sub-tab.on.c-sx{background:var(--blue);border-color:var(--blue)}
+.sub-tab.on.c-yy{background:var(--mint);border-color:var(--mint)}
+
+/* 关卡地图 */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lv-card{border:3px solid var(--line);border-radius:20px;padding:14px;text-align:left;background:#fff;transition:.15s;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.lv-card:active{transform:scale(.98)}
+.lv-card.open{border-color:#FFC2D2;background:linear-gradient(150deg,#fff,#FFF5F9)}
+.lv-card.clear{border-color:var(--mint);background:linear-gradient(150deg,#fff,#EEFBF4)}
+.lv-card.lock{opacity:.58}
+.lv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lv-no{font-size:12px;font-weight:900;color:#fff;background:var(--purple);border-radius:99px;padding:4px 10px}
+.lv-stars{font-size:14px;color:#E39A00;font-weight:900;letter-spacing:1px}
+.lv-unit{font-size:15px;font-weight:900;line-height:1.4;margin:8px 0 4px}
+.lv-book{font-size:11px;color:var(--ink2)}
+.lv-boss{font-size:12px;font-weight:800;color:var(--pink);margin-top:8px}
+
+/* 战斗场景 */
+.battle-arena{border-radius:24px;padding:18px;background:linear-gradient(160deg,#2E1B56,#563093 55%,#8A4DB8);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.battle-arena::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#FFE6A3 99%,transparent),radial-gradient(2px 2px at 78% 14%,#fff 99%,transparent),radial-gradient(2px 2px at 42% 8%,#FFD1E8 99%,transparent),radial-gradient(1.5px 1.5px at 90% 62%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 18% 70%,#FFE6A3 99%,transparent);opacity:.65;pointer-events:none}
+.battle-row{display:flex;align-items:center;justify-content:space-around;gap:10px;position:relative}
+.fighter{text-align:center;flex:1;min-width:0}
+.fighter svg{display:block;margin:0 auto;max-width:100%}
+.fighter .nm{font-size:13px;font-weight:900;margin-top:6px}
+.hp-wrap{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:7px auto 0;max-width:190px}
+.hp-fill{height:100%;border-radius:99px;transition:width .35s}
+.hp-fill.hero{background:linear-gradient(90deg,#5FD69B,#A6F0C8)}
+.hp-fill.monster{background:linear-gradient(90deg,#FF6FAE,#FFA46E)}
+.hp-txt{font-size:11px;opacity:.9;margin-top:3px}
+.vs{font-size:20px;font-weight:900;color:#FFD86B;letter-spacing:2px}
+.battle-msg{min-height:34px;margin:14px 0 8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.14);text-align:center;font-size:14px;font-weight:800;position:relative}
+.hit-flash{animation:hit .45s}
+@keyframes hit{0%{filter:brightness(1)}30%{filter:brightness(2.2) saturate(1.6);transform:translateX(-6px)}60%{transform:translateX(6px)}100%{filter:brightness(1);transform:none}}
+.attack-beam{animation:beam .6s ease-out}
+@keyframes beam{0%{opacity:0;transform:scale(.4) rotate(-12deg)}40%{opacity:1;transform:scale(1.15) rotate(0)}100%{opacity:0;transform:scale(1.3)}}
+.transforming .hero-svg{animation:tf 1s}
+@keyframes tf{0%{transform:scale(1)}50%{transform:scale(1.22) rotate(-6deg);filter:drop-shadow(0 0 18px #FFD86B)}100%{transform:scale(1)}}
+
+.q-box{background:#fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.q-tag{display:inline-block;font-size:11px;font-weight:900;color:var(--purple);background:#F1E9FF;border-radius:99px;padding:5px 11px}
+.q-title{font-size:19px;font-weight:900;line-height:1.5;margin:12px 0 15px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.opt{min-height:62px;padding:10px 12px;border-radius:16px;background:#FBF8FE;border:3px solid var(--line);font-size:16px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;transition:.15s}
+.opt:active{transform:scale(.97)}
+.opt.right{border-color:var(--mint);background:var(--mint-l);color:#16794B}
+.opt.wrong{border-color:var(--red);background:var(--red-l);color:#B83256}
+.explain{margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--gold-l);color:#6B4D00;font-size:13px;font-weight:700;line-height:1.6;display:none}
+.explain.show{display:block}
+
+/* 养成 */
+.grow-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:190px}
+.stat{flex:1;min-width:100px;border-radius:18px;padding:12px;background:#FBF8FE;border:2px solid var(--line);text-align:center}
+.stat b{display:block;font-size:22px;margin-top:2px;color:var(--purple)}
+.stat span{font-size:12px;color:var(--ink2)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.bg{border-radius:20px;padding:13px 8px;text-align:center;border:3px solid var(--line);background:#fff}
+.bg.got{border-color:var(--gold);background:var(--gold-l)}
+.bg.lock{opacity:.5}
+.bg .nm{font-size:13px;font-weight:900;margin-top:6px}
+.bg .ds{font-size:11px;color:var(--ink2);margin-top:3px}
+
+/* 底部 Tab */
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-in{display:flex}
+.tab{flex:1;min-width:44px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:800;color:var(--ink2)}
+.tab.on{color:var(--pink)}
+.tab .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:rgba(47,36,80,.96);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(47,36,80,.5);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:24px;padding:20px;max-width:430px;width:100%;box-shadow:var(--shadow-lg);max-height:86vh;overflow:auto}
+.modal-box h3{font-size:18px;margin-bottom:10px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.field input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font-size:16px;font-family:inherit;background:#FBF8FE}
+.field input:focus{outline:none;border-color:var(--purple)}
+.note{font-size:12px;color:var(--ink2);line-height:1.7;background:#FBF8FE;border-radius:12px;padding:10px;margin-top:10px}
+
+@media(max-width:820px){
+  .sidebar{display:none}.tabbar{display:block}
+  .content{padding:14px 13px 100px}.topbar{padding:11px 13px}.top-title{font-size:16px}
+  .opts{grid-template-columns:1fr}.levels{grid-template-columns:1fr}
+  .toast{bottom:86px}
+}
+
+/* ===== 主界面学科大按钮 ===== */
+.big-subs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.big-sub{border:3px solid var(--line);border-radius:20px;padding:16px 8px 14px;text-align:center;background:#fff;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.big-sub:active{transform:scale(.96)}
+.big-sub .bs-ic{font-size:34px;line-height:1}
+.big-sub b{font-size:19px;font-weight:900;color:var(--ink)}
+.big-sub i{font-style:normal;font-size:11px;color:var(--ink2);font-weight:700}
+.big-sub.on.sy{border-color:var(--purple);background:linear-gradient(150deg,#fff,#F1E9FF)}
+.big-sub.on.sx{border-color:var(--blue);background:linear-gradient(150deg,#fff,#DFF2FE)}
+.big-sub.on.yy{border-color:var(--mint);background:linear-gradient(150deg,#fff,#DFF7EB)}
+.big-sub.on b{color:var(--purple)}
+.big-sub.on.sx b{color:#1A7DB8}.big-sub.on.yy b{color:#16794B}
+@media(max-width:520px){.big-subs{grid-template-columns:repeat(3,1fr);gap:8px}.big-sub{padding:12px 4px 10px}.big-sub .bs-ic{font-size:26px}.big-sub b{font-size:15px}.big-sub i{font-size:10px}}
+
+/* ===== 答对点赞动效 ===== */
+.praise{position:fixed;inset:0;z-index:85;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.praise-box{display:flex;flex-direction:column;align-items:center;gap:6px;animation:praisePop 1.15s ease-out forwards}
+.praise-box .pz-emoji{font-size:64px;line-height:1;filter:drop-shadow(0 6px 14px rgba(255,111,174,.45))}
+.praise-box .pz-txt{font-size:26px;font-weight:900;color:#FF6FAE;background:rgba(255,255,255,.92);border:3px solid var(--pink-l);border-radius:99px;padding:8px 22px;box-shadow:var(--shadow-lg);white-space:nowrap}
+.praise-box .pz-sub{font-size:14px;font-weight:800;color:#D68A00;background:var(--gold-l);border-radius:99px;padding:4px 14px}
+@keyframes praisePop{0%{transform:scale(.25) rotate(-8deg);opacity:0}18%{transform:scale(1.18) rotate(3deg);opacity:1}30%{transform:scale(.98) rotate(-2deg)}42%{transform:scale(1.06)}72%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(.9) translateY(-46px);opacity:0}}
+.praise-fly{position:fixed;z-index:86;pointer-events:none;font-size:26px;animation:praiseFly 1s ease-out forwards}
+@keyframes praiseFly{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(var(--fx),var(--fy)) scale(1.25) rotate(var(--fr));opacity:0}}
+.chip.heart{color:#E8547A}
+.chip.heart.bump{animation:heartBump .45s}
+@keyframes heartBump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* ===== 错题本 ===== */
+.wrong-item{border:2px solid var(--line);border-radius:18px;padding:13px;margin-bottom:12px;background:#FFF9FB}
+.wrong-item.done{border-color:var(--mint);background:#F4FCF8}
+.wi-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wi-tag{font-size:11px;font-weight:900;border-radius:99px;padding:4px 10px;background:var(--red-l);color:#B83256}
+.wi-prog{font-size:11px;font-weight:800;color:#1E8A57;background:var(--mint-l);border-radius:99px;padding:4px 10px}
+.wi-stem{font-size:15px;font-weight:900;line-height:1.5;margin-bottom:9px}
+.wi-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.wi-exp{margin-top:9px;padding:9px 11px;border-radius:12px;background:var(--gold-l);color:#6B4D00;font-size:12px;font-weight:700;line-height:1.6}
+@media(max-width:520px){.wi-opts{grid-template-columns:1fr}}
+
+/* ===== 月光记忆翻牌游乐园 ===== */
+.mg-wrap{text-align:center}
+.mg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.mg-timer{font-size:16px;font-weight:900;color:#1A7DB8;background:var(--blue-l);border-radius:99px;padding:6px 14px}
+.mg-timer.hot{color:#B83256;background:var(--red-l);animation:heartBump .8s infinite}
+.mg-pairs{font-size:14px;font-weight:800;color:var(--purple)}
+.mg-grid{display:grid;gap:8px;justify-content:center}
+.mg-card{border-radius:14px;border:3px solid var(--line);background:linear-gradient(150deg,#7B4FD8,#9A6BE0);color:#fff;font-size:30px;min-height:64px;display:flex;align-items:center;justify-content:center;transition:transform .18s,background .18s;position:relative}
+.mg-card .back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.mg-card.flip{background:#fff;border-color:#FFC2D2;transform:rotateY(180deg) scale(1.02)}
+.mg-card.matched{background:var(--mint-l);border-color:var(--mint);opacity:.92;animation:mgMatch .4s}
+.mg-card:active{transform:scale(.94)}
+@keyframes mgMatch{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.mg-result{padding:18px 0}
+.mg-result .big{font-size:52px;line-height:1;margin-bottom:8px}
+.mg-note{font-size:12px;color:var(--ink2);margin-top:10px;line-height:1.7}
+
+/* ===== 课本点读 ===== */
+.rd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rd-chap{border:3px solid var(--line);border-radius:20px;padding:14px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:118px;transition:.15s}
+.rd-chap:active{transform:scale(.98)}
+.rd-chap.done{border-color:var(--mint);background:linear-gradient(150deg,#fff,#EEFBF4)}
+.rd-chap .nm{font-size:15px;font-weight:900;line-height:1.45}
+.rd-chap .bk{font-size:11px;color:var(--ink2)}
+.rd-btns{display:flex;gap:8px}
+.rd-btns .btn{flex:1}
+.rd-card{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);border-radius:18px;padding:14px;background:#FBF8FE;margin-bottom:12px;transition:.15s}
+.rd-card:active{transform:scale(.985)}
+.rd-card .rc-txt{flex:1;min-width:0}
+.rd-card .rc-title{font-size:15px;font-weight:900;margin-bottom:5px;color:var(--purple)}
+.rd-card .rc-body{font-size:14px;line-height:1.85;color:#4A3E6E}
+.rd-card .rc-spk{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:22px}
+.rd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.rd-head .rd-bk{font-size:12px;color:var(--ink2);font-weight:800}
+.quiz-q{background:#fff;border-radius:18px;padding:14px;border:2px solid var(--line)}
+.quiz-state{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.quiz-state .q-tag{margin-right:auto}
+.rd-finish{text-align:center;padding:20px 0}
+.rd-finish .big{font-size:52px;line-height:1;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FFD86B" opacity=".2"/><path d="M30 9a15 15 0 100 30 12 12 0 010-30z" fill="#FFD86B"/><path d="M24 5l2 4.5 4.8.5-3.6 3.2 1 4.7-4.2-2.4-4.2 2.4 1-4.7-3.6-3.2 4.8-.5z" fill="#FF6FAE"/></svg>
+      <div><h1>美少女战士<br>豆豆打怪兽</h1><p>中山 1-6 年级 · 人教版对齐</p></div>
+    </div>
+    <div class="hero-mini">
+      <svg class="hero-svg" width="66" height="74" viewBox="0 0 70 80"></svg>
+      <div class="lv" id="sideLv">Lv.1 见习月光战士</div>
+      <div class="expbar"><div class="expfill" id="sideExp" style="width:0%"></div></div>
+      <div class="exptxt" id="sideExpTxt">0 / 100 EXP</div>
+    </div>
+    <nav class="nav" id="navList"></nav>
+    <div class="side-foot">
+      战斗档案码<span class="code-chip" id="sideCode">MOON-0000</span><br>
+      多设备输入同一档案码，进度自动同步
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="top-title" id="topTitle">今天要处理</div>
+      <div class="top-right">
+        <span class="chip sync-chip sync-ok" id="syncChip">同步中</span>
+        <span class="chip heart" id="topHearts" data-act="hearts" data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T" title="答题赢爱心，攒够 10 颗玩游乐园小游戏">💖 <span id="topHeartsN">0</span></span>
+        <span class="chip star"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7-6.2-3.4L5.8 21.2l1.3-7L2 9.4l7-.9z" fill="#FFC93C"/></svg><span id="topStars" data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T">0</span></span>
+        <span class="chip lv" id="topLv" data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T">Lv.1</span>
+      </div>
+    </header>
+    <div class="content">
+      <section class="today-card" id="todayCard"></section>
+      <section class="view" id="view-map"></section>
+      <section class="view" id="view-read"></section>
+      <section class="view" id="view-wrong"></section>
+      <section class="view" id="view-battle"></section>
+      <section class="view" id="view-grow"></section>
+      <section class="view" id="view-sync"></section>
+    </div>
+  </div>
+</div>
+<nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+/* ============================================================
+   美少女战士之豆豆打怪兽
+   教材依据：广东省中山市小学现行人教版（语文统编版 / 数学人教版 / 英语 PEP 三年级起点）
+   题库为对齐课本单元与知识点的原创练习，不含课文原文照录
+   ============================================================ */
+function sanitizeHTML(html){
+  return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+    .replace(/ on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'')
+    .replace(/javascript:/gi,'');
+}
+function setHTML(target, html){
+  var el=(typeof target==='string')?$(target):target;
+  if(el) el.innerHTML=sanitizeHTML(html);
+}
+var LS_KEY = 'wb_moon_guardian_v1';
+var DATABASE_ID = '5r8DTN6lveYoisIef80q2T';
+
+/* 原创 SVG：月光魔法少女与暗影小怪（不使用任何外部图片或官方形象素材） */
+function heroSVG(size){
+  var s = size || 66;
+  return '<svg class="hero-svg" viewBox="0 0 70 80" width="'+s+'" height="'+Math.round(s*80/70)+'">'
+  + '<circle cx="35" cy="42" r="32" fill="#FFE7F3" opacity=".9"/>'
+  + '<path d="M12 34 Q8 56 16 68 Q22 58 20 40Z" fill="#3B2368"/><path d="M58 34 Q62 56 54 68 Q48 58 50 40Z" fill="#3B2368"/>'
+  + '<path d="M20 76 Q35 64 50 76Z" fill="#FF6FAE"/><path d="M24 62 L46 62 L50 76 L20 76Z" fill="#fff" stroke="#FF6FAE" stroke-width="2"/>'
+  + '<path d="M21 52 L35 46 L49 52 L46 62 L24 62Z" fill="#fff" stroke="#7B4FD8" stroke-width="2"/>'
+  + '<path d="M23 53 L35 58 L47 53" fill="none" stroke="#7B4FD8" stroke-width="2"/>'
+  + '<circle cx="35" cy="54" r="3.6" fill="#FFC93C"/>'
+  + '<circle cx="35" cy="30" r="14" fill="#FFE0C8"/>'
+  + '<path d="M21 28 Q21 13 35 14 Q49 13 49 28 Q44 20 35 21 Q26 20 21 28Z" fill="#FF6FAE"/>'
+  + '<circle cx="35" cy="17" r="4" fill="#FFD86B"/>'
+  + '<path d="M39 11a6 6 0 100 12 5 5 0 010-12z" fill="#FFD86B"/>'
+  + '<circle cx="30" cy="31" r="1.8" fill="#3B2368"/><circle cx="40" cy="31" r="1.8" fill="#3B2368"/>'
+  + '<path d="M32 37 Q35 39.5 38 37" fill="none" stroke="#E8547A" stroke-width="1.6" stroke-linecap="round"/>'
+  + '</svg>';
+}
+function monsterSVG(size, kind){
+  var s = size || 96, k = kind || 0;
+  var body = k%3===0 ? '<path d="M20 70 Q16 28 50 24 Q84 28 80 70 Q50 80 20 70Z" fill="#8A5BD6"/>'
+    : (k%3===1 ? '<path d="M50 18 L84 42 L74 76 L26 76 L16 42Z" fill="#6C4BC4"/>'
+    : '<path d="M24 34 Q50 12 76 34 L82 72 Q50 84 18 72Z" fill="#9A55C8"/>');
+  return '<svg viewBox="0 0 100 90" width="'+s+'" height="'+Math.round(s*90/100)+'">'
+  + '<ellipse cx="50" cy="82" rx="30" ry="5" fill="#000" opacity=".18"/>'
+  + '<path d="M30 26 L24 10 L40 22 M70 26 L76 10 L60 22" fill="#FF6FAE"/>'
+  + body
+  + '<circle cx="38" cy="50" r="7" fill="#fff"/><circle cx="62" cy="50" r="7" fill="#fff"/>'
+  + '<circle cx="40" cy="51" r="3.4" fill="#2F2450"/><circle cx="64" cy="51" r="3.4" fill="#2F2450"/>'
+  + '<path d="M42 64 Q50 70 58 64" fill="none" stroke="#FFD86B" stroke-width="3" stroke-linecap="round"/>'
+  + '</svg>';
+}
+
+var COURSES = {
+"1":{
+ "语文":[
+  {u:"第一单元 识字（天地人 / 金木水火土 / 口耳目手足 / 日月山川）",book:"统编版一上 · 2024秋",boss:"迷路字妖",qs:[
+   ["与「上」意思相反的字是哪一个？",["下","大","多","左"],0,"「上—下」是一对反义词，课本《金木水火土》里也有「天—地」相对。"],
+   ["「日月明」中，「日」和「月」合起来是什么字？",["明","林","休","从"],0,"日+月=明，这是《日月明》里的会意字。"],
+   ["「口耳目手足」中，用来看东西的是哪个？",["目","口","耳","手"],0,"目就是眼睛，用来看；耳用来听，口用来说话。"]]},
+  {u:"第二至四单元 汉语拼音（声母 / 韵母 / 整体认读）",book:"统编版一上 · 2024秋",boss:"拼音魔影",qs:[
+   ["下面哪一个是声母？",["b","a","o","e"],0,"a、o、e 是单韵母，b 是声母。"],
+   ["「zh、ch、sh、r」被称为什么音？",["翘舌音","平舌音","单韵母","复韵母"],0,"舌尖翘起发音，叫翘舌音；z、c、s 是平舌音。"],
+   ["「ü」和「j、q、x」相拼时，头上的两点要怎样？",["去掉","保留","变成横","变成点"],0,"j、q、x 不和 u 相拼，所以 ü 相拼时省写两点，如 ju、qu、xu。"]]},
+  {u:"第五单元 阅读（秋天 / 江南 / 雪地里的小画家 / 四季）",book:"统编版一上 · 2024秋",boss:"落叶怪",qs:[
+   ["《雪地里的小画家》里，小鸡画的是什么？",["竹叶","梅花","月牙","枫叶"],0,"小鸡脚印像竹叶，小狗像梅花，小鸭像枫叶，小马像月牙。"],
+   ["《江南》一诗主要描写了什么景物？",["莲叶与鱼","大雪","草原","高山"],0,"「江南可采莲，莲叶何田田」，写的是采莲与鱼儿嬉戏。"],
+   ["「秋」字的偏旁是哪一个？",["禾","氵","木","日"],0,"「秋」由「禾」和「火」组成，偏旁是禾字旁。"]]},
+  {u:"第六至八单元 识字与阅读（对韵歌 / 乌鸦喝水 / 比尾巴 / 雨点儿）",book:"统编版一上 · 2024秋",boss:"乌鸦石怪",qs:[
+   ["《乌鸦喝水》中，乌鸦用什么办法喝到了水？",["往瓶里放小石子","把瓶子推倒","等下雨","找吸管"],0,"小石子让水位升高，乌鸦就喝到水了，说明遇事要动脑筋。"],
+   ["「云对雨，雪对风」出自哪一篇课文？",["对韵歌","升国旗","比尾巴","雨点儿"],0,"《对韵歌》用对子帮我们认识自然事物和字词。"],
+   ["《比尾巴》里，谁的尾巴最好看？",["孔雀","猴子","兔子","松鼠"],0,"课文说「孔雀的尾巴最好看」。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 5 以内数的认识和加、减法",book:"人教版一上 · 2024秋",boss:"数字史莱姆",qs:[
+   ["3 + 2 = ?",["4","5","6","3"],1,"把 3 和 2 合起来一共是 5。"],
+   ["5 − 2 = ?",["2","3","4","1"],1,"从 5 里面去掉 2，还剩 3。"],
+   ["4 前面的一个数是几？",["3","5","2","4"],0,"按顺序 1、2、3、4、5，4 前面是 3。"]]},
+  {u:"第二单元 6~10 的认识和加、减法（连加连减、加减混合）",book:"人教版一上 · 2024秋",boss:"十指魔兽",qs:[
+   ["6 + 3 = ?",["8","9","10","7"],1,"6 再往后数 3 个：7、8、9。"],
+   ["10 − 4 − 2 = ?",["3","4","5","6"],1,"先算 10−4=6，再算 6−2=4。"],
+   ["8 − 3 + 2 = ?",["6","7","8","5"],1,"先算 8−3=5，再算 5+2=7。"]]},
+  {u:"第三单元 认识立体图形",book:"人教版一上 · 2024秋",boss:"积木巨人",qs:[
+   ["下面哪个图形能向任意方向滚动，且没有平平的面？",["球","正方体","长方体","圆柱"],0,"球没有平面，可以向各个方向滚动。"],
+   ["魔方的形状最接近哪一种立体图形？",["正方体","球","圆柱","长方体"],0,"魔方六个面都是大小相同的正方形，是正方体。"],
+   ["易拉罐的形状最接近哪一种立体图形？",["圆柱","球","正方体","长方体"],0,"易拉罐上下是两个圆面，侧面是曲面，像圆柱。"]]},
+  {u:"第四、五单元 11~20 的认识与 20 以内进位加法（凑十法）",book:"人教版一上 · 2024秋",boss:"凑十暗影",qs:[
+   ["9 + 5 = ?",["13","14","15","16"],1,"凑十法：把 5 分成 1 和 4，9+1=10，10+4=14。"],
+   ["15 里面有几个十和几个一？",["1 个十和 5 个一","5 个十和 1 个一","15 个十","1 个十和 1 个一"],0,"十位上是 1，个位上是 5。"],
+   ["8 + 7 = ?",["14","15","16","17"],1,"把 7 分成 2 和 5，8+2=10，10+5=15。"]]}
+ ]
+},
+"2":{
+ "语文":[
+  {u:"第一单元 阅读（小蝌蚪找妈妈 / 我是什么 / 植物妈妈有办法）",book:"统编版二上 · 2025秋",boss:"蝌蚪雾怪",qs:[
+   ["《小蝌蚪找妈妈》中，小蝌蚪先长出什么？",["两条后腿","两条前腿","翅膀","长长的尾巴"],0,"先长两条后腿，再长两条前腿，最后尾巴变短消失。"],
+   ["《植物妈妈有办法》里，蒲公英靠什么传播种子？",["风","动物皮毛","水流","太阳晒"],0,"蒲公英有降落伞一样的绒毛，靠风把种子吹走。"],
+   ["课文《我是什么》中的「我」指的是什么？",["水","云","石头","风"],0,"水会变成汽、云、雨、冰雹和雪，所以「我」是水。"]]},
+  {u:"第二单元 识字（场景歌 / 树之歌 / 拍手歌 / 田家四季歌）",book:"统编版二上 · 2025秋",boss:"树林字精",qs:[
+   ["「一（ ）小溪」，括号里最适合填哪个量词？",["道","只","把","群"],0,"形容细长的小溪常用「一道小溪」。"],
+   ["「木棉喜暖在南方，桦树耐寒守北疆」出自哪篇？",["树之歌","场景歌","拍手歌","田家四季歌"],0,"《树之歌》介绍了不同树木的特点和习性。"],
+   ["「枫树秋天叶儿红」描写的是哪个季节？",["秋季","春季","夏季","冬季"],0,"秋天枫叶变红，是典型的秋季景象。"]]},
+  {u:"第四单元 古诗二首与写景（登鹳雀楼 / 望庐山瀑布 / 日月潭 / 葡萄沟）",book:"统编版二上 · 2025秋",boss:"山河幻兽",qs:[
+   ["「欲穷千里目，更上一层楼」的作者是谁？",["王之涣","李白","柳宗元","孟浩然"],0,"出自王之涣《登鹳雀楼》，说明站得高才能看得远。"],
+   ["「飞流直下三千尺」出自哪一首古诗？",["望庐山瀑布","登鹳雀楼","江雪","敕勒歌"],0,"李白《望庐山瀑布》用夸张手法写瀑布的壮观。"],
+   ["日月潭位于我国的哪个省？",["中国台湾省","广东省","云南省","四川省"],0,"日月潭是中国台湾省著名的风景区。"]]},
+  {u:"第五至七单元 寓言与童话（坐井观天 / 我要的是葫芦 / 雾在哪里 / 雪孩子）",book:"统编版二上 · 2025秋",boss:"井底暗怪",qs:[
+   ["《坐井观天》里，小鸟认为天是什么样的？",["无边无际","只有井口那么大","是蓝色的圆顶","天天在下雨"],0,"小鸟飞过高空，知道天无边无际；青蛙坐在井里看到的范围有限。"],
+   ["《我要的是葫芦》告诉我们叶子和葫芦之间有什么关系？",["没有关系","有密切关系","只要浇水就够","只要晒太阳就够"],1,"叶子能制造养分，叶子生病了葫芦也会落。"],
+   ["「危楼高百尺，手可摘星辰」出自哪首诗？",["夜宿山寺","江雪","登鹳雀楼","敕勒歌"],0,"李白《夜宿山寺》用夸张写出楼很高。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 分类与整理",book:"人教版二上 · 2025秋",boss:"分类幽灵",qs:[
+   ["把文具按「笔、本、尺」分成几组，这种做法叫？",["分类","测量","计算","估算"],0,"按相同标准把物品归组，就是分类与整理。"],
+   ["分类时，同一组物品应满足什么条件？",["有相同的分类标准","颜色都不同","数量一样多","大小一样"],0,"标准统一，分类才有意义。"],
+   ["用画「正」字的方法记录数量，一个完整的「正」字代表几个？",["5","1","10","2"],0,"「正」字共 5 画，一笔代表 1，一个字代表 5。"]]},
+  {u:"第二单元 1~6 的表内乘法",book:"人教版二上 · 2025秋",boss:"口诀石魔",qs:[
+   ["3 × 4 = ?",["7","12","14","10"],1,"三四十二。"],
+   ["5 × 6 = ?",["25","30","35","24"],1,"五六三十。"],
+   ["2+2+2+2 改写成乘法算式是？",["2 × 4","2 + 4","4 × 4","2 × 2"],0,"4 个 2 相加，就是 2×4（或 4×2）。"]]},
+  {u:"第三单元 1~6 的表内除法",book:"人教版二上 · 2025秋",boss:"平均分怪",qs:[
+   ["12 ÷ 3 = ?",["3","4","5","6"],1,"想乘法：三（四）十二，所以商是 4。"],
+   ["把 10 个苹果平均分给 2 个小朋友，每人几个？",["4","5","6","2"],1,"10÷2=5，平均分用除法。"],
+   ["18 ÷ 6 = ?",["2","3","4","6"],1,"三六十八，所以 18÷6=3。"]]},
+  {u:"第四、五单元 厘米和米 / 7~9 的表内乘除法",book:"人教版二上 · 2025秋",boss:"尺子巨兽",qs:[
+   ["1 米 = （ ）厘米？",["10","100","50","1000"],1,"米和厘米之间的进率是 100。"],
+   ["7 × 8 = ?",["54","56","63","64"],1,"七八五十六。"],
+   ["45 ÷ 9 = ?",["4","5","6","7"],1,"五九四十五，所以商是 5。"]]}
+ ]
+},
+"3":{
+ "语文":[
+  {u:"第一单元 校园生活（大青树下的小学 / 花的学校 / 不懂就要问）",book:"统编版三上 · 2025秋",boss:"铃声风妖",qs:[
+   ["《大青树下的小学》里，不同民族的同学上课时一起做什么？",["一起朗读课文","各自去玩耍","爬上大树","排队回家"],0,"课文描写各民族孩子在同一间教室里认真读书。"],
+   ["「花孩子们便穿了紫的、黄的、白的衣裳」出自哪篇？",["花的学校","大青树下的小学","不懂就要问","秋天的雨"],0,"《花的学校》把花当作会放假的孩子来写。"],
+   ["《不懂就要问》中，孙中山认为读书应该怎样？",["不懂就问","只背不思考","不敢提问","抄写即可"],0,"「学问学问，不懂就要问」是这篇课文的核心。"]]},
+  {u:"第二单元 秋天（古诗三首 / 铺满金色巴掌的水泥道 / 秋天的雨）",book:"统编版三上 · 2025秋",boss:"秋叶精灵",qs:[
+   ["「停车坐爱枫林晚，霜叶红于二月花」出自哪首诗？",["山行","赠刘景文","夜书所见","望天门山"],0,"杜牧《山行》赞美深秋枫叶比春花更红。"],
+   ["《铺满金色巴掌的水泥道》中，「金色巴掌」指的是？",["梧桐树叶","枫叶","银杏叶","花瓣"],0,"梧桐落叶金黄、形似手掌，铺在水泥道上。"],
+   ["「一年好景君须记，最是橙黄橘绿时」写的是哪个季节？",["秋天","春天","夏天","冬天"],0,"橙黄橘绿正是秋末冬初的丰收景象，苏轼《赠刘景文》。"]]},
+  {u:"第三、四单元 预测与童话（总也倒不了的老屋 / 犟龟 / 在牛肚子里旅行）",book:"统编版三上 · 2025秋",boss:"故事织梦怪",qs:[
+   ["读故事时，根据题目、插图猜想后面会发生什么，这种方法叫？",["预测","背诵","抄写","默读"],0,"「预测」是第三单元学习的阅读策略。"],
+   ["《在牛肚子里旅行》里，青头是怎样帮红头的？",["用学到的知识指导它脱险","跟着一起被吞下","躲在草堆里","去找农夫帮忙抬牛"],0,"青头知道牛有四个胃、会反刍，指导红头借机出来。"],
+   ["《总也倒不了的老屋》中，老屋一直没倒下的原因是？",["不断帮助需要帮助的小动物","墙特别厚没人推","年久失修","风景太美"],0,"老屋一次次答应小猫、老母鸡、小蜘蛛的请求。"]]},
+  {u:"第六、八单元 祖国山河与品质（富饶的西沙群岛 / 美丽的小兴安岭 / 司马光）",book:"统编版三上 · 2025秋",boss:"珊瑚海怪",qs:[
+   ["西沙群岛一带海水五光十色，主要因为？",["海底高低不平、海水有深有浅","天空特别蓝","鱼群太多","船只太多"],0,"海水深浅不同，阳光反射出的颜色就不同。"],
+   ["《司马光》中，同伴掉进水缸里，司马光怎么救人？",["拿石头砸破水缸放水","自己跳进缸里","跑去远处找大人","用力把缸推倒"],0,"「光持石击瓮破之，水迸，儿得活」。"],
+   ["「一年之计在于春」告诉我们要？",["早做打算、珍惜时间","多睡懒觉","先玩再学","不必计划"],0,"春天是规划一年的好时候，强调珍惜光阴。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 观察物体",book:"人教版三上 · 2025秋",boss:"积木幻影",qs:[
+   ["从不同位置观察同一个长方体，看到的形状？",["可能不同","一定相同","一定都是圆形","一定都是三角形"],0,"观察角度不同，看到的长方形大小或面可能不同。"],
+   ["从正面看一个正方体，看到的平面图形是？",["正方形","圆形","三角形","平行四边形"],0,"正方体每个面都是正方形。"],
+   ["从上面看一个竖直摆放的圆柱，看到的是？",["圆形","正方形","长方形","三角形"],0,"圆柱的上底面是圆形，从上面看就是圆。"]]},
+  {u:"第二单元 混合运算（含小括号）",book:"人教版三上 · 2025秋",boss:"运算铁卫",qs:[
+   ["24 ÷ (3 + 5) = ?",["3","5","6","8"],0,"先算括号里 3+5=8，再算 24÷8=3。"],
+   ["18 − 6 × 2 = ?",["24","6","12","10"],1,"先乘后减：6×2=12，18−12=6。"],
+   ["算式里有小括号，应该先算什么？",["括号里面的","乘除法","加减法","最左边"],0,"小括号可以改变运算顺序，优先计算。"]]},
+  {u:"第三单元 毫米、分米和千米 / 质量单位",book:"人教版三上 · 2025秋",boss:"度量魔尺",qs:[
+   ["1 厘米 = （ ）毫米？",["10","100","1","1000"],0,"厘米与毫米进率是 10。"],
+   ["1 千米 = （ ）米？",["100","1000","10","10000"],1,"「千」米就是一千米，即 1000 米。"],
+   ["一个鸡蛋大约重 50（ ）？",["克","千克","吨","米"],0,"较轻物品用「克」作单位。"]]},
+  {u:"第四至六单元 多位数乘一位数 / 线和角 / 分数的初步认识",book:"人教版三上 · 2025秋",boss:"分数暗夜兽",qs:[
+   ["123 × 3 = ?",["359","369","379","3690"],1,"100×3=300，20×3=60，3×3=9，合起来 369。"],
+   ["一个直角是多少度？",["90°","60°","180°","45°"],0,"直角 = 90°，小于直角是锐角，大于直角小于平角是钝角。"],
+   ["把一个蛋糕平均分成 4 份，其中 1 份是它的？",["四分之一","二分之一","三分之一","四"],0,"平均分成 4 份，每份就是四分之一（1/4）。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Making friends（交朋友）",book:"PEP 三上 · 2024秋新版",boss:"Greeting Goblin",qs:[
+   ["早上见到同学，打招呼最合适的是？",["Hello!","Goodbye!","Good night!","Sorry!"],0,"Hello / Hi 用于见面打招呼。"],
+   ["「I'm Amy.」的意思是？",["我是艾米","我喜欢艾米","艾米在哪儿","再见，艾米"],0,"I'm = I am，用来介绍自己。"],
+   ["想问新朋友叫什么名字，应该说？",["What's your name?","How old are you?","Where are you?","What's the weather like?"],0,"What's your name? 是询问姓名的常用句。"]]},
+  {u:"Unit 2 Different families（不同的家庭）",book:"PEP 三上 · 2024秋新版",boss:"Family Phantom",qs:[
+   ["「This is my mother.」中 mother 指谁？",["妈妈","爸爸","姐姐","爷爷"],0,"mother = 妈妈，father = 爸爸。"],
+   ["向别人介绍爸爸，应该说？",["This is my father.","This is my sister.","This is my grandma.","This is my brother."],0,"This is my... 用来介绍身边的人。"],
+   ["「Who is she?」恰当的回答是？",["She is my sister.","He is my brother.","It is a cat.","I am fine."],0,"she 指女性，回答也用 She is...。"]]},
+  {u:"Unit 3 Our animal friends（动物朋友）",book:"PEP 三上 · 2024秋新版",boss:"Shadow Cat",qs:[
+   ["「I like dogs.」的意思是？",["我喜欢狗","我有一只狗","狗在哪里","我不喜欢狗"],0,"like 表示「喜欢」，dogs 是狗的复数。"],
+   ["「猫」的英文单词是？",["cat","dog","bird","fish"],0,"cat = 猫，dog = 狗，bird = 鸟，fish = 鱼。"],
+   ["询问朋友喜欢什么动物，可以说？",["What animal do you like?","How are you?","What colour is it?","Where is it?"],0,"What animal do you like? 直译「你喜欢什么动物」。"]]},
+  {u:"Unit 4 Plants around us & Unit 6 Useful numbers（身边的植物与数字）",book:"PEP 三上 · 2024秋新版",boss:"Number Vine",qs:[
+   ["「How many apples?」是在问什么？",["苹果多少钱","有几个苹果","苹果什么颜色","苹果在哪里"],1,"How many + 复数名词，用来问数量。"],
+   ["「I can see three flowers.」中的 three 是几？",["2","3","4","5"],1,"one 1，two 2，three 3，four 4，five 5。"],
+   ["植物生长最需要下面哪一组？",["Water and sunshine","Candy and toys","Books and pens","Cars and bikes"],0,"water（水）和 sunshine（阳光）是植物生长所需。"]]}
+ ]
+}
+};
+COURSES["4"]={
+ "语文":[
+  {u:"第一、二单元（观潮 / 繁星 / 夜间飞行的秘密 / 田忌赛马）",book:"统编版四上 · 2026秋",boss:"潮声巨怪",qs:[
+   ["《观潮》描写的是哪一处自然景观？",["钱塘江大潮","黄河壶口","长江三峡","黄果树瀑布"],0,"课文按潮来前、潮来时、潮去后写钱塘江大潮。"],
+   ["《夜间飞行的秘密》中，蝙蝠夜间靠什么探路？",["嘴发出超声波、耳朵接收回声","眼睛特别亮","翅膀会发光","鼻子闻气味"],0,"科学家据此发明了雷达。"],
+   ["《田忌赛马》中，田忌获胜的关键是什么？",["调整了马的出场顺序","换来了更快的马","对手主动让赛","途中休息更久"],0,"孙膑用下等马对上等马、上等马对中等马、中等马对下等马取得胜利。"]]},
+  {u:"第三单元 观察与发现（古诗三首 / 爬山虎的脚 / 蟋蟀的住宅）",book:"统编版四上 · 2026秋",boss:"观察晶兽",qs:[
+   ["「不识庐山真面目，只缘身在此山中」出自哪首诗？",["题西林壁","暮江吟","雪梅","登鹳雀楼"],0,"苏轼《题西林壁》说明当局者迷、要跳出局部看整体。"],
+   ["《爬山虎的脚》中，爬山虎靠什么往上爬？",["茎上长出的脚吸附墙面","大风把它吹上去","根扎进墙缝","藤蔓缠绕树干"],0,"叶圣陶细致描写了爬山虎脚的位置、形状和向上爬的过程。"],
+   ["《蟋蟀的住宅》的作者法布尔把蟋蟀的洞穴称为什么？",["住宅","窝","洞","巢"],0,"拟人化的写法表现出蟋蟀修建住宅的认真与辛苦。"]]},
+  {u:"第四单元 神话（盘古开天地 / 精卫填海 / 普罗米修斯 / 女娲补天）",book:"统编版四上 · 2026秋",boss:"混沌魔王",qs:[
+   ["《精卫填海》中，精卫原是谁的女儿？",["炎帝","黄帝","尧","舜"],0,"「炎帝之少女，名曰女娃」，女娃化为精卫鸟。"],
+   ["普罗米修斯为人类盗取了什么？",["火种","粮食","水源","种子"],0,"他冒着被惩罚的危险把火种带到人间。"],
+   ["盘古倒下后，他的身体化成了什么？",["世间万物","一座高山","一条大河","一片白云"],0,"神话用想象解释天地万物的来历。"]]},
+  {u:"第六至八单元（长城 / 王戎不取道旁李 / 为中华之崛起而读书 / 凉州词）",book:"统编版四上 · 2026秋",boss:"边关暗将",qs:[
+   ["《王戎不取道旁李》中，王戎判断李子是苦的依据是？",["树长在路边却没人摘","叶子颜色太绿","果子太小","天气太热"],0,"「树在道边而多子，此必苦李」，善于观察推理。"],
+   ["「为中华之崛起而读书」是谁少年时立下的志向？",["周恩来","孙中山","毛泽东","鲁迅"],0,"周恩来在课堂上立下这一志向。"],
+   ["「醉卧沙场君莫笑，古来征战几人回」出自哪首诗？",["凉州词","出塞","夏日绝句","暮江吟"],0,"王翰《凉州词》写出边塞将士的豪迈与悲壮。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 万以上数的认识",book:"人教版四上 · 2026秋",boss:"大数幻兽",qs:[
+   ["10 个一千万是多少？",["一亿","一千万","一百万","十亿"],0,"千万进一就是亿，一亿 = 100000000。"],
+   ["8050000 读作？",["八百零五万","八百五万","八千零五万","八百万五万"],0,"分级读：805｜0000，万级是八百零五，个级不读。"],
+   ["在 356789 中，数字 5 在哪一位？",["万位","十万位","千位","百位"],0,"从右往左：个、十、百、千、万，5 在万位上。"]]},
+  {u:"第二、三单元 角的度量 / 多位数乘两位数",book:"人教版四上 · 2026秋",boss:"量角石怪",qs:[
+   ["从一点引出两条射线所组成的图形叫作？",["角","线段","直线","三角形"],0,"这一点是角的顶点，两条射线是角的边。"],
+   ["1 周角等于多少度？",["360°","180°","90°","720°"],0,"1 周角 = 2 平角 = 4 直角 = 360°。"],
+   ["125 × 12 = ?",["1400","1500","1450","1600"],1,"125×12 = 125×4×3 = 500×3 = 1500。"]]},
+  {u:"第四、五单元 加法模型和乘法模型 / 平行四边形和梯形",book:"人教版四上 · 2026秋",boss:"模型守卫",qs:[
+   ["单价 × 数量 = ？",["总价","路程","时间","工效"],0,"这是本册重点学习的乘法模型之一。"],
+   ["两组对边分别平行的四边形叫作？",["平行四边形","梯形","三角形","五边形"],0,"长方形、正方形都是特殊的平行四边形。"],
+   ["只有一组对边平行的四边形叫作？",["梯形","平行四边形","菱形","正方形"],0,"「只有一组」是梯形与平行四边形的关键区别。"]]},
+  {u:"第六单元 条形统计图 / 综合实践「寻找宝藏」",book:"人教版四上 · 2026秋",boss:"宝藏机关",qs:[
+   ["条形统计图最突出的优点是？",["便于直观比较数量的多少","看不出具体数量","只能表示时间","只能画圆形"],0,"条形长短一目了然，方便比较。"],
+   ["条形图中一格代表 5 人，某条有 4 格，表示几人？",["20 人","9 人","15 人","25 人"],0,"5×4 = 20 人。"],
+   ["按「向东 3 步，再向北 2 步」寻宝，主要用到了？",["方向与距离","面积公式","平均数","四舍五入"],0,"确定位置需要方向和距离两个要素。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Helping at home（在家帮忙）",book:"PEP 四上 · 2025秋新版",boss:"Tidy-up Troll",qs:[
+   ["想表达「我帮妈妈做家务」，最关键的动词是？",["help","play","sleep","run"],0,"help 表示「帮助」，help at home 就是在家里帮忙。"],
+   ["「What can you do?」是在问什么？",["你会做什么","你几岁","你在哪儿","你喜欢什么颜色"],0,"can 表示能力，回答常用 I can...。"],
+   ["「I can sweep the floor.」的意思是？",["我会扫地","我会唱歌","我会游泳","我会跳舞"],0,"sweep the floor 是「扫地」。"]]},
+  {u:"Unit 2 My friends & Unit 3 Places we live in",book:"PEP 四上 · 2025秋新版",boss:"Community Ghost",qs:[
+   ["形容朋友「又高又壮」，应该说？",["tall and strong","short and thin","small and cute","old and slow"],0,"tall=高，strong=强壮。"],
+   ["「There is a park in my community.」的意思是？",["我的社区里有一个公园","我喜欢公园","公园很大","我正在公园里"],0,"There is 表示「某地有某物（单数）」。"],
+   ["「Where do you live?」最合适的回答是？",["I live in Zhongshan.","I am ten.","It is red.","I like apples."],0,"Where 问地点，用 I live in... 回答，还可以介绍自己的家乡中山。"]]},
+  {u:"Unit 5 The weather and us（天气与我们）",book:"PEP 四上 · 2025秋新版",boss:"Storm Sprite",qs:[
+   ["「It's sunny today.」今天的天气是？",["晴天","雨天","下雪","刮风"],0,"sunny=晴朗的，rainy=下雨的，snowy=下雪的，windy=有风的。"],
+   ["下雨天出门最需要带哪样物品？",["umbrella","sunglasses","fan","kite"],0,"umbrella 是雨伞。"],
+   ["询问「今天天气怎么样」应该说？",["What's the weather like today?","What's your name?","How old are you?","Where is it?"],0,"What's the weather like...? 是问天气的常用句型。"]]},
+  {u:"Unit 6 Changing for the seasons（季节变化）",book:"PEP 四上 · 2025秋新版",boss:"Season Wisp",qs:[
+   ["冬天出门穿哪件衣服最合适？",["a warm coat","a swimsuit","a T-shirt","shorts"],0,"a warm coat 是厚外套，适合寒冷天气。"],
+   ["「春天」的英文单词是？",["spring","summer","autumn","winter"],0,"四季：spring、summer、autumn、winter。"],
+   ["「Make a travel card」是哪个单元的项目活动？",["Unit 6","Unit 1","Unit 3","Unit 5"],0,"四上 Unit 6 的 C Project 是制作旅行卡。"]]}
+ ]
+};
+COURSES["5"]={
+ "语文":[
+  {u:"第一单元（桂花雨 / 落花生 / 珍珠鸟）",book:"统编版五上 · 2026秋",boss:"桂影花妖",qs:[
+   ["《落花生》中，父亲借花生告诉我们做人要？",["朴实有用、不图外表","爱出风头","多说漂亮话","只看外表"],0,"「人要做有用的人，不要做只讲体面而对别人没有好处的人」。"],
+   ["《桂花雨》主要表达了作者怎样的感情？",["对故乡和童年的怀念","对大城市的向往","对冬天的喜爱","对学校的抱怨"],0,"摇桂花是作者记忆里温暖的家乡往事。"],
+   ["《珍珠鸟》结尾「信赖，往往创造出美好的境界」说明？",["人与动物要互相信任","鸟怕人最好","笼子越结实越好","不要给鸟喂食"],0,"作者通过细心照料赢得小鸟信赖。"]]},
+  {u:"第二单元 阅读策略（冀中的地道战 / 将相和 / 什么比猎豹的速度更快）",book:"统编版五上 · 2026秋",boss:"速读影魔",qs:[
+   ["为了提高阅读速度，下列做法正确的是？",["集中注意力、尽量连词成句地读","逐字出声慢慢读","每读一句就回头重读","遇到生词立刻停下来查"],0,"第二单元学习提高阅读速度的方法：不回读、连词成句读。"],
+   ["《将相和》中，「将」指廉颇，「相」指谁？",["蔺相如","诸葛亮","曹操","项羽"],0,"「将相和」讲完璧归赵、渑池会面、负荆请罪三个故事。"],
+   ["《「诺曼底号」遇难记》中，哈尔威船长最后怎样？",["镇定指挥救援，与轮船共存","最先坐救生艇离开","跳海游走","悄然消失"],0,"他忠于职守、临危不乱，是英雄形象。"]]},
+  {u:"第三、四单元 民间故事与家国（猎人海力布 / 古诗三首 / 少年中国说）",book:"统编版五上 · 2026秋",boss:"化石石怪",qs:[
+   ["《猎人海力布》中，海力布为救乡亲最后变成了？",["石头","大山","老鹰","河流"],0,"他宁可自己变成石头，也要把灾难消息告诉乡亲。"],
+   ["「王师北定中原日，家祭无忘告乃翁」出自哪一首？",["示儿","题临安邸","己亥杂诗","少年中国说"],0,"陆游《示儿》表达至死不渝的爱国心愿。"],
+   ["「少年强则国强」出自哪篇课文？",["少年中国说","圆明园的毁灭","忆读书","古人谈读书"],0,"梁启超《少年中国说》寄望少年担当强国重任。"]]},
+  {u:"第六至八单元（慈母情深 / 航天员写给孩子的信 / 山居秋暝 / 古人谈读书）",book:"统编版五上 · 2026秋",boss:"星河书灵",qs:[
+   ["《慈母情深》中，母亲毫不犹豫给钱让「我」买书，表现了？",["深沉无私的母爱","家里条件很好","书价很便宜","父亲早已同意"],0,"龟裂的手、疲惫的眼神，细节里藏着沉甸甸的爱。"],
+   ["「空山新雨后，天气晚来秋」出自哪首诗？",["山居秋暝","枫桥夜泊","示儿","己亥杂诗"],0,"王维《山居秋暝》描绘雨后山村的清幽秋景。"],
+   ["「知之为知之，不知为不知」强调读书要？",["实事求是","只背不思考","只读一遍","不懂装懂"],0,"出自《古人谈读书》所引《论语》，态度要诚实。"]]}
+ ],
+ "数学":[
+  {u:"第一、二单元 观察简单组合体 / 小数乘法",book:"人教版五上 · 2026秋",boss:"小数精灵",qs:[
+   ["0.8 × 3 = ?",["2.4","24","0.24","3.8"],0,"8×3=24，再点一位小数点，得 2.4。"],
+   ["1.25 × 0.8 = ?",["1","10","0.1","0.8"],0,"125×8=1000，共点三位小数，得 1.000 = 1。"],
+   ["从正面观察小正方体搭成的组合体，看到的是？",["平面图形","立体图形","曲面","圆球"],0,"观察得到的是投影下来的平面视图。"]]},
+  {u:"第三单元 小数除法（循环小数、商的近似数）",book:"人教版五上 · 2026秋",boss:"循环漩涡",qs:[
+   ["7.2 ÷ 0.9 = ?",["8","0.8","80","0.08"],0,"被除数和除数同时扩大 10 倍：72÷9=8。"],
+   ["2 ÷ 3 的商属于哪一类？",["有限小数","循环小数","整数","无限不循环小数"],1,"2÷3=0.666…，6 无限循环，是循环小数。"],
+   ["把商保留一位小数时，应看小数点后第几位？",["第二位","第一位","第三位","个位"],0,"按「四舍五入」看第二位来决定是否进位。"]]},
+  {u:"第四、五单元 图形的运动 / 用字母表示数和数量关系",book:"人教版五上 · 2026秋",boss:"变换魔方",qs:[
+   ["平行四边形沿高剪开再平移，可以转化成？",["长方形","三角形","圆","梯形"],0,"转化后面积不变，用长×宽推导出底×高。"],
+   ["每支笔 a 元，买 5 支一共多少元？",["5a","a+5","a÷5","5+a"],0,"单价×数量 = 总价，省略乘号写作 5a。"],
+   ["正方形边长用 a 表示，它的周长是？",["4a","a²","2a","a+4"],0,"四条边都相等，周长 = 4×边长。"]]},
+  {u:"第六、七单元 多边形的面积 / 可能性",book:"人教版五上 · 2026秋",boss:"面积领主",qs:[
+   ["三角形的面积公式是？",["底×高÷2","底×高","(上底+下底)×高","边长×4"],0,"两个完全一样的三角形可拼成一个平行四边形。"],
+   ["平行四边形的面积 = ？",["底×高","底×高÷2","底+高","边长×边长"],0,"用割补法转化为长方形推导得出。"],
+   ["袋子里全是红球，摸出一个是红球，这件事？",["一定发生","不可能发生","可能发生","无法判断"],0,"全部都是红球，所以「一定」摸到红球。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Different friends & Unit 2 My feelings",book:"PEP 五上 · 新版",boss:"Mood Cloud",qs:[
+   ["形容朋友「乐于助人」用哪个词？",["helpful","shy","lazy","strict"],0,"helpful=乐于助人的，shy=害羞的，lazy=懒惰的。"],
+   ["「I feel happy.」表达的心情是？",["开心","难过","生气","害怕"],0,"happy=开心，sad=难过，angry=生气，afraid=害怕。"],
+   ["关心地问别人「感觉怎么样」，可以说？",["How do you feel?","How much is it?","Where is it?","What colour is it?"],0,"How do you feel? 用来询问感受。"]]},
+  {u:"Unit 3 Work and play & Unit 4 Healthy habits",book:"PEP 五上 · 新版",boss:"Habit Owl",qs:[
+   ["「I often play football after school.」中的 often 意思是？",["经常","从不","偶尔一次","正在"],0,"频度副词：always 总是，often 经常，sometimes 有时，never 从不。"],
+   ["下面哪一项属于健康生活习惯？",["Go to bed early and eat well.","Stay up late every day.","Never eat breakfast.","Play all day without rest."],0,"早睡、好好吃饭才能保持健康。"],
+   ["问「你多久锻炼一次」应该说？",["How often do you exercise?","How many books do you have?","Where do you live?","What's your name?"],0,"How often 用来询问频率。"]]},
+  {u:"Unit 5 Food we eat（食物从哪里来 · 中山教研实例单元）",book:"PEP 五上 · 新版",boss:"Food Vine",qs:[
+   ["「Where does it come from?」是在询问？",["它来自哪里","它多少钱","它好不好吃","是谁做的"],0,"回答常用 It comes from...，本单元聚焦食物来源。"],
+   ["「Carrots are my favourite.」中的 carrots 是？",["胡萝卜","苹果","米饭","鸡蛋"],0,"carrot=胡萝卜，复数是 carrots。"],
+   ["我们吃的米饭主要来自哪种植物？",["rice","cotton","lotus","wheat"],0,"rice 是水稻/米饭；wheat 是小麦，多做面食。"]]},
+  {u:"Unit 6 Nature and us（自然与我们）",book:"PEP 五上 · 新版",boss:"River Spirit",qs:[
+   ["「We should protect the environment.」的意思是？",["我们应该保护环境","我们可以浪费水","我们要多砍树","垃圾不用分类"],0,"protect the environment = 保护环境。"],
+   ["「河流」的英文单词是？",["river","mountain","forest","desert"],0,"river=河流，mountain=山，forest=森林，desert=沙漠。"],
+   ["下面哪项是节约用水的做法？",["Turn off the tap when brushing teeth.","Leave the tap running.","Throw rubbish into the river.","Waste water every day."],0,"刷牙时关掉水龙头，能节约很多水。"]]}
+ ]
+};
+COURSES["6"]={
+ "语文":[
+  {u:"第一、二单元（草原 / 丁香结 / 古诗词三首 / 七律·长征 / 开国大典）",book:"统编版六上 · 2026秋",boss:"草原风魔",qs:[
+   ["「蒙汉情深何忍别，天涯碧草话斜阳」出自哪篇课文？",["草原","丁香结","宿建德江","六月二十七日望湖楼醉书"],0,"老舍《草原》写草原风光与蒙汉情谊。"],
+   ["「红军不怕远征难，万水千山只等闲」出自？",["七律·长征","开国大典","狼牙山五壮士","我的战友邱少云"],0,"毛泽东《七律·长征》概括长征的豪迈气概。"],
+   ["「稻花香里说丰年，听取蛙声一片」出自哪首词？",["西江月·夜行黄沙道中","宿建德江","六月二十七日望湖楼醉书","浪淘沙"],0,"辛弃疾的词描绘夏夜丰收景象。"]]},
+  {u:"第三、四单元（竹节人 / 宇宙生命之谜 / 桥 / 穷人）",book:"统编版六上 · 2026秋",boss:"迷宫星怪",qs:[
+   ["阅读《宇宙生命之谜》这类科普说明文，宜采用哪种方法？",["有目的地阅读、抓关键信息","逐字背诵全文","只读标题就够","随手跳着乱读"],0,"第三单元重点学习「有目的地阅读」，按任务筛选信息。"],
+   ["《桥》中，老支书在洪水来临时怎样安排乡亲过桥？",["让村民先走，儿子最后","自己第一个走","干部先走","儿子先走"],0,"他舍己为人，把生的希望留给群众。"],
+   ["《穷人》中，桑娜抱回西蒙的孩子后的心情是？",["忐忑不安却善良坚定","毫不在意","非常愤怒","立刻把孩子送回去"],0,"矛盾心理的描写更显出她纯朴善良。"]]},
+  {u:"第六单元 保护地球与古诗三首（只有一个地球 / 浪淘沙 / 江南春）",book:"统编版六上 · 2026秋",boss:"烟尘巨兽",qs:[
+   ["《只有一个地球》主要告诉我们？",["地球资源有限，要珍惜和保护","可以随意开采资源","还有无数个地球可搬去","污染无需担心"],0,"课文呼吁精心保护地球这唯一的家园。"],
+   ["「九曲黄河万里沙，浪淘风簸自天涯」出自？",["浪淘沙（其一）","江南春","书湖阴先生壁","宿建德江"],0,"刘禹锡《浪淘沙》写黄河的雄浑气势。"],
+   ["「千里莺啼绿映红，水村山郭酒旗风」描写的是？",["江南春景","边塞风光","秋日枫林","冬日雪原"],0,"杜牧《江南春》勾勒江南明媚春色。"]]},
+  {u:"第七、八单元（两小儿辩日 / 曹冲称象 / 少年闰土 / 有的人）",book:"统编版六上 · 2026秋",boss:"辩日灵兽",qs:[
+   ["《两小儿辩日》中，孔子面对争论的态度是？",["不能决也，实事求是","随意判定谁对","假装知道答案","转身不理"],0,"「孔子不能决也」体现实事求是的态度。"],
+   ["《曹冲称象》中，曹冲用什么办法称出大象的重量？",["用船和石头做等量替换","直接把象抬上大秤","把象分成几块","凭感觉估测"],0,"先把象赶上船划线，再换装石头至同一吃水线，称石头即可。"],
+   ["「有的人活着，他已经死了；有的人死了，他还活着」纪念的是？",["鲁迅","雷锋","孙中山","李大钊"],0,"臧克家《有的人》为纪念鲁迅而作。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 确定位置（数对）",book:"人教版六上 · 2026秋",boss:"坐标暗影",qs:[
+   ["用数对（3，5）表示位置时，第一个数 3 通常表示？",["第 3 列","第 3 行","第 5 列","第 5 行"],0,"数对一般先写列、再写行，即（列，行）。"],
+   ["数对（4，2）和（2，4）表示的位置？",["不同","完全相同","在同一行","在同一列"],0,"列和行互换，位置就变了。"],
+   ["在平面上确定一个物体的位置，一般需要几个数据？",["2 个","1 个","3 个","4 个"],0,"列与行（或方向与距离）两个数据即可确定。"]]},
+  {u:"第二、三单元 分数乘法 / 分数除法（生活中的负数）",book:"人教版六上 · 2026秋",boss:"分数魔导",qs:[
+   ["3/4 × 8 = ?",["6","5","4","7"],0,"8÷4=2，2×3=6。"],
+   ["一个数的 2/3 是 12，这个数是多少？",["18","8","16","24"],0,"已知部分求整体用除法：12÷2/3 = 12×3/2 = 18。"],
+   ["零下 5℃ 记作？",["−5℃","+5℃","5℃","−0.5℃"],0,"零下用负号表示，读作负五摄氏度。"]]},
+  {u:"第四单元 圆",book:"人教版六上 · 2026秋",boss:"圆环守卫",qs:[
+   ["同一个圆里，直径是半径的几倍？",["2 倍","1 倍","3 倍","4 倍"],0,"d = 2r，直径经过圆心且两端都在圆上。"],
+   ["圆周率 π 约等于多少？",["3.14","2.14","3.41","6.28"],0,"π = 周长÷直径，通常取近似值 3.14。"],
+   ["半径 2 cm 的圆，周长约是多少？",["12.56 cm","6.28 cm","3.14 cm","25.12 cm"],0,"C = 2πr = 2×3.14×2 = 12.56 cm。"]]},
+  {u:"第五单元 百分数 / 综合实践「水是生命之源」",book:"人教版六上 · 2026秋",boss:"百分幻兽",qs:[
+   ["25% 化成分数是多少？",["1/4","1/2","1/5","3/4"],0,"25% = 25/100 = 1/4。"],
+   ["200 元的 30% 是多少元？",["60 元","30 元","70 元","50 元"],0,"200×30% = 200×0.3 = 60 元。"],
+   ["商品打八折出售，是按原价的百分之几卖？",["80%","20%","8%","120%"],0,"几折就是十分之几，八折 = 80%。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Amazing places（奇妙的地方）",book:"PEP 六上 · 2026秋新版",boss:"Waterfall Wyrm",qs:[
+   ["「There is a waterfall in the canyon.」这个句型用来？",["描述某地有什么","询问价格","表达喜好","发出邀请"],0,"There is / There are 表示「某地存在某物」。"],
+   ["「There ___ two islands in the lake.」应填？",["are","is","am","be"],0,"后面的 two islands 是复数，用 There are。"],
+   ["「瀑布」的英文单词是？",["waterfall","desert","island","canyon"],0,"waterfall=瀑布，desert=沙漠，island=岛屿，canyon=峡谷。"]]},
+  {u:"Unit 2 Getting together & Unit 3 Healthy life",book:"PEP 六上 · 2026秋新版",boss:"Invite Imp",qs:[
+   ["「Would you like to come to my party?」是在？",["发出邀请","拒绝邀请","询问天气","问路"],0,"Would you like to...? 是礼貌邀请句型。"],
+   ["频度副词 always 的意思是？",["总是","从不","有时","很少"],0,"always(100%) > often > sometimes > never(0%)。"],
+   ["「You should eat more vegetables.」中 should 用来？",["提建议","说明过去","询问数量","表达惊讶"],0,"should + 动词原形，用来给出建议。"]]},
+  {u:"Unit 4 Managing money well & Unit 5 Exploring space",book:"PEP 六上 · 2026秋新版",boss:"Space Wanderer",qs:[
+   ["「How much is this book?」是在问？",["这本书多少钱","这本书有几页","这本书在哪里","谁写了这本书"],0,"How much 用来询问价格（或不可数名词数量）。"],
+   ["「Neil Armstrong ___ on the moon in 1969.」应填？",["landed","land","lands","landing"],0,"in 1969 是过去时间，用一般过去时 landed。"],
+   ["「第一」的英文序数词是？",["first","second","third","fourth"],0,"first(1st)、second(2nd)、third(3rd)、fourth(4th)。"]]},
+  {u:"Unit 6 Energy, nature and us & Revision Learning in museums",book:"PEP 六上 · 2026秋新版",boss:"Energy Titan",qs:[
+   ["「We must save energy.」中的 must 表达？",["责任与必须","随便做","过去习惯","不可能"],0,"must 表示「必须」，强调责任。"],
+   ["参观博物馆时，恰当的行为是？",["Follow the rules and don't touch exhibits.","Touch everything.","Run and shout.","Eat and drink everywhere."],0,"遵守规则、不触摸展品，是文明参观的表现。"],
+   ["风能的「风」，英文是？",["wind","coal","oil","gas"],0,"wind 是风，也属于可再生能源；coal 煤、oil 石油、gas 天然气。"]]}
+ ]
+};
+/* ====== 课本点读章节数据（统编语文/人教数学/PEP英语，对齐课本目录原创编写）====== */
+var CHAPTERS={};
+CHAPTERS["1"]=CHAPTERS["1"]||{};CHAPTERS["2"]=CHAPTERS["2"]||{};
+CHAPTERS["1"]["语文"]=[
+{n:"第一单元 · 识字（天地人/金木水火土/口耳目手足）",bk:"统编版一上",cards:[["天地人你我他","天在上，地在下，人在天地之间生活。天、地、人、你、我、他，是最早认识的六个字。"],["五官和手脚","口说话、耳听声、目看物、手做事、足走路。金木水火土是古人说的五种东西。"]],qs:[["「目」指的是身体的哪个部位？",["眼睛","耳朵","嘴巴","手"],0,"目就是眼睛，用来看东西。"],["「口耳目手足」里，用来走路的是？",["足","口","耳","目"],0,"足就是脚，用来走路。"]]},
+{n:"第二单元 · 汉语拼音（b p m f d t n l）",bk:"统编版一上",cards:[["声母 b p m f","右下半圆 b b b，右上半圆 p p p，两个门洞 m m m，一根拐棍 f f f。声母要读得轻、短。"],["声母 d t n l","d 像鼓槌敲小鼓，t 像伞柄，n 像小门洞，l 像小棍。拼读时声母轻、韵母响。"]],qs:[["右上半圆是哪个声母？",["p","b","d","q"],0,"右上半圆 p p p，右下半圆 b b b。"],["「妈 mā」由哪两部分拼成？",["m 和 a","b 和 a","m 和 i","n 和 a"],0,"声母 m 和韵母 a 相拼读 mā。"]]},
+{n:"第三单元 · 汉语拼音（g k h / j q x / z c s）",bk:"统编版一上",cards:[["g k h 和 j q x","g 像 9 字弯弯，k 有两条腿，h 像小椅子。j q x 小淘气，见了 ü 就挖去两点：ju、qu、xu。"],["平舌音和翘舌音","z、c、s 舌头放平，叫平舌音；zh、ch、sh、r 舌头翘起，叫翘舌音，读时要分清。"]],qs:[["j、q、x 和 ü 相拼时，ü 的两点要？",["去掉","保留","变成 u 上加点","再加一点"],0,"j q x 不和 u 相拼，ü 相拼时省写两点，如 ju、qu、xu。"],["下面哪个是平舌音？",["s","sh","r","zh"],0,"z、c、s 是平舌音，zh、ch、sh、r 是翘舌音。"]]},
+{n:"第四单元 · 课文（秋天/小小的船/江南/四季）",bk:"统编版一上",cards:[["小小的船","弯弯的月儿小小的船，小小的船儿两头尖。这首儿歌把月儿比作小船，读起来又轻又柔。"],["四季的样子","草芽尖尖是春天，荷叶圆圆是夏天，谷穗弯弯是秋天，雪人大肚子是冬天。"]],qs:[["《小小的船》把什么比作小船？",["月儿","太阳","星星","白云"],0,"弯弯的月儿小小的船，是比喻句。"],["《四季》里谷穗怎么样？",["弯弯","尖尖","圆圆","大大"],0,"谷穗弯弯，他鞠着躬说：我就是秋天。"]]},
+{n:"第五单元 · 识字（对韵歌/日月明/小书包/升国旗）",bk:"统编版一上",cards:[["对韵歌","云对雨，雪对风。花对树，鸟对虫。山清对水秀，柳绿对桃红。对子上下句字数一样、意思相对。"],["会意字","日月明——日和月合起来很亮就是「明」；小土尘——小土就是「尘」。把两个字的意思合起来造成新字。"]],qs:[["「云对雨」，那「雪」对什么？",["风","树","虫","山"],0,"云对雨，雪对风，是《对韵歌》里的句子。"],["日+月=？",["明","朋","晶","森"],0,"日和月合起来就是「明」，很亮的意思。"]]},
+{n:"第六单元 · 课文（影子/比尾巴/青蛙写诗/雨点儿）",bk:"统编版一上",cards:[["比尾巴","猴子的尾巴长，兔子的尾巴短，松鼠的尾巴好像一把伞，孔雀的尾巴最好看。"],["标点符号","青蛙写诗，小蝌蚪当逗号，水泡泡当句号，一串水珠当省略号——原来诗里要用标点符号。"]],qs:[["谁的尾巴好像一把伞？",["松鼠","猴子","兔子","公鸡"],0,"松鼠的尾巴大大的，好像一把伞。"],["小蝌蚪在青蛙的诗里当什么？",["逗号","句号","问号","省略号"],0,"小蝌蚪游哇游，像个小逗号。"]]},
+{n:"第七单元 · 课文（明天要远足/大还是小/项链）",bk:"统编版一上",cards:[["项链","大海的项链是浪花，小娃娃的项链是贝壳和海螺——用「项链」打比方，写出大海和娃娃的快乐。"],["大还是小","自己穿衣服系鞋带的时候觉得自己大，够不到按钮听不懂广播的时候觉得自己小——长大是一点一点的。"]],qs:[["大海的「项链」是什么？",["浪花","珍珠","石头","小鱼"],0,"大海的项链是雪白雪白的浪花。"],["《明天要远足》里小朋友为什么睡不着？",["太盼望远足了","做噩梦","生病了","不想去"],0,"翻过来翻过去，心里装着对远足的盼望。"]]},
+{n:"第八单元 · 课文（乌鸦喝水/小蜗牛）",bk:"统编版一上",cards:[["乌鸦喝水","瓶子里的水不多，乌鸦把小石子一颗一颗放进去，水面慢慢升高，乌鸦就喝到水了。"],["小蜗牛","小蜗牛爬得慢，春天出发，到夏天、秋天、冬天才看到不同的风景——慢慢来也能有收获。"]],qs:[["乌鸦用什么办法喝到水？",["往瓶里放小石子","把瓶子推倒","等雨下","飞走了"],0,"小石子让水位升高，乌鸦动脑筋解决了困难。"],["乌鸦喝水的故事告诉我们？",["遇事要动脑筋","石头很好吃","别学乌鸦","水很少"],0,"遇到困难要善于观察、动脑筋想办法。"]]}
+];
+CHAPTERS["1"]["数学"]=[
+{n:"第一单元 · 准备课（数一数/比多少）",bk:"人教版一上",cards:[["数一数","数数要按顺序一个一个数：1、2、3……最后数到几，就有几个。"],["比多少","一个对一个正好对完，就是一样多；有剩的就是多，有缺的就是少。"]],qs:[["数数时应该怎样数？",["按顺序一个一个数","随便数","只数大的","两个一起数"],0,"按顺序数才不会数错、数漏。"],["一个对一个正好对完，说明两样东西？",["一样多","左边多","右边多","不能比"],0,"一一对应正好对完，就是同样多。"]]},
+{n:"第二单元 · 位置（上下前后左右）",bk:"人教版一上",cards:[["上下","上和下是相对的，要说清楚「谁在谁的上面」；位置变了，说法也会变。"],["左右","写字的手是右手，另一只就是左手。两个人面对面站，左右正好相反。"]],qs:[["判断左右时，常看哪只手写字？",["右手","左手","脚","眼睛"],0,"大多数人用右手写字，可以帮忙判断左右。"],["说「上下」时要说明什么？",["谁和谁比","颜色","大小","重量"],0,"上下是相对的，必须说清谁和谁比。"]]},
+{n:"第三单元 · 1-5 的认识和加减法",bk:"人教版一上",cards:[["1 到 5","1、2、3、4、5，后面的数比前面多 1。「几个」表示数量，「第几」表示顺序。"],["5 以内加减法","加法是把数合起来：3+2=5；减法是去掉一部分：5−2=3。"]],qs:[["3+2=？",["5","4","6","3"],0,"3 和 2 合起来一共是 5。"],["从 1 数起，第 3 个数是？",["3","2","4","5"],0,"第 1、2、3 个数，第 3 个就是 3。"]]},
+{n:"第四单元 · 认识图形（一）",bk:"人教版一上",cards:[["四种立体图形","长方体方方长长，正方体四四方方每面一样，圆柱像柱子，球圆圆的。"],["滚一滚","能到处滚的是球，直着滚的是圆柱；立得稳的是长方体和正方体。"]],qs:[["每个面都一样的方方块是？",["正方体","长方体","圆柱","球"],0,"正方体 6 个面都是一样大的正方形。"],["圆圆的能到处滚的是？",["球","正方体","长方体","三角板"],0,"球圆圆的，能向各个方向滚动。"]]},
+{n:"第五单元 · 6-10 的认识和加减法",bk:"人教版一上",cards:[["6 到 10","6 比 5 多 1，10 比 9 多 1。数到 10 以后就要进入两位数啦。"],["连加连减","连加从左往右算：2+3+1，先算 2+3=5，再算 5+1=6。"]],qs:[["9−4=？",["5","4","6","3"],0,"从 9 里去掉 4，还剩 5。"],["2+3+1=？",["6","5","7","4"],0,"先算 2+3=5，再算 5+1=6。"]]},
+{n:"第六单元 · 11-20 各数的认识",bk:"人教版一上",cards:[["个位和十位","11 里面有 1 个十和 1 个一。右起第一位是个位，第二位是十位。"],["数序","10、11、12……19、20。19 添上 1 就是 20。"]],qs:[["14 里面有？",["1 个十和 4 个一","4 个十和 1 个一","14 个十","没有一"],0,"14 的十位是 1，个位是 4。"],["19 添上 1 是？",["20","18","10","21"],0,"19 再数一个就是 20。"]]},
+{n:"第七单元 · 认识钟表",bk:"人教版一上",cards:[["认识整时","分针指向 12，时针指向几就是几时。"],["钟面","钟面上有 12 个大格，时针又粗又短走得慢，分针又细又长走得快。"]],qs:[["分针指 12、时针指 8 是几时？",["8 时","12 时","4 时","9 时"],0,"分针指 12 是整时，时针指 8 就是 8 时。"],["钟面上有多少个大格？",["12","10","24","60"],0,"钟面一圈有 12 个大格。"]]},
+{n:"第八单元 · 20 以内的进位加法",bk:"人教版一上",cards:[["凑十法","9+4：把 4 分成 1 和 3，9 凑 1 得 10，10+3=13。凑十法是先把大数凑成 10。"],["满十进一","个位相加满十，要向十位进 1。"]],qs:[["9+5=？",["14","15","13","12"],0,"9 凑 1 得 10，5 分成 1 和 4，10+4=14。"],["8+4=？",["12","11","13","14"],0,"8 凑 2 得 10，4 分成 2 和 2，10+2=12。"]]}
+];
+CHAPTERS["2"]["语文"]=[
+{n:"第一单元 · 课文（小蝌蚪找妈妈/我是什么/植物妈妈有办法）",bk:"统编版二上",cards:[["小蝌蚪变青蛙","小蝌蚪先长出两条后腿，再长出前腿，尾巴变短，最后变成小青蛙。"],["植物妈妈有办法","蒲公英靠风传播，苍耳挂在动物皮毛上，豌豆靠太阳晒——植物传播种子各有妙招。"]],qs:[["小蝌蚪长大后变成了？",["青蛙","乌龟","小鱼","螃蟹"],0,"小蝌蚪慢慢长腿、尾巴变短，变成青蛙。"],["苍耳的种子靠什么传播？",["挂在动物皮毛上","风吹","水流","自己飞"],0,"苍耳有尖尖的刺，能挂在动物的皮毛上。"]]},
+{n:"第二单元 · 识字（场景歌/树之歌/拍手歌/田家四季歌）",bk:"统编版二上",cards:[["树之歌","杨树高，榕树壮，枫叶秋天红彤彤，松树四季绿油油——认识树木的名字和特点。"],["田家四季歌","春季播种，夏季采桑养蚕，秋季收稻谷，冬季雪初晴——农民一年四季都有农活。"]],qs:[["秋天的枫叶是什么颜色？",["红彤彤","白花花","绿油油","黑洞洞"],0,"枫树到了秋天，叶儿红彤彤的。"],["采桑养蚕主要在哪个季节？",["夏季","冬季","秋季","春季"],0,"《田家四季歌》里说夏季里，农事忙，采桑养蚕又插秧。"]]},
+{n:"第三单元 · 课文（曹冲称象/玲玲的画/一封信/妈妈睡了）",bk:"统编版二上",cards:[["曹冲称象","把大象牵上船刻下水位线，再往船上装石头到同一水位，称一称石头就知道大象多重。"],["玲玲的画","画弄脏了别着急，在脏的地方画只小花狗，反而更生动——坏事有时能变成好事。"]],qs:[["曹冲用什么代替大象称重？",["石头","木头","水","沙子"],0,"石头装到同一水位线，石头的总重量就等于大象的重量。"],["玲玲在弄脏的地方画了？",["小花狗","小花猫","大老虎","小房子"],0,"弄脏的地方画只小花狗，画变得更好看了。"]]},
+{n:"第四单元 · 课文（古诗二首/黄山奇石/日月潭/葡萄沟）",bk:"统编版二上",cards:[["登鹳雀楼","白日依山尽，黄河入海流。欲穷千里目，更上一层楼——站得高，才能看得远。"],["黄山奇石","仙桃石、猴子观海、金鸡叫天都——黄山的怪石千奇百怪，人们用想象给它们起了名字。"]],qs:[["「欲穷千里目」的下一句是？",["更上一层楼","黄河入海流","白日依山尽","一览众山小"],0,"欲穷千里目，更上一层楼。"],["《望庐山瀑布》的作者是？",["李白","杜甫","白居易","王维"],0,"飞流直下三千尺，疑是银河落九天，是李白写的。"]]},
+{n:"第五单元 · 课文（坐井观天/寒号鸟/我要的是葫芦）",bk:"统编版二上",cards:[["坐井观天","青蛙说天只有井口那么大，小鸟说天无边无际——看问题要跳出小圈子，眼界才宽。"],["寒号鸟","寒号鸟冬天快到了还不垒窝，得过且过，最后冻死在岩缝里——今天的事今天做，不能拖延。"]],qs:[["《坐井观天》里谁和谁在对话？",["青蛙和小鸟","公鸡和鸭子","猫和老鼠","牛和羊"],0,"井底的青蛙和天上的小鸟争天的大小。"],["寒号鸟最后怎么了？",["冻死了","垒好了窝","飞走了","变成凤凰"],0,"得过且过，不早点垒窝，最后冻死了。"]]},
+{n:"第六单元 · 课文（朱德的扁担/难忘的泼水节）",bk:"统编版二上",cards:[["朱德的扁担","朱德同志和战士们一起下山挑粮，战士们心疼他藏了他的扁担，他又找来一根写上名字——和大家同甘共苦。"],["难忘的泼水节","周总理和傣族人民一起过泼水节，泼水祝福——尊敬各民族的风俗，就像一家人。"]],qs:[["战士们藏朱德的扁担是因为？",["心疼他太累","想偷走","扁担坏了","开玩笑"],0,"大家心疼朱德同志，怕他累着，就把他的扁担藏了起来。"],["泼水节是哪个民族的节日？",["傣族","汉族","藏族","苗族"],0,"泼水节是傣族最隆重的节日。"]]},
+{n:"第七单元 · 课文（古诗二首/雾在哪里/雪孩子）",bk:"统编版二上",cards:[["夜宿山寺","危楼高百尺，手可摘星辰。不敢高声语，恐惊天上人——楼高得好像伸手能摘到星星。"],["敕勒歌","天苍苍，野茫茫，风吹草低见牛羊——大草原辽阔壮美，风把草吹弯就能看见牛羊。"]],qs:[["「手可摘星辰」说明楼怎么样？",["很高","很矮","很旧","很小"],0,"楼高百尺，好像伸手就能摘到星星。"],["「风吹草低见牛羊」的「见」读作？",["xiàn","jiàn","kàn","wàng"],0,"这里的「见」同「现」，是出现的意思。"]]},
+{n:"第八单元 · 课文（狐假虎威/狐狸分奶酪/纸船和风筝/风娃娃）",bk:"统编版二上",cards:[["狐假虎威","狐狸借着老虎的威风吓跑了百兽——仗势欺人的把戏，最后会被识破。"],["纸船和风筝","纸船和风筝让松鼠和小熊成了好朋友，吵架以后又是它们把友谊带了回来——友谊要主动维护。"]],qs:[["「狐假虎威」中「假」的意思是？",["借助","真假","放假","假冒产品"],0,"假是借用的意思，狐狸借着老虎的威风。"],["松鼠和小熊靠什么和好？",["纸船和风筝","礼物","吵架","搬家"],0,"纸船和风筝带着问候，让它们重新成为好朋友。"]]}
+];
+CHAPTERS["2"]["数学"]=[
+{n:"第一单元 · 长度单位",bk:"人教版二上",cards:[["厘米和米","量短的物体用厘米，量长的距离用米。1 米=100 厘米。"],["线段","线段有两个端点，可以量出长度。测量时把尺子的 0 刻度对准物体的一端。"]],qs:[["1 米=？厘米",["100","10","50","1000"],0,"米和厘米之间的进率是 100。"],["量一支铅笔的长度用什么单位合适？",["厘米","米","千米","克"],0,"铅笔不长，用厘米合适。"]]},
+{n:"第二单元 · 100 以内的加法和减法（二）",bk:"人教版二上",cards:[["竖式计算","相同数位对齐，从个位算起，个位满十向十位进 1。"],["连加连减","按从左到右的顺序算，前一步的结果给下一步用。"]],qs:[["36+27=？",["63","62","53","64"],0,"6+7=13 满 10 进 1，30+20+10=60，一共 63。"],["82−45=？",["37","38","27","36"],0,"个位 2−5 不够减，向十位借 1，12−5=7，70−40=30，得 37。"]]},
+{n:"第三单元 · 角的初步认识",bk:"人教版二上",cards:[["认识角","角有一个顶点和两条边。角的大小和边的长短没有关系，和两边张口的大小有关。"],["直角、锐角和钝角","三角尺上最大的角是直角；比直角小的叫锐角，比直角大的叫钝角。"]],qs:[["角有几个顶点？",["1 个","2 个","3 个","没有"],0,"角是由一个顶点和两条边组成的。"],["比直角大的角是？",["钝角","锐角","直角","圆角"],0,"钝角比直角大，锐角比直角小。"]]},
+{n:"第四单元 · 表内乘法（一）",bk:"人教版二上",cards:[["乘法的意义","3+3+3+3 写成 3×4，4 个 3 相加用乘法算更简便。"],["乘法口诀 1-5","一一得一，三五十五，四五二十——口诀要背得滚瓜烂熟。"]],qs:[["4 个 3 相加写成乘法是？",["3×4","3+4","4×3×3","3+3"],0,"相同加数是 3，个数是 4，写成 3×4。"],["三五？",["十五","十","二十","二十五"],0,"三五十五：3×5=15。"]]},
+{n:"第五单元 · 观察物体（一）",bk:"人教版二上",cards:[["换个方向看","从前面、侧面、上面观察同一个物体，看到的形状可能不一样。"],["辨认位置","观察的位置不同，看到的画面也不同——多换个角度看看。"]],qs:[["观察物体可以从哪些方向看？",["前后左右上都可以","只能看前面","只能看侧面","只有一个方向"],0,"观察物体可以从不同方向，看到的可能不同。"],["看到汽车侧面的人站在汽车的？",["旁边","正前方","正后方","底下"],0,"看到侧面说明站在车的侧边。"]]},
+{n:"第六单元 · 表内乘法（二）",bk:"人教版二上",cards:[["6-9 的口诀","六七四十二，七八五十六，九九八十一——大数的口诀也要背熟。"],["乘加乘减","3×4+2 先算乘法再算加法：12+2=14。"]],qs:[["七八？",["五十六","四十二","六十三","四十九"],0,"七八五十六：7×8=56。"],["3×4+2=？",["14","24","10","9"],0,"先算 3×4=12，再算 12+2=14。"]]},
+{n:"第七单元 · 认识时间",bk:"人教版二上",cards:[["几时几分","时针走过几就是几时多，分针走 1 大格是 5 分钟。8 时 20 分：时针刚过 8，分针指向 4。"],["1 时=60 分","分针走一圈是 60 分，这时时针正好走 1 大格。"]],qs:[["分针走 1 大格是几分？",["5 分","1 分","10 分","60 分"],0,"分针走 1 小格是 1 分，1 大格是 5 分。"],["1 时=？分",["60","30","100","24"],0,"分针走一圈，1 时=60 分。"]]},
+{n:"第八单元 · 数学广角（搭配）",bk:"人教版二上",cards:[["排列","用 1、2 组成两位数：12 和 21——排数字讲究顺序。"],["组合","3 件上衣配 2 条裤子，一共 3×2=6 种穿法——用乘法算搭配。"]],qs:[["用 1、2、3 组成两位数（不重复），能组几个？",["6 个","3 个","9 个","5 个"],0,"十位 3 种选法、个位 2 种，3×2=6 个。"],["2 件上衣配 3 条裤子有几种穿法？",["6 种","5 种","3 种","2 种"],0,"2×3=6 种搭配。"]]}
+];
+
+CHAPTERS["3"]=CHAPTERS["3"]||{};CHAPTERS["4"]=CHAPTERS["4"]||{};
+CHAPTERS["3"]["语文"]=[
+{n:"第一单元 · 学校生活（大青树下的小学/花的学校/不懂就要问）",bk:"统编版三上",cards:[["大青树下的小学","边疆小学的同学来自不同民族，一起上课一起游戏，连小鸟都不出声了——多民族同学快乐地学习。"],["不懂就要问","孙中山小时候读背课文，不懂就大胆问先生——学问学问，不懂就要问。"]],qs:[["《不懂就要问》的主人公小时候是谁？",["孙中山","毛泽东","孔子","李白"],0,"讲的是孙中山小时候私塾读书的故事。"],["《花的学校》的作者是？",["泰戈尔","安徒生","格林兄弟","叶圣陶"],0,"《花的学校》选自印度诗人泰戈尔的作品。"]]},
+{n:"第二单元 · 金秋时节（古诗三首/铺满金色巴掌的水泥道/秋天的雨）",bk:"统编版三上",cards:[["秋天的雨","秋天的雨是一把钥匙，打开秋天的大门；它藏着好闻的气味，落叶是小昆虫的电报——拟人写法把秋雨写活了。"],["古诗里的秋天","《山行》：停车坐爱枫林晚，霜叶红于二月花——秋天经霜的枫叶比春天的花还红。"]],qs:[["「霜叶红于二月花」写的季节是？",["秋天","春天","冬天","夏天"],0,"霜叶是秋天的枫叶，比二月的春花还红。"],["秋天的雨像什么？",["一把钥匙","一把伞","一扇门","一封信"],0,"秋天的雨是一把钥匙，带着清凉和温柔。"]]},
+{n:"第三单元 · 童话王国（去年的树/那一定会很好/在牛肚子里旅行）",bk:"统编版三上",cards:[["去年的树","树和鸟儿约定明年再唱歌给树听；树被做成了火柴，鸟儿就对着灯火唱起歌——信守承诺的友情。"],["在牛肚子里旅行","红头被牛卷进嘴里，青头教它躲进第一个胃再随牛反刍出来——牛有四个胃，还会反刍。"]],qs:[["牛有几个胃？",["四个","两个","三个","一个"],0,"牛有四个胃，吃进去的草会重新回到嘴里细细咀嚼，叫反刍。"],["鸟儿最后对谁唱歌？",["灯火","大树","树根","孩子们"],0,"树变成了火柴点亮的灯，鸟儿对着灯火唱起了去年的歌。"]]},
+{n:"第四单元 · 预测策略（总也倒不了的老屋/胡萝卜先生的长胡子/不会叫的狗）",bk:"统编版三上",cards:[["总也倒不了的老屋","老屋想倒下休息，小猫、老母鸡、小蜘蛛都来求助，老屋一次次答应——善良让老屋一直站着。"],["边读边预测","读书时可以根据题目、插图和前面的情节，猜一猜后面会发生什么——预测让阅读更有趣。"]],qs:[["老屋一直没有倒下，是因为？",["一直帮助小动物","特别结实","天天修","不想倒"],0,"为了帮助小动物，老屋一次次说：请再站一会儿。"],["胡萝卜先生的长胡子帮了什么忙？",["当绳子晾小鸟尿布、放风筝等","没有用","当拐杖","扫马路"],0,"长胡子正好被需要绳子的人用上，帮了不少忙。"]]},
+{n:"第五单元 · 习作单元（搭船的鸟/金色的草地）",bk:"统编版三上",cards:[["搭船的鸟","翠鸟羽毛是彩色的，长着红色的长嘴，捕鱼又快又准——观察要抓住颜色和动作。"],["金色的草地","蒲公英早上合拢、中午张开，草地颜色随之变化——只有连续观察才会有新发现。"]],qs:[["翠鸟的嘴是什么颜色？",["红色","黄色","黑色","绿色"],0,"翠鸟有一张红色的长嘴。"],["草地变成金色是因为？",["蒲公英的张开合拢","太阳太晒","秋天落叶","涂了颜料"],0,"蒲公英张开时是金色，合拢时是绿色。"]]},
+{n:"第六单元 · 祖国山河（古诗三首/富饶的西沙群岛/海滨小城/美丽的小兴安岭）",bk:"统编版三上",cards:[["望天门山","天门中断楚江开，碧水东流至此回——李白乘船经过天门山，写下雄伟景色。"],["富饶的西沙群岛","西沙群岛海水五光十色，海底有珊瑚、海参、大龙虾——风景优美、物产丰富。"]],qs:[["《望天门山》的作者是？",["李白","杜甫","苏轼","王安石"],0,"天门中断楚江开，是李白的名句。"],["西沙群岛在我国的哪片海？",["南海","东海","渤海","黄海"],0,"西沙群岛位于南海，是我国的海疆宝岛。"]]},
+{n:"第七单元 · 我与自然（大自然的声音/读不完的大书/父亲、树林和鸟）",bk:"统编版三上",cards:[["大自然的声音","风是大自然的音乐家，水也是音乐家，动物是歌手——从声音的角度写大自然。"],["爱鸟的父亲","父亲能一眼看出树林里有没有鸟：看树叶抖动，听鸟叫声——细心观察，爱鸟护鸟。"]],qs:[["大自然的音乐家是谁？",["风和水","太阳","月亮","大山"],0,"风是大自然的音乐家，水也是音乐家。"],["父亲怎么知道树林里有鸟？",["看树叶抖动、听鸟叫","摸树干","问别人","看脚印"],0,"清晨树叶在抖动，鸟的歌声很干净，父亲就知道有鸟。"]]},
+{n:"第八单元 · 美好品质（司马光/掌声/灰雀）",bk:"统编版三上",cards:[["司马光砸缸","小伙伴掉进大水缸，别的孩子慌了，司马光搬起石头砸破水缸放水救人——遇到危险要冷静想办法。"],["掌声","英子腿脚不方便不敢上台，同学们的掌声给了她勇气——掌声是鼓励，更是尊重。"]],qs:[["司马光用什么办法救了小伙伴？",["砸缸放水","伸手拉他","跑去找大人","跳进缸里"],0,"砸破水缸让水流走，小伙伴就得救了。"],["《灰雀》里男孩把灰雀怎么了？",["抓走又放回来","吃掉了","卖掉了","送给别人"],0,"男孩抓走了灰雀，在列宁的感召下又把它放了回来。"]]}
+];
+CHAPTERS["3"]["数学"]=[
+{n:"第一单元 · 时分秒",bk:"人教版三上",cards:[["认识秒","秒针走得最快，走 1 小格是 1 秒；1 分=60 秒。"],["计算经过时间","经过时间=结束时刻−开始时刻。8:10 上课、8:30 下课，经过了 20 分钟。"]],qs:[["1 分=？秒",["60","100","30","24"],0,"秒针走一圈是 60 秒，正好 1 分钟。"],["从 8:05 到 8:25 经过了？",["20 分","30 分","15 分","25 分"],0,"25−5=20，经过 20 分钟。"]]},
+{n:"第二单元 · 万以内的加法和减法（一）",bk:"人教版三上",cards:[["口算两位数加减","35+24：先算 30+20=50，再算 5+4=9，合起来是 59。"],["几百几十加减","370+480：先算 37+48=85，再补一个 0 得 850。"]],qs:[["340+260=？",["600","610","590","500"],0,"34+26=60，补 0 得 600。"],["52+37=？",["89","87","90","79"],0,"50+30=80，2+7=9，一共 89。"]]},
+{n:"第三单元 · 测量",bk:"人教版三上",cards:[["毫米、分米、千米","1 厘米=10 毫米，1 分米=10 厘米，1 千米=1000 米。"],["吨","称很重的物体用吨：1 吨=1000 千克。一头大象约重 4 吨。"]],qs:[["1 千米=？米",["1000","100","10","10000"],0,"千米是比米大的长度单位，1 千米=1000 米。"],["一头大象大约重？",["4 吨","4 千克","40 克","4 克"],0,"大象很重，要用吨作单位。"]]},
+{n:"第四单元 · 万以内的加法和减法（二）",bk:"人教版三上",cards:[["三位数笔算加减","相同数位对齐，从个位算起；哪一位满十就向前一位进 1，不够减就向前一位借 1。"],["验算","加法可以交换加数验算；减法用「差+减数=被减数」验算。"]],qs:[["445+298=？",["743","733","753","742"],0,"445+298=743，别忘进位。"],["验算 600−258=342，正确的是？",["342+258=600","600+342=942","258−342","600+258"],0,"差+减数应该等于被减数。"]]},
+{n:"第五单元 · 倍的认识",bk:"人教版三上",cards:[["求一个数的几倍","7 的 3 倍是 7×3=21——求几倍用乘法。"],["求一个数是另一个数的几倍","35 是 7 的几倍？35÷7=5——「几倍」用除法求。"]],qs:[["6 的 4 倍是？",["24","10","2","18"],0,"6×4=24。"],["24 是 6 的几倍？",["4","3","5","6"],0,"24÷6=4 倍。"]]},
+{n:"第六单元 · 多位数乘一位数",bk:"人教版三上",cards:[["笔算乘法","从个位乘起，哪一位满几十就向前一位进几。123×3：3×3=9、2×3=6、1×3=3，得 369。"],["0 的乘法","0 和任何数相乘都得 0。"]],qs:[["214×2=？",["428","418","424","228"],0,"214×2=428。"],["0×8+5=？",["5","40","0","85"],0,"0×8=0，0+5=5。"]]},
+{n:"第七单元 · 长方形和正方形",bk:"人教版三上",cards:[["四边形的特征","长方形对边相等、四个角都是直角；正方形四条边都相等、四个角都是直角。"],["周长","封闭图形一周的长度叫周长。长方形周长=(长+宽)×2；正方形周长=边长×4。"]],qs:[["长方形的周长公式是？",["(长+宽)×2","长×宽","长+宽","边长×4"],0,"长+宽算一组，两条所以要乘 2。"],["正方形边长 5 厘米，周长是？",["20 厘米","10 厘米","25 厘米","15 厘米"],0,"5×4=20 厘米。"]]},
+{n:"第八单元 · 分数的初步认识",bk:"人教版三上",cards:[["几分之一","把蛋糕平均分成 4 份，每份是它的四分之一，写作 1/4——平均分是分数的前提。"],["同分母分数加减","分母不变，分子相加减：2/8+3/8=5/8。"]],qs:[["把西瓜平均分成 8 份，每份是它的？",["八分之一","四分之一","二分之一","十六分之一"],0,"平均分成 8 份，每份就是八分之一。"],["1/5+2/5=？",["3/5","3/10","2/5","1/5"],0,"分母不变，1+2=3，得 3/5。"]]},
+{n:"第九单元 · 数学广角（集合）",bk:"人教版三上",cards:[["集合圈","两个圈重叠的部分表示「既……又……」：既参加跳绳又参加踢毽的同学放中间。"],["重叠问题","两项都参加的人被算了两次，算总人数时要减去重复的。"]],qs:[["集合圈重叠部分表示什么？",["两项都参加","只参加一项","都不参加","总人数"],0,"重叠部分是两项活动都参加的人。"],["8 人跳绳、6 人踢毽、2 人两项都参加，一共几人？",["12","14","16","10"],0,"8+6−2=12 人。"]]}
+];
+CHAPTERS["3"]["英语"]=[
+{n:"Unit 1 · Hello!",bk:"PEP 三年级上册",cards:[["打招呼","Hello! Hi! 你好！I'm Sarah. 我是萨拉——自我介绍用 I'm + 名字。What's your name? 你叫什么名字？"],["文具单词","ruler 尺子、pencil 铅笔、eraser 橡皮、crayon 蜡笔、bag 书包、pen 钢笔、school 学校。"]],qs:[["ruler 是什么意思？",["尺子","钢笔","书包","橡皮"],0,"ruler 是尺子。"],["自我介绍应该说？",["I'm Mike.","Goodbye.","What's your name?","OK!"],0,"I'm + 名字表示我是……"]]},
+{n:"Unit 2 · Colours",bk:"PEP 三年级上册",cards:[["颜色单词","red 红色、yellow 黄色、green 绿色、blue 蓝色、black 黑色、white 白色、brown 棕色、orange 橙色。"],["介绍与问候","This is Miss Green. 这位是格林小姐。Nice to meet you. 见到你很高兴。Good morning! 早上好！"]],qs:[["white 是什么颜色？",["白色","黑色","红色","绿色"],0,"white 是白色，black 是黑色。"],["见到新朋友要说？",["Nice to meet you.","Goodbye.","What's your name?","I'm fine."],0,"初次见面说 Nice to meet you. 很高兴认识你。"]]},
+{n:"Unit 3 · Look at me!",bk:"PEP 三年级上册",cards:[["身体部位","head 头、ear 耳朵、eye 眼睛、nose 鼻子、face 脸、mouth 嘴、arm 手臂、hand 手、leg 腿、foot 脚。"],["问候身体","How are you? 你好吗？—I'm fine, thank you. 我很好，谢谢。Look at me! 看我！"]],qs:[["ear 是身体的哪个部位？",["耳朵","眼睛","嘴巴","手"],0,"ear 是耳朵，eye 是眼睛。"],["回答 How are you? 要说？",["I'm fine, thank you.","My name is Lily.","Goodbye.","OK!"],0,"我很好，谢谢：I'm fine, thank you.。"]]},
+{n:"Unit 4 · We love animals",bk:"PEP 三年级上册",cards:[["动物单词","cat 猫、dog 狗、monkey 猴子、panda 熊猫、rabbit 兔子、duck 鸭子、pig 猪、bear 熊、tiger 老虎、elephant 大象。"],["表达喜爱","Look! A panda! 看！一只熊猫！Cool! Super! Great! Wow! 表示赞叹。I like it. 我喜欢它。"]],qs:[["elephant 是什么动物？",["大象","老虎","猴子","熊猫"],0,"elephant 是大象。"],["表示「太棒了！」可以用？",["Super!","Milk.","Bag.","Ear."],0,"Cool!、Super!、Great! 都可以表示赞叹。"]]},
+{n:"Unit 5 · Let's eat!",bk:"PEP 三年级上册",cards:[["食物单词","bread 面包、juice 果汁、egg 鸡蛋、milk 牛奶、water 水、cake 蛋糕、fish 鱼、rice 米饭。"],["吃喝用语","I'm hungry. 我饿了。Have some bread. 吃点面包吧。Thank you. 谢谢。You're welcome. 不客气。"]],qs:[["milk 是什么？",["牛奶","面包","水","蛋糕"],0,"milk 是牛奶。"],["别人请你吃东西，你要说？",["Thank you.","I'm hungry.","Water.","Bye."],0,"接受别人好意要说 Thank you. 谢谢。"]]},
+{n:"Unit 6 · Happy birthday!",bk:"PEP 三年级上册",cards:[["数字 1-10","one、two、three、four、five、six、seven、eight、nine、ten——1 到 10 要会认会读。"],["生日用语","Happy birthday! 生日快乐！This gift is for you. 这是给你的礼物。How many plates? 多少个盘子？—Six. 六个。"]],qs:[["seven 是几？",["7","6","8","9"],0,"seven 是 7，six 是 6，eight 是 8。"],["朋友过生日要说？",["Happy birthday!","How many?","I'm hungry.","Look at me!"],0,"Happy birthday! 祝你生日快乐！"]]}
+];
+CHAPTERS["3"]["数学复习"]=CHAPTERS["3"]["数学复习"]||[];
+CHAPTERS["4"]["语文"]=[
+{n:"第一单元 · 自然之美（观潮/走月亮/现代诗二首/繁星）",bk:"统编版四上",cards:[["观潮","钱塘江大潮被称为天下奇观：潮来时白浪翻滚、声音山崩地裂——按潮来前、潮来时、潮头过后的顺序写。"],["走月亮","我和阿妈在月光下散步，溪水叮咚、鹅卵石发光——「啊，我和阿妈走月亮」反复出现，充满温情。"]],qs:[["钱塘江大潮最壮观的时间常在？",["农历八月十八","正月初一","五月初五","九月九日"],0,"农历八月十八是一年一度的观潮日。"],["《走月亮》中反复出现的句子是？",["我和阿妈走月亮","月亮真美","回家吧","看星星"],0,"反复出现让情感层层加深。"]]},
+{n:"第二单元 · 思考与发现（一个豆荚里的五粒豆/蝙蝠和雷达/呼风唤雨的世纪/蝴蝶的家）",bk:"统编版四上",cards:[["蝙蝠和雷达","科学家做了三次实验发现：蝙蝠夜里飞行靠嘴和耳朵配合探路——人们由此发明了雷达。"],["阅读时提问","从不同角度提问：针对全文提、针对部分提、联系生活提——爱提问才能读得更懂。"]],qs:[["蝙蝠夜里飞行靠什么探路？",["嘴和耳朵配合","眼睛","鼻子","翅膀"],0,"嘴发出超声波，耳朵接收回声。"],["雷达是根据哪种动物发明的？",["蝙蝠","老鹰","蜜蜂","萤火虫"],0,"雷达的原理和蝙蝠探路一样。"]]},
+{n:"第三单元 · 观察日记（爬山虎的脚/蟋蟀的住宅）",bk:"统编版四上",cards:[["爬山虎的脚","爬山虎的脚是茎上长出的细丝，像蜗牛的触角，触着墙就变成小圆片巴住墙——连续细致的观察才能写清楚。"],["蟋蟀的住宅","蟋蟀自己一点一点挖掘住宅：倾斜的隧道、平台、草丛做的门——不起眼的虫子也有伟大的工程。"]],qs:[["爬山虎的脚什么样？",["细丝带小圆片","吸盘","爪子","卷须"],0,"茎上长细丝，触墙变圆片巴住墙。"],["蟋蟀的住宅是？",["自己一点一点挖的","现成的洞穴","捡来的","别人送的"],0,"蟋蟀不肯随遇而安，自己认真选址挖掘。"]]},
+{n:"第四单元 · 神话单元（盘古开天地/精卫填海/普罗米修斯/女娲补天）",bk:"统编版四上",cards:[["盘古开天地","盘古用斧头劈开混沌的宇宙，他的身体化作日月星辰、江河山川——中国创世神话。"],["精卫填海","炎帝的小女儿溺亡后化作精卫鸟，常常衔来西山的木石填东海——坚持不懈的精神。"]],qs:[["盘古的身体最后变成了？",["世间万物","一座山","一片海","一棵树"],0,"双目变日月，血液变江河，身体化作万物。"],["精卫用什么填海？",["木石","沙子","树枝","贝壳"],0,"精卫衔着西山的木石，一趟趟飞向东海。"]]},
+{n:"第五单元 · 习作单元（麻雀/爬天都峰）",bk:"统编版四上",cards:[["麻雀","老麻雀像一块石头似的落在猎狗面前，护住小麻雀——把动作写具体，画面就有了力量。"],["把事情写清楚","按顺序写清起因、经过、结果，把看到的、听到的、想到的写具体。"]],qs:[["老麻雀为什么落在猎狗面前？",["保护小麻雀","找食物","玩耍","迷路了"],0,"强大的母爱和勇气让它不顾危险。"],["写一件事要写清楚哪些？",["起因、经过、结果","只要结果","只要经过","只要时间"],0,"起因、经过、结果写清楚，事情才完整。"]]},
+{n:"第六单元 · 童年往事（牛和鹅/一只窝囊的大老虎/陀螺）",bk:"统编版四上",cards:[["牛和鹅","牛的眼睛看人比它大，所以让；鹅的眼睛看人比它小，所以追。金奎叔告诉我们：别怕它，也别让它吓到你。"],["陀螺","小小的陀螺带来大大的快乐——人不可貌相，海水不可斗量。"]],qs:[["遇到鹅追，金奎叔告诉我们？",["不要怕，不要让它吓到","快跑","大叫","躲起来"],0,"不要怕，鹅看人小才敢追，你越怕它越追。"],["「人不可貌相」的下一句是？",["海水不可斗量","水很深","别看外表","看实力"],0,"人不可貌相，海水不可斗量。"]]},
+{n:"第七单元 · 家国情怀（古诗三首/为中华之崛起而读书/梅兰芳蓄须/延安，我把你追寻）",bk:"统编版四上",cards:[["出塞与夏日绝句","秦时明月汉时关，万里长征人未还——王昌龄写边关。生当作人杰，死亦为鬼雄——李清照赞颂英雄气概。"],["为中华之崛起而读书","少年周恩来在租界看到同胞受欺辱，立志为中华之崛起而读书——从小立大志。"]],qs:[["「生当作人杰」的作者是？",["李清照","王昌龄","李白","苏轼"],0,"这是宋代女诗人李清照《夏日绝句》中的名句。"],["周恩来读书的志向是？",["为中华之崛起而读书","为了赚钱","为了当官","为了父母"],0,"为中华之崛起而读书，志向远大。"]]},
+{n:"第八单元 · 历史人物（王戎不取道旁李/西门豹治邺/故事二则）",bk:"统编版四上",cards:[["王戎不取道旁李","路边李树上果子很多却没人摘，王戎推断一定是苦李——善于观察和思考。"],["西门豹治邺","西门豹把巫婆和官绅头子投进漳河，破除「河伯娶妻」的骗局，带领百姓开渠灌田——用智慧惩治坏人。"]],qs:[["王戎为什么不摘路边的李子？",["推断是苦李","不想吃","够不着","老师不让"],0,"树在路边果子还很多，说明李子一定很苦。"],["西门豹破除骗局用的办法是？",["将计就计投巫婆下河","直接下令","讲道理","调走"],0,"让巫婆去「河伯那里汇报」，惩罚了骗子。"]]}
+];
+CHAPTERS["4"]["数学"]=[
+{n:"第一单元 · 大数的认识",bk:"人教版四上",cards:[["亿以内数的认识","十万十万地数，10 个十万是一百万。读数先分级：个级、万级、亿级。"],["大数的读写","每级末尾的 0 不读，中间连续几个 0 只读一个零。写数从高位写起。"]],qs:[["10 个十万是？",["一百万","一万","一千万","十万零一"],0,"十万十万地数，10 个十万是一百万。"],["40050000 读作？",["四千零五十万","四千五万","四千万五万","四百五十万"],0,"万级是 4005，读四千零五十万，末尾的 0 不读。"]]},
+{n:"第二单元 · 公顷和平方千米",bk:"人教版四上",cards:[["公顷","边长 100 米的正方形，面积是 1 公顷。1 公顷=10000 平方米。"],["平方千米","边长 1 千米的正方形面积是 1 平方千米。1 平方千米=100 公顷。"]],qs:[["1 公顷=？平方米",["10000","1000","100","100000"],0,"100×100=10000 平方米。"],["计量一个省的面积常用？",["平方千米","平方厘米","平方毫米","平方分米"],0,"国家、省份的面积很大，用平方千米。"]]},
+{n:"第三单元 · 角的度量",bk:"人教版四上",cards:[["角的度量","把圆平均分成 360 份，每份是 1 度，写作 1°。量角时中心对顶点，0 刻度线对边。"],["角的分类","锐角小于 90°，直角等于 90°，钝角大于 90° 小于 180°，平角等于 180°，周角等于 360°。"]],qs:[["平角是多少度？",["180°","90°","360°","45°"],0,"平角的两条边成一条直线，是 180°。"],["量角器的中心要对准角的？",["顶点","一条边中间","任意位置","底边"],0,"中心对顶点，0 刻度线对边，再读刻度。"]]},
+{n:"第四单元 · 三位数乘两位数",bk:"人教版四上",cards:[["笔算乘法","145×12：先算 145×2=290，再算 145×10=1450，290+1450=1740。"],["积的变化规律","一个因数不变，另一个因数乘几，积也跟着乘几。"]],qs:[["208×15=？",["3120","3080","3200","3020"],0,"208×5=1040，208×10=2080，合起来 3120。"],["一个因数不变，另一个因数×10，积？",["也×10","不变","÷10","×100"],0,"积的变化规律：跟着乘 10。"]]},
+{n:"第五单元 · 平行四边形和梯形",bk:"人教版四上",cards:[["平行与垂直","同一平面内，不相交的两条直线互相平行；相交成直角的两条直线互相垂直。"],["梯形","只有一组对边平行的四边形是梯形；两腰相等的叫等腰梯形。"]],qs:[["梯形有几组对边平行？",["只有一组","两组","零组","三组"],0,"只有一组对边平行，这是梯形的特征。"],["长方形相邻的两条边互相？",["垂直","平行","重合","倾斜"],0,"长方形的四个角都是直角，相邻两边互相垂直。"]]},
+{n:"第六单元 · 除数是两位数的除法",bk:"人教版四上",cards:[["试商","312÷39：把 39 看作 40 试商，商大了或小了再调整。"],["商不变的规律","被除数和除数同时乘或除以相同的数（0 除外），商不变。"]],qs:[["240÷30=？",["8","6","12","80"],0,"想 24÷3=8，所以 240÷30=8。"],["120÷30 和 60÷15 的商？",["一样大","120÷30 大","60÷15 大","不能比"],0,"同时乘 2，商不变，都是 4。"]]},
+{n:"第七单元 · 条形统计图",bk:"人教版四上",cards:[["条形统计图","一格可以表示 1 个、2 个或更多单位——数据大时一格表示多个。"],["读图","比较直条的长短就能看出多少；一格表示几要看清标注。"]],qs:[["条形图中直条越长表示？",["数量越多","数量越少","不变","没有关系"],0,"直条越长，代表的数量越多。"],["一格表示 5，3 格的直条表示？",["15","8","35","3"],0,"5×3=15。"]]},
+{n:"第八单元 · 数学广角（优化）",bk:"人教版四上",cards:[["沏茶问题","烧水的同时找茶叶、洗杯子——能同时做的事情同时做，最省时间。"],["烙饼问题","每次烙 2 张饼、每面要 2 分钟，烙 3 张饼让锅里始终不空着，时间最短。"]],qs:[["节省时间的诀窍是？",["同时做能同时做的事","慢慢做","一件接一件","干脆不做"],0,"合理安排流程，能同时做的同时做。"],["烙 3 张饼（每次 2 张、每面 1 分钟）最快几分钟？",["3 分钟","6 分钟","2 分钟","4 分钟"],0,"三张饼轮流烙，每分钟锅里都烙两面，共 3 分钟。"]]}
+];
+
+CHAPTERS["3"]["语文"].push(
+{n:"第一单元 · 可爱的生灵（古诗三首/燕子/荷花/昆虫备忘录）",bk:"统编版三下",cards:[["燕子","一身乌黑的羽毛、一双剪刀似的尾巴、一对轻快有力的翅膀，凑成活泼可爱的小燕子——抓住外形特点写动物。"],["荷花","荷叶挨挨挤挤的，像一个个碧绿的大圆盘；白荷花从大圆盘之间冒出来——「挨挨挤挤」「冒」这样的词让画面活起来。"]],qs:[["燕子的尾巴像什么？",["剪刀","扇子","钩子","细线"],0,"剪刀似的尾巴是燕子的标志。"],["「挨挨挤挤」形容荷叶？",["又多又密","又小又少","又高又瘦","又红又香"],0,"挨挨挤挤写出荷叶又多又密的样子。"]]},
+{n:"第二单元 · 寓言故事（守株待兔/陶罐和铁罐/鹿角和鹿腿/池子与河流）",bk:"统编版三下",cards:[["守株待兔","农夫偶然捡到一只撞死在树桩上的兔子，从此不干活天天等兔子——不能靠运气过日子，要靠自己努力。"],["陶罐和铁罐","铁罐傲慢地瞧不起陶罐，许多年后陶罐成了文物，铁罐却无影无踪——每个人都有长处，不要嘲笑别人。"]],qs:[["「守株待兔」的寓意是？",["不劳而获不可取","兔子可爱","种田辛苦","树桩有用"],0,"偶然的收获不能当长久饭碗，要踏实做事。"],["多年以后谁不见了？",["铁罐","陶罐","都碎了","都在"],0,"铁罐氧化消失，谦虚的陶罐成了文物。"]]},
+{n:"第三单元 · 中华优秀传统文化（古诗三首/纸的发明/赵州桥/一幅名扬中外的画）",bk:"统编版三下",cards:[["纸的发明","西汉有了麻纸，东汉蔡伦改进造纸术，纸又轻又好用还便宜——造纸术后来传到全世界。"],["赵州桥","隋朝李春设计建造，大桥拱顶上还有小拱，洪水能从小拱流过——这种设计是世界桥梁史上的创举。"]],qs:[["改进造纸术的人是？",["蔡伦","毕昇","李春","鲁班"],0,"东汉蔡伦改进了造纸术。"],["赵州桥的设计者是？",["李春","蔡伦","鲁班","李时珍"],0,"隋朝石匠李春设计了赵州桥。"]]},
+{n:"第四单元 · 观察与发现（花钟/蜜蜂/小虾）",bk:"统编版三下",cards:[["花钟","不同的花开放时间不同：牵牛花清晨吹喇叭、午时花中午开、夜来香晚上吐香——按时间给花排班就是「花钟」。"],["蜜蜂实验","法布尔把蜜蜂放到远处放飞，蜜蜂仍能飞回蜂巢——证明蜜蜂有辨认方向的能力，靠的不是超常的记忆力。"]],qs:[["牵牛花什么时候开放？",["清晨","中午","傍晚","深夜"],0,"牵牛花凌晨四点开放，像吹起小喇叭。"],["蜜蜂实验的结论是？",["蜜蜂能辨认方向","蜜蜂会迷路","靠记忆力","靠嗅觉"],0,"法布尔证明蜜蜂辨认方向的能力不是靠记忆力。"]]},
+{n:"第五单元 · 大胆想象（宇宙的另一边/我变成了一棵树）",bk:"统编版三下",cards:[["宇宙的另一边","宇宙另一边的「我」倒立着走路，雪是黑色的？——想象另一个世界，越大胆越有趣。"],["我变成了一棵树","变成一棵树，小鸟来筑窝，妈妈来找我却认不出——大胆想象加上真实细节，故事才好看。"]],qs:[["想象作文最重要的是？",["大胆想象+真实细节","抄范文","写得长","字漂亮"],0,"大胆想象再加细节，想象才有说服力。"],["「我」变成了什么？",["一棵树","小鸟","白云","小鱼"],0,"「我」变成了一棵长满鸟窝的树。"]]},
+{n:"第六单元 · 多彩童年（童年的水墨画/剃头大师/肥皂泡/我不能失信）",bk:"统编版三下",cards:[["肥皂泡","冰心小时候把肥皂水吹成美丽的泡泡，轻清脆丽，球形的泡泡在阳光下变色——美好虽短暂也值得珍惜。"],["我不能失信","宋庆龄为了教朋友小珍叠花篮，放弃了去伯伯家——答应别人的事要做到，诚信从小事做起。"]],qs:[["《肥皂泡》的作者是？",["冰心","鲁迅","叶圣陶","巴金"],0,"冰心奶奶回忆童年吹肥皂泡的乐趣。"],["宋庆龄为什么没去伯伯家？",["要等小珍","生病了","下大雨","不想去"],0,"为了守信，她在家等小珍。"]]},
+{n:"第七单元 · 奇妙的世界（古诗三首/海底世界/火烧云）",bk:"统编版三下",cards:[["海底世界","海底是个景色奇异、物产丰富的世界：动物各有各的活动方法，海底有光、有声音。"],["火烧云","晚饭过后火烧云上来了：一会儿红彤彤、一会儿金灿灿、一会儿半紫半黄——颜色和形状变化都很快。"]],qs:[["火烧云出现在什么时候？",["傍晚","清晨","中午","深夜"],0,"晚饭过后，火烧云上来了。"],["海底世界的特点是？",["景色奇异物产丰富","没有生物","一片漆黑","非常吵闹"],0,"海底是个景色奇异、物产丰富的世界。"]]},
+{n:"第八单元 · 有趣的故事（慢性子裁缝和急性子顾客/方帽子店/漏/枣核）",bk:"统编版三下",cards:[["漏","老虎和贼都以为「漏」是很可怕的怪物，其实只是屋顶漏雨——弄清真相就不怕了，误会闹出大笑话。"],["枣核","枣核大的孩子个子小、本领大：戏弄县官、牵回牲口——人小志气大，机智勇敢。"]],qs:[["「漏」到底是什么？",["屋顶漏雨","一只怪物","一只老虎","一阵大风"],0,"老虎和贼害怕的「漏」其实是漏雨。"],["枣核的特点是？",["个子小本领大","个子大力气小","好吃懒做","爱哭"],0,"枣核虽小，机智勇敢救了乡亲。"]]}
+);
+CHAPTERS["3"]["数学"].push(
+{n:"第一单元 · 位置与方向（一）",bk:"人教版三下",cards:[["八个方向","东和西相对，南和北相对；东南、东北、西南、西北是四个斜方向。"],["辨认方向","太阳早晨从东方升起，傍晚从西方落下——先找到东，再按上北下南左西右东确定方向。"]],qs:[["太阳从哪边升起？",["东方","西方","南方","北方"],0,"太阳东升西落。"],["面向南方时，右手边是？",["西","东","北","南"],0,"面向南，左手是东，右手是西。"]]},
+{n:"第二单元 · 除数是一位数的除法",bk:"人教版三下",cards:[["口算与估算","60÷3=20：先算 6÷3=2 再补 0。估算 297÷3 时把 297 看作 300，约等于 100。"],["笔算除法","从最高位除起，除到哪一位商就写在哪一位上；哪一位不够商 1 就商 0。"]],qs:[["84÷4=？",["21","22","24","20"],0,"80÷4=20，4÷4=1，合起来 21。"],["612÷6=？",["102","12","1002","110"],0,"6÷6=1，1 不够除商 0，12÷6=2，得 102。"]]},
+{n:"第三单元 · 复式统计表",bk:"人教版三下",cards:[["复式统计表","把两张单式统计表合成一张复式统计表，可以方便地比较两组数据。"],["分析数据","看表比较：男生喜欢跳绳的人数和女生比谁多——复式表让对比一目了然。"]],qs:[["复式统计表的好处是？",["方便比较两组数据","更花哨","数字更多","更难看"],0,"多组数据放在一起，方便对比。"],["单式表和复式表的区别是？",["复式表有多组数据","复式表没有数据","没有区别","单式表更大"],0,"复式表包含两组或更多组数据。"]]},
+{n:"第四单元 · 两位数乘两位数",bk:"人教版三下",cards:[["口算与估算","30×40：先算 3×4=12，再补两个 0 得 1200。估算 21×19≈20×20=400。"],["笔算乘法","23×12：先算 23×2=46，再算 23×10=230，最后 46+230=276。"]],qs:[["24×20=？",["480","48","460","240"],0,"24×2=48，补一个 0 得 480。"],["32×13=？",["416","406","426","396"],0,"32×3=96，32×10=320，96+320=416。"]]},
+{n:"第五单元 · 面积",bk:"人教版三下",cards:[["面积单位","平方厘米、平方分米、平方米：1 平方分米=100 平方厘米。"],["长方形面积","长方形面积=长×宽；正方形面积=边长×边长。"]],qs:[["长方形长 6 宽 4，面积是？",["24","20","10","12"],0,"6×4=24。"],["1 平方米=？平方分米",["100","10","1000","50"],0,"面积单位进率是 100。"]]},
+{n:"第六单元 · 年月日",bk:"人教版三下",cards:[["大月和小月","1、3、5、7、8、10、12 月是大月有 31 天；4、6、9、11 月是小月有 30 天；二月平年 28 天、闰年 29 天。"],["闰年","公历年份是 4 的倍数一般是闰年（整百年必须是 400 的倍数）。闰年全年 366 天。"]],qs:[["8 月有多少天？",["31 天","30 天","29 天","28 天"],0,"8 月是大月，有 31 天。"],["2024 年是闰年吗？",["是，2024 能被 4 整除","不是","不知道","是整百年"],0,"2024÷4=506，是闰年。"]]},
+{n:"第七单元 · 小数的初步认识",bk:"人教版三下",cards:[["认识小数","3.5 元读作三点五元：小数点左边是元，右边是角——以元为单位的小数。"],["小数比较与加减","先比整数部分，再比小数部分：2.5<3.2。0.5+0.3=0.8。"]],qs:[["1.2 元就是？",["1 元 2 角","12 元","1 角 2 分","2 元 1 角"],0,"小数点后第一位表示角。"],["0.6+0.4=？",["1","0.10","0.64","10"],0,"0.6+0.4=1。"]]},
+{n:"第八单元 · 数学广角（搭配二）",bk:"人教版三下",cards:[["排列组合","3 件上衣配 2 条裤子有 3×2=6 种搭配；排数字、排照片讲究顺序。"],["稍复杂搭配","5 人每两人握一次手共 5×4÷2=10 次——两人握一次不算重复。"]],qs:[["2 顶帽子和 3 条围巾有几种搭配？",["6 种","5 种","3 种","2 种"],0,"2×3=6 种。"],["4 人每两人握一次手，共几次？",["6 次","4 次","8 次","12 次"],0,"4×3÷2=6 次。"]]}
+);
+CHAPTERS["4"]["数学"].push(
+{n:"第一单元 · 四则运算",bk:"人教版四下",cards:[["运算顺序","只有加减或只有乘除，从左到右算；有乘除有加减，先乘除后加减；有括号先算括号里。"],["0 的性质","一个数加 0 或减 0 得它本身；一个数乘 0 得 0；0 不能作除数。"]],qs:[["100−25×4=？",["0","300","95","75"],0,"先算 25×4=100，再算 100−100=0。"],["0 能作除数吗？",["不能","能","有时能","不知道"],0,"0 不能作除数，除以 0 没有意义。"]]},
+{n:"第二单元 · 观察物体（二）",bk:"人教版四下",cards:[["三视图","从前面、上面、左面观察用小正方体拼成的立体图形——摆一摆、看一看再判断。"],["拼搭","用 4 个小正方体可以拼出不同形状，不同形状从同一方向看可能相同。"]],qs:[["观察立体图形常从哪三个方向看？",["前面、上面、左面","前、后、右","上、下、左","随便看"],0,"从前面、上面、左面三个方向观察。"],["不同拼法的立体图形从同一方向看？",["可能相同","一定不同","一定相同","看不见"],0,"不同形状可能看到相同的视图。"]]},
+{n:"第三单元 · 运算定律",bk:"人教版四下",cards:[["加法交换律和结合律","a+b=b+a；(a+b)+c=a+(b+c)——凑整更方便：25+38+75=25+75+38=138。"],["乘法分配律","(a+b)×c=a×c+b×c：102×45=(100+2)×45=100×45+2×45=4590。"]],qs:[["25×4×8 的简便算法用了？",["乘法交换律和结合律","减法性质","除法","加法"],0,"先算 25×4=100，再乘 8，用交换律凑整。"],["65×99+65=？",["6500","6435","6440","6599"],0,"65×99+65=65×(99+1)=65×100=6500。"]]},
+{n:"第四单元 · 小数的意义和性质",bk:"人教版四下",cards:[["小数的意义","0.3 表示 3 个 0.1；1 分米=0.1 米。小数相邻两个计数单位间的进率都是 10。"],["小数的性质","小数末尾添 0 或去掉 0，大小不变：0.70=0.7。比较小数先比整数部分。"]],qs:[["0.8 表示？",["8 个 0.1","8 个 0.01","8 个 1","80"],0,"0.8 里有 8 个十分之一。"],["下面哪个数最大？",["3.9","3.09","3.08","2.99"],0,"先比整数部分都是 3 或 2，再比十分位：3.9 的十分位是 9 最大。"]]},
+{n:"第五单元 · 三角形",bk:"人教版四下",cards:[["三角形三边关系","三角形任意两边之和大于第三边：1、2、3 不能围成三角形。"],["内角和","三角形的内角和是 180°。等边三角形三边相等，三个角都是 60°。"]],qs:[["哪组线段能围成三角形？",["3、4、5","1、2、3","2、3、6","1、1、5"],0,"3+4>5，3+5>4，4+5>3，可以围成。"],["三角形的内角和是？",["180°","360°","90°","270°"],0,"任何三角形的内角和都是 180°。"]]},
+{n:"第六单元 · 小数的加法和减法",bk:"人教版四下",cards:[["小数加减法","小数点对齐（相同数位对齐）再计算，得数末尾的 0 可以去掉。"],["小数简算","0.99+3.7=1+3.7−0.01=4.69——先凑整再调整。"]],qs:[["3.5+2.8=？",["6.3","5.3","6.13","63"],0,"小数点对齐：3.5+2.8=6.3。"],["5.6−2.75=？",["2.85","3.85","2.95","3.15"],0,"5.60−2.75=2.85。"]]},
+{n:"第七单元 · 图形的运动（二）",bk:"人教版四下",cards:[["补全轴对称图形","先找关键点，数出对称轴另一侧的对应格数，描出对应点再连线。"],["平移","图形平移后形状、大小都不变，只是位置改变，看准方向和格数。"]],qs:[["画轴对称图形的另一半要先？",["找关键点的对应点","涂颜色","写数字","擦掉"],0,"先定对应点，再连线成图。"],["图形向右平移 3 格后，图形？",["大小形状不变","变大","变小","变形"],0,"平移不改变形状和大小。"]]},
+{n:"第八单元 · 平均数与条形统计图",bk:"人教版四下",cards:[["平均数","平均数=总数÷份数：4 人一共 20 本书，平均每人 5 本。"],["复式条形统计图","两组数据画在同一张图上，用不同颜色区分，便于比较。"]],qs:[["3 人一共 12 元，平均每人？",["4 元","3 元","6 元","36 元"],0,"12÷3=4 元。"],["平均数代表什么？",["整体的一般水平","每个人都一样多","最大值","最小值"],0,"平均数反映整体水平，不是每个人的实际数。"]]},
+{n:"第九单元 · 数学广角（鸡兔同笼）",bk:"人教版四下",cards:[["假设法","8 个头 26 只脚：假设全是鸡有 16 只脚，多出 10 只脚，每只兔比鸡多 2 只脚，所以兔 5 只、鸡 3 只。"],["列表法","从头数逐一列表算脚数——数据小时列表最直接。"]],qs:[["鸡兔同笼，10 个头 28 只脚，兔有几只？",["4 只","5 只","6 只","8 只"],0,"假设全是鸡 20 只脚，多 8 只脚，兔=8÷2=4 只。"],["每只兔比鸡多几条腿？",["2 条","4 条","1 条","3 条"],0,"兔 4 条腿，鸡 2 条腿，多 2 条。"]]}
+);
+
+CHAPTERS["1"]["语文"].push(
+{n:"第一单元 · 识字（春夏秋冬/姓氏歌/小青蛙/猜字谜）",bk:"统编版一下",cards:[["四季的天气","春风吹、夏雨落、秋霜降、冬雪飘——一年四季的天气各有特点，霜是秋天白色的小冰晶。"],["青蛙吃害虫","河水清清天气晴，小小青蛙大眼睛，保护禾苗吃害虫——青蛙是庄稼的好朋友。"]],qs:[["「秋」后面搭配的天气词是？",["霜","雨","雪","风"],0,"春风、夏雨、秋霜、冬雪。"],["青蛙吃什么？",["害虫","米饭","糖果","树叶"],0,"青蛙保护禾苗，专门吃害虫。"]]},
+{n:"第二单元 · 课文（吃水不忘挖井人/我多想去看看/一个接一个/四个太阳）",bk:"统编版一下",cards:[["吃水不忘挖井人","毛主席在沙洲坝带领大家挖井，乡亲们立碑刻字「吃水不忘挖井人」——别忘了帮助过我们的人。"],["四个太阳","「我」画了四个太阳：绿绿的给夏天，金黄的给秋天，红红的给冬天，彩色的给春天——把美好送给世界。"]],qs:[["石碑上刻着什么？",["吃水不忘挖井人","好好学习","井水真甜","谢谢"],0,"乡亲们在井边立碑，思念挖井人。"],["夏天的太阳画成什么颜色？",["绿色","红色","金色","彩色"],0,"绿绿的太阳给夏天带来清凉。"]]},
+{n:"第三单元 · 课文（小公鸡和小鸭子/树和喜鹊/怎么都快乐）",bk:"统编版一下",cards:[["互相帮助","小公鸡不会游泳，鸭子捉不到虫子——鸭子驮小公鸡过河，小公鸡帮鸭子找虫，好朋友互相帮助。"],["树和喜鹊","一棵树、一只喜鹊都很孤单；后来种了许多树，来了许多喜鹊，大家都很快乐——有伙伴才快乐。"]],qs:[["谁驮着小公鸡过了河？",["小鸭子","小猫","小鸟","乌龟"],0,"小鸭子会游泳，把小公鸡驮过了河。"],["「孤单」是什么意思？",["只有一个，没有伙伴","很高兴","很害怕","数量很多"],0,"孤单就是单独、没有伙伴。"]]},
+{n:"第四单元 · 课文（静夜思/夜色/端午粽/彩虹）",bk:"统编版一下",cards:[["静夜思","床前明月光，疑是地上霜。举头望明月，低头思故乡——李白夜里看见月光，想起了家乡。"],["端午粽","端午节吃粽子：青青的箬竹叶包着白白的糯米，里面有红枣——这是纪念诗人屈原的节日。"]],qs:[["「举头望明月」的下一句是？",["低头思故乡","床前明月光","疑是地上霜","月儿弯弯"],0,"举头望明月，低头思故乡。"],["端午节吃什么？",["粽子","月饼","饺子","汤圆"],0,"端午节吃粽子，纪念屈原。"]]},
+{n:"第五单元 · 识字（动物儿歌/古对今/操场上/人之初）",bk:"统编版一下",cards:[["动物儿歌","蜻蜓半空展翅飞，蝴蝶花间捉迷藏，蚯蚓土里造宫殿——带虫字旁的字大多和虫子有关：蜻、蜓、蝴、蝶。"],["人之初","人之初，性本善。《三字经》三个字一句，教我们从小好好学习、懂礼貌。"]],qs:[["带虫字旁的字一般和什么有关？",["虫子","水","火","山"],0,"蜻蜓蝴蝶都带虫字旁。"],["《三字经》几个字一句？",["三个","两个","四个","五个"],0,"人之初，性本善——三个字一句。"]]},
+{n:"第六单元 · 课文（古诗二首/荷叶圆圆/要下雨了）",bk:"统编版一下",cards:[["古诗二首","《池上》：小娃撑小艇，偷采白莲回。《小池》：小荷才露尖尖角，早有蜻蜓立上头——都是夏天池塘的美景。"],["要下雨了","要下雨了：燕子低飞、小鱼透气、蚂蚁搬家——动物是大自然的天气预报员。"]],qs:[["「小荷才露尖尖角」的下一句？",["早有蜻蜓立上头","映日荷花别样红","接天莲叶无穷碧","荷叶罗裙一色裁"],0,"小荷才露尖尖角，早有蜻蜓立上头。"],["要下雨了，燕子飞得？",["很低","很高","不动","更快"],0,"下雨前虫子翅膀沾了水汽，燕子低飞捉虫。"]]},
+{n:"第七单元 · 课文（文具的家/一分钟/动物王国开大会/小猴子下山）",bk:"统编版一下",cards:[["文具的家","铅笔、橡皮用完要放回文具盒——文具盒就是文具的家，用完归位是好习惯。"],["小猴子下山","小猴子下山，见了玉米扔桃子，见了桃子扔西瓜，最后两手空空回家——做事要专一，不能三心二意。"]],qs:[["小猴子最后带回了什么？",["什么也没有","玉米","西瓜","兔子"],0,"扔了玉米扔桃子扔西瓜，最后两手空空。"],["这个故事告诉我们？",["做事要专一","猴子可爱","桃子好吃","东西越多越好"],0,"三心二意，最后什么也得不到。"]]},
+{n:"第八单元 · 课文（棉花姑娘/咕咚/小壁虎借尾巴）",bk:"统编版一下",cards:[["棉花姑娘","棉花生病了，燕子、啄木鸟、青蛙都帮不上忙，最后七星瓢虫吃掉了蚜虫——不同动物有不同的本领。"],["小壁虎借尾巴","小壁虎向小鱼、老牛、燕子借尾巴都没借到，因为尾巴对它们各有用处——壁虎的尾巴断了还能再长出来。"]],qs:[["谁治好了棉花姑娘的病？",["七星瓢虫","燕子","啄木鸟","青蛙"],0,"七星瓢虫吃掉了蚜虫。"],["小壁虎的尾巴断了会？",["再长出来","永远没有了","变长脖子","长出翅膀"],0,"壁虎的尾巴有再生能力，断了还能长出新尾巴。"]]}
+);
+CHAPTERS["1"]["数学"].push(
+{n:"第一单元 · 认识图形（二）",bk:"人教版一下",cards:[["平面图形","长方形长长方方、对边相等；正方形四条边一样长；三角形有三条边三个角；圆是圆圆的曲线围成的。"],["图形拼组","两个一样的三角形可以拼成长方形或更大的三角形——拼一拼，练空间想象。"]],qs:[["三角形有几条边？",["3 条","2 条","4 条","5 条"],0,"三角形有三条边、三个角。"],["四条边一样长的是？",["正方形","长方形","圆","三角形"],0,"正方形四条边一样长。"]]},
+{n:"第二单元 · 20 以内的退位减法",bk:"人教版一下",cards:[["破十法","13−9：先从 10 里减 9 得 1，再把 1 和个位 3 合成 4。"],["平十法","13−9：先算 13−3=10，再算 10−6=4——把 9 拆开连续减。"]],qs:[["15−9=？",["6","5","7","8"],0,"10−9=1，1+5=6。"],["12−6=？",["6","5","7","8"],0,"10−6=4，4+2=6。"]]},
+{n:"第三单元 · 分类与整理",bk:"人教版一下",cards:[["分类","把东西按一个标准分：按颜色、按形状、按用途——标准不同，分类结果也不同。"],["简单统计","分完类数一数，用表格或象形图记录下来，一眼看出哪种最多。"]],qs:[["分类的第一步是？",["确定分类标准","数数","画画","做加法"],0,"先定标准，再动手分。"],["统计图能帮我们？",["一眼看清多少","做加法","量长度","认钟表"],0,"统计图让数量一目了然。"]]},
+{n:"第四单元 · 100 以内数的认识",bk:"人教版一下",cards:[["数的组成","42 是 4 个十和 2 个一。十个十个地数最快：10、20、30……100。"],["比较大小","先比十位，十位大的数大；十位相同再比个位。58>54。"]],qs:[["37 里面有？",["3 个十和 7 个一","7 个十和 3 个一","37 个十","3 个百"],0,"十位 3 表示 3 个十，个位 7 表示 7 个一。"],["下面哪个数最大？",["62","59","46","41"],0,"十位 6 最大，所以 62 最大。"]]},
+{n:"第五单元 · 认识人民币",bk:"人教版一下",cards:[["人民币单位","元、角、分。1 元=10 角，1 角=10 分。"],["换算","1 元 2 角=12 角；18 角=1 元 8 角。买东西要先算清总价。"]],qs:[["1 元=？角",["10","100","5","2"],0,"元和角之间的进率是 10。"],["5 角+6 角=？",["1 元 1 角","1 元","11 元","6 角"],0,"5+6=11 角，11 角=1 元 1 角。"]]},
+{n:"第六单元 · 100 以内的加法和减法（一）",bk:"人教版一下",cards:[["整十数加减","整十数相加减，把十位相加减，个位 0 不变：30+40=70。"],["两位数加减","34+2 先把个位相加：4+2=6，得 36；35+8 个位满十向十位进 1，得 43。"]],qs:[["40+30=？",["70","60","80","50"],0,"4+3=7，补 0 得 70。"],["35+8=？",["43","42","45","33"],0,"5+8=13 满 10 进 1，得 43。"]]},
+{n:"第七单元 · 找规律",bk:"人教版一下",cards:[["图形规律","一组图形按顺序重复出现就是规律：红蓝红蓝……下一个是红。"],["数字规律","2、4、6、8 每次多 2——先看相邻两个数相差多少。"]],qs:[["红蓝红蓝红……下一个是？",["蓝","红","绿","黄"],0,"红蓝交替，红后面是蓝。"],["5、10、15、20 的下一个是？",["25","30","21","24"],0,"每次多 5，20+5=25。"]]}
+);
+CHAPTERS["2"]["语文"].push(
+{n:"第一单元 · 课文（古诗二首/找春天/开满鲜花的小路/邓小平爷爷植树）",bk:"统编版二下",cards:[["咏柳","碧玉妆成一树高，万条垂下绿丝绦。不知细叶谁裁出，二月春风似剪刀——春风像剪刀，裁出细细的柳叶。"],["找春天","春天在柳枝上、在风筝尾巴上、在喜鹊杜鹃的嘴里——找春天就是观察春天的变化。"]],qs:[["「二月春风似剪刀」把春风比作？",["剪刀","梳子","画笔","刀子"],0,"不知细叶谁裁出，二月春风似剪刀。"],["《村居》里孩子们放学后在忙什么？",["放纸鸢","写作业","割草","挖野菜"],0,"儿童散学归来早，忙趁东风放纸鸢。"]]},
+{n:"第二单元 · 课文（雷锋叔叔，你在哪里/千人糕/一匹出色的马）",bk:"统编版二下",cards:[["雷锋叔叔","沿着长长的小溪、冒着蒙蒙的细雨寻找雷锋——雷锋叔叔一生做好事，助人为乐。"],["千人糕","一块糕要经过种稻、磨粉、制糖、运输等许多人的劳动——劳动成果来之不易，要珍惜。"]],qs:[["千人糕需要多少人劳动？",["很多很多人","一个人","十个人","没有人"],0,"从稻谷到米糕，要经过许许多多人的手。"],["我们向雷锋叔叔学习什么？",["助人为乐","睡懒觉","贪玩","吃糕"],0,"学习雷锋叔叔乐于助人的精神。"]]},
+{n:"第三单元 · 识字（神州谣/传统节日/贝的故事/中国美食）",bk:"统编版二下",cards:[["传统节日","春节贴春联，元宵看花灯，清明去踏青，端午吃粽子，中秋赏月，重阳登高——传统节日真不少。"],["贝的故事","「贝」字像贝壳的样子；古时候贝壳当钱用，所以带「贝」的字大多和钱财有关：赚、赔、购、贫。"]],qs:[["端午节吃粽子是纪念谁？",["屈原","李白","孔子","岳飞"],0,"端午节吃粽子是纪念爱国诗人屈原。"],["下面哪个字和钱财有关？",["购","口","木","水"],0,"贝字旁的字大多和钱财有关。"]]},
+{n:"第四单元 · 课文（彩色的梦/枫树上的喜鹊/沙滩上的童话/我是一只小虫子）",bk:"统编版二下",cards:[["彩色的梦","彩色铅笔画出大块草坪绿了、大朵野花红了——想象让世界五颜六色。"],["我是一只小虫子","早上露珠帮忙洗脸、晚上免费坐「摇椅」——换个角度看生活，当一只小虫子也挺不错。"]],qs:[["《彩色的梦》里用什么画画？",["彩色铅笔","蜡笔","毛笔","水彩笔"],0,"我有一大把彩色的梦——彩色铅笔。"],["小虫子觉得当虫子？",["挺不错","很可怕","很倒霉","很无聊"],0,"换个角度想，生活处处有乐趣。"]]},
+{n:"第五单元 · 课文（寓言二则/画杨桃/小马过河）",bk:"统编版二下",cards:[["亡羊补牢","羊丢了赶紧修羊圈，还不晚——出了问题及时补救，就不算迟。"],["小马过河","老牛说水很浅，松鼠说水深得很，小马自己试了才知道不深也不浅——别人的话不一定对，自己试试才知道。"]],qs:[["「亡羊补牢」告诉我们要？",["及时补救","放弃养羊","怪别人","等下次"],0,"亡羊补牢，为时未晚。"],["小马最后怎么过河？",["自己试着蹚过去","跑回家了","让老牛背","坐船"],0,"亲自试过才知道河的深浅。"]]},
+{n:"第六单元 · 课文（古诗二首/雷雨/要是你在野外迷了路/太空生活趣事多）",bk:"统编版二下",cards:[["天然的指南针","太阳、北极星、大树、积雪都是天然的指南针——中午太阳在南边，树影指向北方。"],["太空生活趣事多","在太空里喝水要用吸管，睡觉要绑进睡袋，走路像飘——因为太空里处于失重状态。"]],qs:[["中午大树的影子指向哪边？",["北","南","东","西"],0,"中午太阳在南边，影子指向北。"],["太空里宇航员睡觉要？",["绑在睡袋里","睡在床上","趴在桌上","站着睡"],0,"失重状态下人会飘走，要固定住。"]]},
+{n:"第七单元 · 课文（大象的耳朵/蜘蛛开店/青蛙卖泥塘/小毛虫）",bk:"统编版二下",cards:[["大象的耳朵","大象的耳朵耷拉着被人说有毛病，竖起来后虫子直往里飞——别人说的不一定适合自己，做自己就好。"],["小毛虫","小毛虫不羡慕别人，专心织茧，最后变成色彩斑斓的蝴蝶——每个人都有自己的节奏，尽力做好自己。"]],qs:[["大象的耳朵本来是？",["耷拉着的","竖着的","没有耳朵","尖尖的"],0,"大象的耳朵像扇子似的耷拉着。"],["小毛虫最后变成了？",["蝴蝶","蜜蜂","飞蛾","知了"],0,"尽心竭力做好自己的事，小毛虫变成了蝴蝶。"]]},
+{n:"第八单元 · 课文（祖先的摇篮/当世界年纪还小的时候/羿射九日）",bk:"统编版二下",cards:[["祖先的摇篮","原始森林是祖先的摇篮：摘野果、掏鹊蛋、和野兔赛跑——想象祖先的生活。"],["羿射九日","十个太阳一起上天，庄稼枯死、河水干涸，羿射下九个留下一个——做事要有度，一个太阳刚刚好。"]],qs:[["羿射下了几个太阳？",["九个","十个","八个","一个"],0,"射下九个，留下一个照亮大地。"],["「祖先的摇篮」指什么？",["原始森林","大海","高山","城市"],0,"苍茫的原始森林是祖先的摇篮。"]]}
+);
+CHAPTERS["4"]["语文"].push(
+{n:"第一单元 · 田园生活（古诗三首/乡下人家/天窗/三月桃花水）",bk:"统编版四下",cards:[["乡下人家","瓜藤攀檐、鲜花轮绽、鸡鸭觅食、纺织娘唱歌——乡下人家处处是独特迷人的风景。"],["天窗","雨天和夜里，小小的天窗是孩子们唯一的「慰藉」——想象让小小的天窗变成广阔的世界。"]],qs:[["天窗给孩子们带来什么？",["慰藉","害怕","麻烦","瞌睡"],0,"小小的天窗，是孩子们唯一的慰藉。"],["乡下人家的风景特点是？",["独特迷人","单调无聊","脏乱","无声"],0,"乡下人家，不论什么时候，都有一道独特迷人的风景。"]]},
+{n:"第二单元 · 科普探索（琥珀/飞向蓝天的恐龙/纳米技术就在我们身边/千年梦圆在今朝）",bk:"统编版四下",cards:[["琥珀","松脂球裹住苍蝇和蜘蛛，经过千万年变成琥珀——科学推测要合理、有依据。"],["飞向蓝天的恐龙","鸟类很可能是由恐龙的一支演化而来——科学家根据化石证据做出推测。"]],qs:[["琥珀的形成需要？",["千万年","一天","一年","十年"],0,"松脂球变成化石要经过漫长的地质年代。"],["鸟类的祖先可能是？",["恐龙","鱼","猫","蝙蝠"],0,"科学家推测鸟类由恐龙的一支演化而来。"]]},
+{n:"第三单元 · 现代诗（短诗三首/绿/白桦/在天晴了的时候）",bk:"统编版四下",cards:[["短诗三首","冰心的《繁星》：母亲啊，天上的风雨来了，鸟儿躲到它的巢里……——小诗简短，情感真挚。"],["绿","好像绿色的墨水瓶倒翻了，到处是绿的……——艾青用「绿」写出春天的勃勃生机。"]],qs:[["《繁星·一五九》歌颂的是？",["母爱","大海","友谊","春天"],0,"「心中的风雨来了，我只躲到你的怀里」写母爱。"],["《绿》的作者是？",["艾青","冰心","徐志摩","郭沫若"],0,"《绿》是诗人艾青的作品。"]]},
+{n:"第四单元 · 动物朋友（猫/母鸡/白鹅）",bk:"统编版四下",cards:[["老舍笔下的猫","猫的性格古怪：既老实又贪玩，既贪玩又尽职——明写古怪，实写喜爱。"],["白鹅","鹅的高傲：头、叫声、步态、吃相都是高傲的——丰子恺用「鹅老爷」表达对鹅的喜爱。"]],qs:[["《猫》的作者是？",["老舍","丰子恺","巴金","鲁迅"],0,"《猫》《母鸡》都是老舍先生写的。"],["《白鹅》的作者是？",["丰子恺","老舍","许地山","冰心"],0,"丰子恺笔下的白鹅像一位高傲的「鹅老爷」。"]]},
+{n:"第五单元 · 游记习作（海上日出/记金华的双龙洞）",bk:"统编版四下",cards:[["海上日出","巴金写日出：太阳像负着重荷似的一步一步、慢慢地努力上升——按顺序写颜色和光亮的变化。"],["记金华的双龙洞","按「路上→洞口→外洞→孔隙→内洞」的顺序游览——游记要按路线写清楚。"]],qs:[["《海上日出》的作者是？",["巴金","老舍","冰心","朱自清"],0,"《海上日出》选自巴金的《海行杂记》。"],["《记金华的双龙洞》按什么顺序写？",["游览路线","时间顺序","事情发展","地点大小"],0,"游记按游览顺序写，条理才清楚。"]]},
+{n:"第六单元 · 成长故事（小英雄雨来/我们家的男子汉/芦花鞋）",bk:"统编版四下",cards:[["小英雄雨来","雨来为掩护交通员李大叔，被鬼子拷打也不说出秘密——「我们是中国人，我们爱自己的祖国」。"],["芦花鞋","青铜把家里编的芦花鞋拿去卖，大雪天也坚持卖鞋——苦难中的坚韧与责任。"]],qs:[["雨来掩护的是谁？",["交通员李大叔","八路军伤员","同学","爸爸"],0,"雨来把李大叔藏进地洞，自己面对敌人。"],["《芦花鞋》中青铜做什么？",["卖芦花鞋","放牛","钓鱼","编篮子"],0,"青铜在大雪天坚持卖芦花鞋。"]]},
+{n:"第七单元 · 童话天地（宝葫芦的秘密/巨人的花园/海的女儿）",bk:"统编版四下",cards:[["巨人的花园","巨人拆掉围墙后，孩子们带来春天——快乐要和大家分享才是真正的快乐。"],["宝葫芦的秘密","王葆的宝葫芦什么都能变来，却给他带来麻烦——不劳而获的东西其实并不快乐。"]],qs:[["巨人的花园没有春天是因为？",["他自私地独占花园","天气原因","位置太偏","季节没到"],0,"唤来寒冬的，是巨人那颗任性、冷酷的心。"],["宝葫芦变来的东西其实是？",["偷来的","自己造的","买来的","魔法变出的"],0,"宝葫芦偷来别人的东西，并不光彩。"]]},
+{n:"第八单元 · 精神品质（文言文二则/古诗三首/黄继光/挑山工）",bk:"统编版四下",cards:[["囊萤夜读","车胤家穷买不起灯油，夏天捉萤火虫装进袋子照明读书——家境贫寒也要坚持学习。"],["挑山工","挑山工走的路程长却常常先到山顶——认准目标，脚踏实地，坚持不懈就能到达。"]],qs:[["车胤用什么照明读书？",["萤火虫","蜡烛","月亮","篝火"],0,"囊萤夜读：用萤火虫的光照明读书。"],["挑山工为什么常常先到山顶？",["走之字形、不停歇","跑得快","坐缆车","抄近路"],0,"一步一步踏实走，不东张西望不停留。"]]}
+);
+
+CHAPTERS["5"]=CHAPTERS["5"]||{};CHAPTERS["6"]=CHAPTERS["6"]||{};
+CHAPTERS["5"]["语文"]=[
+{n:"第一单元 · 一花一鸟（白鹭/落花生/桂花雨/珍珠鸟）",bk:"统编版五上",cards:[["落花生","花生的好处埋在地里，不像苹果、桃子把果实高高挂起——人要做有用的人，不要做只讲体面而对别人没有好处的人。"],["白鹭","郭沫若说白鹭是一首精巧的诗：色素的配合、身段的大小都很适宜——用诗的语言赞美平凡事物。"]],qs:[["《落花生》告诉我们做人要？",["做有用的人","爱慕虚荣","只讲体面","吃花生"],0,"父亲借花生告诉我们：做人要实实在在、有用。"],["《白鹭》的作者是？",["郭沫若","老舍","朱自清","巴金"],0,"《白鹭》是郭沫若写的散文诗。"]]},
+{n:"第二单元 · 阅读提速（搭石/将相和/什么比猎豹的速度更快/冀中的地道战）",bk:"统编版五上",cards:[["搭石","家乡的人们摆搭石、走搭石，紧走搭石慢过桥——谦让有序的美德就藏在这些小事里。"],["将相和","蔺相如完璧归赵、渑池会面立功，廉颇负荆请罪——将相和好，同心保国。"]],qs:[["「负荆请罪」是谁向谁认错？",["廉颇向蔺相如","蔺相如向廉颇","秦王向赵王","赵王向秦王"],0,"廉颇背着荆条向蔺相如请罪，将相和好。"],["搭石是什么？",["过河时摆的石头","一种桥","一条船","一条路"],0,"人们在小溪里摆上一块块石头，踩着过河，叫搭石。"]]},
+{n:"第三单元 · 民间故事（猎人海力布/牛郎织女）",bk:"统编版五上",cards:[["牛郎织女","牛郎在老牛的指点下与织女成亲，王母娘娘划出天河，他们只能每年七月初七在鹊桥相会——七夕节的由来。"],["猎人海力布","海力布为救乡亲说出鸟语的秘密，变成了一块石头——舍己为人的英雄。"]],qs:[["牛郎织女相会是哪一天？",["七月初七","八月十五","正月初一","五月初五"],0,"七月初七，喜鹊搭桥让牛郎织女相会。"],["海力布为什么变成了石头？",["说出鸟语秘密救乡亲","做错了事","中了魔法","太老了"],0,"为了救乡亲们，他牺牲了自己。"]]},
+{n:"第四单元 · 爱国情怀（古诗三首/圆明园的毁灭/小岛/少年中国说节选）",bk:"统编版五上",cards:[["圆明园的毁灭","圆明园建筑宏伟、文物众多，1860 年被英法联军抢掠并烧毁——勿忘国耻，振兴中华。"],["少年中国说","少年智则国智，少年强则国强——梁启超把希望寄托在少年身上。"]],qs:[["毁灭圆明园的是？",["英法联军","日本侵略军","八国联军","美国军队"],0,"1860 年英法联军闯进圆明园，抢掠后放火焚烧。"],["「少年强则国强」的作者是？",["梁启超","鲁迅","胡适","康有为"],0,"《少年中国说》的作者是梁启超。"]]},
+{n:"第五单元 · 习作说明（太阳/松鼠）",bk:"统编版五上",cards:[["太阳","太阳离我们约 1.5 亿千米，表面温度约 6000℃——列数字、作比较让说明更准确。"],["松鼠","松鼠面容清秀、四肢轻快，驯良又乖巧——布封像写朋友一样写松鼠。"]],qs:[["太阳离地球大约多远？",["1.5 亿千米","15 万千米","1 亿米","1 万千米"],0,"步行到太阳要三千五百多年，坐飞机也要二十几年。"],["《松鼠》的作者是？",["布封","法布尔","达尔文","竺可桢"],0,"法国博物学家布封写了《松鼠》。"]]},
+{n:"第六单元 · 舐犊之情（慈母情深/父爱之舟/精彩极了和糟糕透了）",bk:"统编版五上",cards:[["慈母情深","母亲在震耳欲聋的工厂里，把皱皱的毛票塞给「我」买书——贫穷中的母爱格外深沉。"],["精彩极了和糟糕透了","母亲的鼓励像春风，父亲的批评像细雨——两种爱都护航成长。"]],qs:[["母亲给「我」钱是为了？",["买书","买零食","看戏","交学费"],0,"「我」想要一本《青年近卫军》，母亲毫不犹豫给了钱。"],["父亲说「糟糕透了」是因为？",["严格的批评也是爱","讨厌孩子","书太差","心情不好"],0,"父亲用严格的要求提醒孩子不要骄傲。"]]},
+{n:"第七单元 · 四时景物（古诗词三首/四季之美/鸟的天堂/月迹）",bk:"统编版五上",cards:[["枫桥夜泊","月落乌啼霜满天，江枫渔火对愁眠——张继夜泊枫桥，写下愁思。"],["鸟的天堂","巴金两次经过大榕树：傍晚只有茂盛的树，早晨众鸟齐鸣——那棵大榕树真是鸟的天堂。"]],qs:[["「姑苏城外寒山寺」出自哪首诗？",["枫桥夜泊","山居秋暝","长相思","泊船瓜洲"],0,"姑苏城外寒山寺，夜半钟声到客船。"],["「鸟的天堂」指的是？",["一棵大榕树","一片森林","一个湖","一个山洞"],0,"河上那棵巨大的榕树，是鸟栖息的天堂。"]]}
+];
+CHAPTERS["5"]["语文下"]=CHAPTERS["5"]["语文下"]||[];
+CHAPTERS["5"]["语文"].push(
+{n:"第一单元 · 童年往事（古诗三首/祖父的园子/月是故乡明/梅花魂）",bk:"统编版五下",cards:[["祖父的园子","萧红回忆祖父的园子：花开了，就像睡醒了似的；鸟飞了，就像在天上逛似的——自由快乐的童年。"],["梅花魂","外祖父思念祖国，梅花是不肯低头折节的精神象征——中国人有梅花一样的品格。"]],qs:[["《祖父的园子》的作者是？",["萧红","冰心","老舍","鲁迅"],0,"作家萧红回忆了祖父的园子里的自由时光。"],["梅花象征什么精神？",["不屈不挠","富贵华丽","柔弱","沉默"],0,"梅花愈是寒冷愈开得精神，象征不肯低头折节的精神。"]]},
+{n:"第二单元 · 古典名著（草船借箭/景阳冈/猴王出世/红楼春趣）",bk:"统编版五下",cards:[["草船借箭","诸葛亮三天造十万支箭，趁大雾用草船向曹操「借」来箭——神机妙算，知天文、识人心。"],["景阳冈","武松在景阳冈连喝十八碗酒，赤手空拳打死猛虎——勇武过人的打虎英雄。"]],qs:[["草船借箭是谁的计策？",["诸葛亮","周瑜","曹操","鲁肃"],0,"诸葛亮算准了大雾和曹操的多疑，轻松借到箭。"],["武松打虎用的是？",["拳头","刀","枪","棍"],0,"哨棒折断后，武松赤手空拳把老虎打死。"]]},
+{n:"第三单元 · 综合性学习：汉字真有趣/我爱你汉字",bk:"统编版五下",cards:[["汉字的演变","甲骨文→金文→篆书→隶书→楷书——汉字有三千多年历史，甲骨文是最早的成熟文字。"],["谐音字谜","外甥打灯笼——照旧（舅）；歇后语和字谜最爱用谐音——汉字真有趣。"]],qs:[["汉字最早的成熟形态是？",["甲骨文","楷书","隶书","草书"],0,"刻在龟甲兽骨上的甲骨文，是三千多年前商代的文字。"],["「外甥打灯笼——」的下半句是？",["照旧（舅）","步步高","亮晶晶","看不清"],0,"利用「舅」和「旧」的谐音，妙趣横生。"]]},
+{n:"第四单元 · 责任担当（古诗三首/青山处处埋忠骨/军神/清贫）",bk:"统编版五下",cards:[["军神","刘伯承做眼部手术坚决不用麻醉剂，沃克医生称他为「军神」——钢铁般的意志。"],["清贫","方志敏被敌人搜身，却身无分文——清贫、洁白朴素的生活，正是革命者战胜困难的地方。"]],qs:[["「军神」指的是谁？",["刘伯承","朱德","彭德怀","毛泽东"],0,"刘伯承做手术不用麻药，被称为军神。"],["《清贫》的作者是？",["方志敏","刘伯承","朱德","周恩来"],0,"革命烈士方志敏写下了《清贫》。"]]},
+{n:"第五单元 · 习作单元（把一个人的特点写具体：形形色色的人/刷子李）",bk:"统编版五下",cards:[["刷子李","刷子李刷墙必穿一身黑，干完活身上绝不沾一个白点——用典型事例写出人物的「绝」。"],["写人秘诀","写人要抓典型事例和细节描写：动作、语言、神态最能传神。"]],qs:[["刷子李的规矩是？",["刷墙穿黑衣身上无白点","穿白衣刷墙","带很多徒弟","收费特别贵"],0,"穿黑衣刷浆不沾白点，是他的绝活。"],["写人物特点最有效的方法是？",["典型事例+细节描写","罗列外貌","写很多形容词","抄作文书"],0,"用一件事和动作神态细节，人物就活了。"]]},
+{n:"第六单元 · 思维的火花（自相矛盾/田忌赛马/跳水）",bk:"统编版五下",cards:[["田忌赛马","孙膑让田忌用下马对上马、上马对中马、中马对下马，二胜一负赢了比赛——调整策略，以弱胜强。"],["跳水","孩子爬上桅杆陷入危险，船长逼孩子跳水脱险——危急时刻，冷静的判断就是智慧。"]],qs:[["田忌赢下赛马靠什么？",["调整出场顺序","换了好马","运气好","加钱买通"],0,"同样的马，调整策略就反败为胜。"],["船长让孩子跳水是因为？",["跳水比待在桅杆上更安全","想惩罚他","让他表演","他会游泳表演"],0,"水手们都在甲板上，跳水是最快的获救办法。"]]},
+{n:"第七单元 · 异域风情（威尼斯的小艇/牧场之国/金字塔）",bk:"统编版五下",cards:[["威尼斯的小艇","小艇是威尼斯主要的交通工具，船夫驾驶技术特别好——水城独有的风景。"],["牧场之国","荷兰白天牛群骏马安闲吃草，晚上一切寂静——这就是真正的荷兰。"]],qs:[["威尼斯主要的交通工具是？",["小艇","汽车","自行车","马车"],0,"威尼斯是水城，河道就是街道，小艇就是汽车。"],["「牧场之国」指哪个国家？",["荷兰","法国","德国","瑞士"],0,"荷兰牛奶、郁金香和风车闻名，是牧场之国。"]]},
+{n:"第八单元 · 幽默与风趣（杨氏之子/手指/童年的发现）",bk:"统编版五下",cards:[["杨氏之子","孔君平指着杨梅说「这是君家果」，孩子立刻答「未闻孔雀是夫子家禽」——九岁孩童机智应答。"],["手指","五根手指姿态各异、性格不同，合起来才是一个拳头——团结才有力量。"]],qs:[["杨氏之子的回答妙在哪里？",["机智反驳又婉转有礼","大声吵架","不理客人","向客人认错"],0,"用「孔雀是夫子家禽」巧妙回击，幽默又不失礼貌。"],["《手指》告诉我们什么道理？",["团结才有力量","大拇指最有用","小指没有用","手指不重要"],0,"五根手指团结一心，各有各的作用。"]]}
+);
+CHAPTERS["6"]["语文"]=[
+{n:"第一单元 · 变幻的四季（草原/丁香结/古诗词三首/花之歌）",bk:"统编版六上",cards:[["草原","老舍笔下的草原：在天底下，一碧千里而并不茫茫——蒙汉情深何忍别，天涯碧草话斜阳。"],["丁香结","丁香结年年都有，人生中的「结」也解不完——从容面对生活的问题。"]],qs:[["《草原》的作者是？",["老舍","巴金","冰心","鲁迅"],0,"《草原》是老舍写的访问记。"],["「蒙汉情深何忍别」出自哪篇课文？",["草原","丁香结","花之歌","宿建德江"],0,"出自《草原》的结尾。"]]},
+{n:"第二单元 · 革命岁月（七律·长征/狼牙山五壮士/开国大典/灯光）",bk:"统编版六上",cards:[["七律·长征","红军不怕远征难，万水千山只等闲——毛泽东写红军长征的豪迈气概。"],["狼牙山五壮士","五位壮士完成掩护任务，弹尽粮绝后宁死不屈，纵身跳下悬崖——英勇不屈的英雄壮举。"]],qs:[["「红军不怕远征难」的下一句是？",["万水千山只等闲","更喜岷山千里雪","大渡桥横铁索寒","乌蒙磅礴走泥丸"],0,"红军不怕远征难，万水千山只等闲。"],["狼牙山五壮士最后选择了？",["跳下悬崖","投降","逃走","被俘虏"],0,"五壮士宁死不屈，纵身跳下悬崖。"]]},
+{n:"第三单元 · 有目的地阅读（竹节人/宇宙生命之谜/故宫博物院）",bk:"统编版六上",cards:[["竹节人","一根竹竿锯成小段做手脚，绳子一拉竹节人就打起来——传统玩具自有乐趣。"],["故宫博物院","故宫有大小宫殿七十多座、房屋九千多间，中轴对称——按空间顺序介绍建筑群。"]],qs:[["竹节人怎么玩？",["拉绳让竹节人对打","抛来抛去","滚着玩","踢着玩"],0,"把竹节人放在桌缝上，拉紧绳子它就动起来。"],["《故宫博物院》是按什么顺序介绍的？",["空间顺序","时间顺序","事情发展","逻辑关系"],0,"沿着中轴线由南向北介绍，是空间顺序。"]]},
+{n:"第四单元 · 小说单元（桥/穷人/金色的鱼钩）",bk:"统编版六上",cards:[["桥","洪水来临，老支书站在桥上指挥大家排队过桥，把生的希望让给别人——桥是生命的桥，也是精神的桥。"],["穷人","渔夫和桑娜自己生活贫穷，却收养了邻居的遗孤——善良是穷人最宝贵的财富（列夫·托尔斯泰）。"]],qs:[["《桥》里的老支书最后？",["和儿子一起牺牲了","平安过桥","当了英雄","退休了"],0,"他把大家送过桥，自己和儿子被洪水卷走。"],["《穷人》的作者是？",["托尔斯泰","安徒生","雨果","契诃夫"],0,"《穷人》是俄国作家列夫·托尔斯泰的作品。"]]},
+{n:"第五单元 · 习作单元（围绕中心意思写：夏天里的成长/盼）",bk:"统编版六上",cards:[["夏天里的成长","夏天是万物迅速生长的季节：植物长、动物长、人也长——所有内容都围绕「成长」。"],["盼","围绕一个「盼」字，写「我」盼下雨好穿新雨衣——围绕中心意思选材。"]],qs:[["写作文要围绕什么？",["中心意思","字数多少","名人名言","漂亮的图画"],0,"围绕中心意思写，才不会跑题。"],["《盼》里「我」盼什么？",["下雨好穿新雨衣","放假","过生日","下雪"],0,"妈妈买了新雨衣，「我」天天盼着下雨。"]]},
+{n:"第六单元 · 保护环境（古诗三首/只有一个地球/青山不老/三黑和土地）",bk:"统编版六上",cards:[["只有一个地球","地球资源有限、遭到破坏又难以再生——我们要精心保护地球，保护地球的生态环境。"],["青山不老","老人十五年如一日在晋西北种树，创造了一片绿洲——与山川共存、与日月同辉。"]],qs:[["我们为什么要保护地球？",["资源有限且破坏严重","地球不好看","无所谓","能搬到别的星球"],0,"只有一个地球，人类不能移居，必须保护它。"],["《青山不老》里的老人在做什么？",["种树","打鱼","旅游","放牧"],0,"老人十五年在山沟里坚持种树，绿化了八条沟。"]]},
+{n:"第七单元 · 艺术之美（文言文二则/月光曲/京剧趣谈）",bk:"统编版六上",cards:[["伯牙鼓琴","伯牙弹琴，锺子期善听；子期死后，伯牙破琴绝弦，终身不复鼓琴——「知音」的典故。"],["月光曲","贝多芬为盲姑娘即兴弹奏，创作了《月光曲》——传说中名曲诞生于一份善意。"]],qs:[["「知音」来源于谁的故事？",["伯牙与锺子期","贝多芬与盲姑娘","李白与杜甫","孔子与老子"],0,"真正懂自己琴声的人，叫知音。"],["《月光曲》的作者是？",["贝多芬","莫扎特","肖邦","巴赫"],0,"德国音乐家贝多芬创作了《月光曲》。"]]},
+{n:"第八单元 · 走近鲁迅（少年闰土/好的故事/我的伯父鲁迅先生/有的人）",bk:"统编版六上",cards:[["少年闰土","月光下手捏钢叉刺猹的闰土见多识广——鲁迅笔下的少年伙伴充满活力。"],["有的人","有的人活着，他已经死了；有的人死了，他还活着——纪念鲁迅：俯首甘为孺子牛。"]],qs:[["闰土在月光下的瓜地里做什么？",["刺猹","钓鱼","放牛","砍柴"],0,"闰土手捏一柄钢叉，向一匹猹尽力刺去。"],["「俯首甘为孺子牛」形容谁的精神？",["鲁迅","雷锋","周恩来","孔子"],0,"《有的人》赞颂鲁迅全心全意为人民服务的精神。"]]}
+];
+CHAPTERS["6"]["语文"].push(
+{n:"第一单元 · 民风民俗（北京的春节/腊八粥/古诗三首/藏戏）",bk:"统编版六下",cards:[["北京的春节","老舍笔下的北京春节：腊八熬粥泡蒜、小年祭灶、除夕热闹、初一拜年、元宵观灯——热闹而有序。"],["藏戏","戴着面具演出、没有舞台、一部戏能演三五天——藏戏的三大特点。"]],qs:[["北京的春节从什么时候拉开序幕？",["腊八","除夕","大年初一","元宵节"],0,"照老规矩，春节差不多从腊月初旬就开始了。"],["藏戏的面具不同颜色代表？",["不同的身份性格","不同的年龄","不同的天气","不同的季节"],0,"国王红面具、王妃绿面具、巫女黑面具——颜色代表身份。"]]},
+{n:"第二单元 · 外国文学名著（鲁滨逊漂流记/骑鹅旅行记/汤姆·索亚历险记）",bk:"统编版六下",cards:[["鲁滨逊漂流记","鲁滨逊流落荒岛二十八年，搭屋、种粮、养羊、救「星期五」——乐观坚强、勇敢生存的冒险精神。"],["骑鹅旅行记","尼尔斯变成拇指大的小人儿，骑在鹅背上走遍瑞典——名著导读：先了解背景再读。"]],qs:[["鲁滨逊在岛上生活了多久？",["28 年","8 年","5 年","3 年"],0,"他在荒岛上生活了二十八年两个月零十九天。"],["《骑鹅旅行记》里尼尔斯变成了？",["拇指大的小人儿","大巨人","天鹅","石头"],0,"他变小了，骑着大白鹅开始了旅行。"]]},
+{n:"第三单元 · 真情实感（匆匆/那个星期天）",bk:"统编版六下",cards:[["匆匆","燕子去了，有再来的时候……我们的日子为什么一去不复返呢——朱自清用一连串问句写时间流逝。"],["那个星期天","母亲一次次答应带「我」出去，却一次次失约——把心情的变化写进一天的时间变化里。"]],qs:[["《匆匆》的作者是？",["朱自清","冰心","鲁迅","老舍"],0,"朱自清的散文《匆匆》感叹时光飞逝。"],["《那个星期天》中「我」的心情变化是？",["盼望→焦急→失望","一直开心","一直生气","一直害怕"],0,"从满怀期待到赌气到失望，心情随时间变化。"]]},
+{n:"第四单元 · 理想信念（古诗三首/十六年前的回忆/为人民服务）",bk:"统编版六下",cards:[["石灰吟","粉骨碎身浑不怕，要留清白在人间——于谦借石灰言志，坚守清白品格。"],["十六年前的回忆","李大钊被捕时镇定沉着，英勇就义——女儿李星华深情回忆父亲坚贞不屈的一生。"]],qs:[["「要留清白在人间」的作者是？",["于谦","郑燮","李贺","王冕"],0,"明代诗人于谦的《石灰吟》。"],["《十六年前的回忆》回忆的是谁？",["李大钊","毛泽东","鲁迅","周恩来"],0,"作者李星华回忆父亲李大钊。"]]},
+{n:"第五单元 · 科学精神（学弈/两小儿辩日/真理诞生于一百个问号之后/表里的生物）",bk:"统编版六下",cards:[["两小儿辩日","两个小孩争辩太阳早晨和中午的远近，连孔子也答不上来——知之为知之，善于观察、敢于争论。"],["真理诞生于一百个问号之后","科学发现源于不断提问、追根求源——发现问题、实验验证，才能找到真理。"]],qs:[["《两小儿辩日》里谁也不能判断谁对？",["孔子","老子","孟子","庄子"],0,"连孔子也不能判断，说明要实事求是。"],["科学发现往往始于？",["疑问","现成答案","运气","抄近路"],0,"真理诞生于一百个问号之后。"]]},
+{n:"第六单元 · 难忘小学生活（综合性学习：难忘师生情谊/制作毕业纪念册）",bk:"统编版六下",cards:[["毕业纪念册","把照片、留言、班级大事编成纪念册——用文字留住六年的美好时光。"],["写临别赠言","赠言要真诚具体：写出同学的特点和真心祝福，不写空话套话。"]],qs:[["毕业赠言最好写什么？",["真诚具体的祝福与回忆","空洞的套话","别人的话","越夸张越好"],0,"真诚具体、有个性，赠言才珍贵。"],["小学六年最值得做的是？",["珍藏美好回忆","全部忘记","只顾着玩","无所谓"],0,"整理照片和故事，留住这段时光。"]]}
+);
+
+
+CHAPTERS["2"]["数学"].push(
+{n:"第九单元 · 数学广角（推理）",bk:"人教版二下",cards:[["简单推理","小红不是第一名、不是第三名，那她一定是第二名——用「不是……就是……」排除法推理。"],["数独游戏","每行每列的数字都不能重复——先填只有一个空格的行或列。"]],qs:[["小红不是第一也不是第三，她是？",["第二名","第一名","第三名","不知道"],0,"三个名次排除两个，剩下的一定是她的。"],["推理最常用的方法是？",["排除法","乱猜","掷硬币","问别人"],0,"把不可能的排除，剩下的就是答案。"]]},
+{n:"第一单元 · 数据收集整理",bk:"人教版二下",cards:[["收集数据","用举手、投票的方法调查，用画「正」字的方法记录——「正」字 5 画，方便计数。"],["分析数据","收集完数据比一比：喜欢跳绳的人数最多——数据会说话。"]],qs:[["记录数据常用什么字？",["正","口","十","人"],0,"一个「正」字正好 5 画。"],["「正」字一笔代表几个？",["1 个","2 个","5 个","10 个"],0,"画「正」字，一笔代表 1 个数据。"]]},
+{n:"第二单元 · 表内除法（一）",bk:"人教版二下",cards:[["除法的意义","把 12 平均分成 3 份，每份是 4：12÷3=4。除号前面是总数。"],["用口诀求商","算除法想乘法口诀：12÷3 想「三四十二」，商是 4。"]],qs:[["10÷2=？",["5","4","6","2"],0,"想「二五一十」，商是 5。"],["「平均分」的意思是？",["每份分得同样多","随便分","全给一个人","分不完"],0,"平均分是每份一样多。"]]},
+{n:"第三单元 · 图形的运动（一）",bk:"人教版二下",cards:[["轴对称图形","对折后两边完全重合的图形是轴对称图形——蝴蝶、树叶都是对称的。"],["平移与旋转","物体沿直线移动是平移（推拉窗），绕一个点转动是旋转（风车）。"]],qs:[["下面哪个是轴对称图形？",["蝴蝶","随意涂鸦","歪歪的梯子","不规则石头"],0,"蝴蝶左右翅膀对折能完全重合。"],["风车的运动是？",["旋转","平移","下滑","静止"],0,"风车绕着一个中心点转动，是旋转。"]]},
+{n:"第四单元 · 表内除法（二）",bk:"人教版二下",cards:[["用 7-9 的口诀求商","45÷9 想「五九四十五」，商是 5。"],["解决问题","把总数平均分用除法；求一个数里有几个另一个数，也用除法。"]],qs:[["56÷8=？",["7","6","8","9"],0,"想「七八五十六」，商是 7。"],["24 个苹果每 4 个装一袋，能装几袋？",["6 袋","5 袋","7 袋","8 袋"],0,"24÷4=6 袋。"]]},
+{n:"第五单元 · 混合运算",bk:"人教版二下",cards:[["运算顺序","有加减又有乘除，先算乘除后算加减；同级运算从左到右；有括号先算括号里。"],["小括号","(4+3)×2 先算 4+3=7，再算 7×2=14——小括号能改变运算顺序。"]],qs:[["3+2×4=？",["11","20","14","9"],0,"先算 2×4=8，再算 3+8=11。"],["(10−4)×3=？",["18","22","8","27"],0,"先算括号里 10−4=6，再算 6×3=18。"]]},
+{n:"第六单元 · 有余数的除法",bk:"人教版二下",cards:[["余数","17÷3=5……2，商 5 余 2。余数一定要比除数小。"],["解决问题","17 个苹果每 3 个装一盘，装满 5 盘还剩 2 个——剩下的不够再装一盘。"]],qs:[["19÷4=？",["4……3","5……1","3……7","4……4"],0,"4×4=16，19−16=3，商 4 余 3。"],["余数和除数比，谁大？",["除数大","一样大","余数大","不能比"],0,"余数必须比除数小。"]]},
+{n:"第七单元 · 万以内数的认识",bk:"人教版二下",cards:[["千与万","10 个一百是一千，10 个一千是一万。3405 是 3 个千、4 个百、5 个一。"],["读数","中间有一个 0 要读「零」：3050 读作三千零五十；末尾的 0 不读。"]],qs:[["10 个一千是？",["一万","一千","一百","十万"],0,"一千一千地数，10 个一千是一万。"],["4080 读作？",["四千零八十","四千八十","四零八零","四千八"],0,"中间的 0 要读出来，末尾的 0 不读。"]]},
+{n:"第八单元 · 克和千克",bk:"人教版二下",cards:[["质量单位","称轻的物体用克，称重的用千克。1 千克=1000 克。"],["估一估","一个鸡蛋约 50 克，两袋盐约 1 千克——生活中要学会估计。"]],qs:[["1 千克=？克",["1000","100","10","500"],0,"千克和克之间的进率是 1000。"],["一个鸡蛋大约重？",["50 克","5 千克","50 千克","500 克"],0,"鸡蛋很轻，大约 50 克。"]]}
+);
+CHAPTERS["5"]["数学"]=[
+{n:"第一单元 · 小数乘法",bk:"人教版五上",cards:[["小数乘整数","先按整数乘法算，再看因数里一共有几位小数，积就点几位小数：2.6×3=7.8。"],["积与因数","一个数（0 除外）乘大于 1 的数，积比原数大；乘小于 1 的数，积比原数小。"]],qs:[["1.5×0.2=？",["0.3","3","0.03","30"],0,"15×2=30，一共两位小数，得 0.3。"],["2.4×0.5 的积比 2.4？",["小","大","相等","不能比较"],0,"乘小于 1 的数，积比原数小。"]]},
+{n:"第二单元 · 位置",bk:"人教版五上",cards:[["用数对表示位置","竖排叫列，横排叫行。先列后行：(3,2) 表示第 3 列第 2 行。"],["数对的规律","同一列的数对第一个数相同，同一行的数对第二个数相同。"]],qs:[["数对 (4,5) 表示？",["第 4 列第 5 行","第 5 列第 4 行","第 4 行第 4 列","第 5 行第 5 列"],0,"先列后行，先说第几列。"],["同一列的数对？",["第一个数相同","第二个数相同","完全相同","完全不同"],0,"同一列，列号（第一个数）相同。"]]},
+{n:"第三单元 · 小数除法",bk:"人教版五上",cards:[["小数除以整数","按整数除法算，商的小数点要和被除数的小数点对齐：9.6÷4=2.4。"],["循环小数","3.33……从小数部分起不断重复出现，叫循环小数，重复的部分叫循环节。"]],qs:[["7.2÷3=？",["2.4","24","2.04","0.24"],0,"72÷3=24，点上小数点得 2.4。"],["5.131313……的循环节是？",["13","5","1313","1"],0,"不断重复出现的部分是 13。"]]},
+{n:"第四单元 · 可能性",bk:"人教版五上",cards:[["确定性事件","太阳一定从东边升起——一定；公鸡下蛋——不可能；抛硬币正面朝上——可能。"],["可能性大小","转盘绿色区域大，指针停在绿色的可能性就大——区域越大可能性越大。"]],qs:[["抛一枚硬币，结果是？",["正面或反面都有可能","一定是正面","一定是反面","不可能正面"],0,"两种结果都有可能发生。"],["想让抽中红球的可能性大，应该？",["多放红球","多放白球","一样多","不放球"],0,"数量越多，可能性越大。"]]},
+{n:"第五单元 · 简易方程",bk:"人教版五上",cards:[["用字母表示数","用 a 表示年龄，爸爸年龄就是 a+25——字母能表示变化的数量。"],["解方程","等式两边同时加减乘除同一个数（0 除外），等式仍然成立。x+6=15，两边同减 6，x=9。"]],qs:[["x−8=20，x=？",["28","12","160","26"],0,"两边同加 8：x=20+8=28。"],["3x=27，x=？",["9","24","81","8"],0,"两边同除以 3：x=9。"]]},
+{n:"第六单元 · 多边形的面积",bk:"人教版五上",cards:[["平行四边形面积","平行四边形面积=底×高——沿高剪开平移，可以拼成长方形来推导。"],["三角形和梯形面积","三角形面积=底×高÷2；梯形面积=(上底+下底)×高÷2。"]],qs:[["平行四边形底 5、高 4，面积是？",["20","18","9","25"],0,"5×4=20。"],["三角形底 8、高 6，面积是？",["24","48","14","20"],0,"8×6÷2=24。"]]},
+{n:"第七单元 · 数学广角（植树问题）",bk:"人教版五上",cards:[["两端都栽","100 米的路每 5 米栽一棵（两端都栽）：100÷5+1=21 棵。"],["一端不栽","只栽一端：棵数=间隔数；两端都不栽：棵数=间隔数−1。"]],qs:[["20 米每 4 米栽一棵（两端都栽），共几棵？",["6 棵","5 棵","7 棵","4 棵"],0,"20÷4+1=6 棵。"],["两端都栽时，棵数=？",["间隔数+1","间隔数","间隔数−1","路长"],0,"两端都栽，棵数比间隔数多 1。"]]}
+];
+CHAPTERS["5"]["数学"].push(
+{n:"第一单元 · 观察物体（三）",bk:"人教版五下",cards:[["根据视图拼搭","给出从正面、上面、左面看到的视图，摆出立体图形——先确定底面，再往上摆。"],["答案不唯一","同一组视图可能有不同的拼法——用小正方体动手摆一摆、验证。"]],qs:[["根据视图拼搭立体图形，要先看什么？",["三视图","颜色","大小","名字"],0,"三视图确定形状，再动手拼。"],["同样的三视图，拼法？",["可能不止一种","只有一种","没有答案","一定用 5 个"],0,"不同的拼法可能看到同样的视图。"]]},
+{n:"第二单元 · 因数与倍数",bk:"人教版五下",cards:[["因数与倍数","3×4=12，3 和 4 是 12 的因数，12 是它们的倍数。一个数最小的因数是 1，最大是它本身。"],["2、3、5 的倍数特征","2 的倍数个位是 0、2、4、6、8；5 的倍数个位是 0 或 5；3 的倍数各位数字之和是 3 的倍数。"]],qs:[["36 的因数中最大的是？",["36","18","6","1"],0,"一个数最大的因数是它本身。"],["下面哪个是 3 的倍数？",["123","124","122","125"],0,"1+2+3=6，是 3 的倍数，所以 123 是。"]]},
+{n:"第三单元 · 长方体和正方体",bk:"人教版五下",cards:[["表面积","长方体表面积=(长×宽+长×高+宽×高)×2——6 个面的面积总和。"],["体积","长方体体积=长×宽×高；正方体体积=棱长×棱长×棱长。1L=1000mL。"]],qs:[["正方体棱长 3cm，体积是？",["27 立方厘米","9 立方厘米","6 立方厘米","27 厘米"],0,"3×3×3=27 立方厘米。"],["长方体长 5、宽 3、高 2，体积是？",["30","10","25","16"],0,"5×3×2=30。"]]},
+{n:"第四单元 · 分数的意义和性质",bk:"人教版五下",cards:[["分数的意义","把单位「1」平均分成若干份，表示其中一份或几份的数。3/4 表示 4 份取 3 份。"],["约分与通分","分子分母同时除以公因数是约分：12/16=3/4；分母相同才能直接加减。"]],qs:[["12/16 约分后是？",["3/4","2/3","6/8","4/16"],0,"分子分母同除以最大公因数 4。"],["1/2 和 1/3 哪个大？",["1/2","1/3","一样大","无法比较"],0,"分的份数越多每份越小，1/2 大于 1/3。"]]},
+{n:"第五单元 · 图形的运动（三）",bk:"人教版五下",cards:[["旋转三要素","旋转要明确三件事：旋转中心、旋转方向、旋转角度。"],["旋转的特征","图形旋转后形状、大小都不变，只是位置和方向改变了。"]],qs:[["旋转的三要素不包括？",["颜色","旋转中心","旋转方向","旋转角度"],0,"中心、方向、角度是三要素。"],["旋转后的图形大小？",["不变","变大","变小","变扁"],0,"旋转只改变位置和方向，不改变大小。"]]},
+{n:"第六单元 · 分数的加法和减法",bk:"人教版五下",cards:[["同分母加减","分母不变，分子相加减：3/7+2/7=5/7。"],["异分母加减","先通分再计算：1/2+1/3=3/6+2/6=5/6。"]],qs:[["4/9−1/9=？",["1/3","2/3","1/9","5/9"],0,"4−1=3，得 3/9，约分是 1/3。"],["1/4+1/4=？",["1/2","1/8","2/16","3/4"],0,"分母不变，1+1=2，得 2/4 就是 1/2。"]]},
+{n:"第七单元 · 折线统计图",bk:"人教版五下",cards:[["折线统计图","折线统计图能清楚地看出数量的增减变化趋势。"],["读图","折线上升表示增加，下降表示减少；折线越陡，变化越快。"]],qs:[["想看气温一天的变化趋势，用什么图？",["折线统计图","条形统计图","扇形统计图","表格"],0,"折线统计图最擅长表现变化趋势。"],["折线很陡说明？",["变化很快","变化很慢","没有变化","数据错误"],0,"陡说明相邻两点变化大。"]]},
+{n:"第八单元 · 数学广角（找次品）",bk:"人教版五下",cards:[["找次品","用天平称：把物品尽量平均分成 3 份，一次就能确定次品在哪一份——3 个物品称 1 次就够。"],["最优策略","分 3 组最省次数：9 个物品称 2 次保证找到次品。"]],qs:[["3 个物品中有 1 个较轻的次品，天平最少称几次？",["1 次","2 次","3 次","4 次"],0,"任取两个放天平：平衡则第三个是次品，不平衡轻的是次品。"],["找次品时物品尽量平均分成几份？",["3 份","2 份","4 份","5 份"],0,"分成 3 份，每次称完能排除三分之二。"]]}
+);
+
+CHAPTERS["6"]["数学"]=[
+{n:"第一单元 · 分数乘法",bk:"人教版六上",cards:[["分数乘整数","分子与整数相乘，分母不变：3/8×2=6/8=3/4。能约分的先约分更简便。"],["分数乘分数","分子乘分子，分母乘分母：1/2×1/3=1/6。"]],qs:[["2/5×3=？",["6/5","2/15","5/6","3/5"],0,"2×3=6，分母不变是 5。"],["1/4×2/3=？",["1/6","1/12","2/7","3/4"],0,"1×2=2、4×3=12，即 2/12，约分得 1/6。"]]},
+{n:"第二单元 · 位置与方向（二）",bk:"人教版六上",cards:[["方向与距离","描述位置要说明方向和角度：北偏东 30°、距离 2 千米——两个条件缺一不可。"],["描述路线","先定观测点，再按「方向+角度+距离」描述路线。"]],qs:[["描述一个位置需要？",["方向和距离","只有方向","只有距离","颜色"],0,"方向加距离才能准确找到位置。"],["「北偏东 30°」的角度从哪边量起？",["正北方向","正东方向","正南方向","任意方向"],0,"北偏东：以正北为起点向东偏 30°。"]]},
+{n:"第三单元 · 分数除法",bk:"人教版六上",cards:[["倒数","乘积是 1 的两个数互为倒数：1/2 的倒数是 2。1 的倒数是 1，0 没有倒数。"],["分数除法","除以一个数等于乘这个数的倒数：3/4÷2/5=3/4×5/2=15/8。"]],qs:[["5/6 的倒数是？",["6/5","1/6","5/6","0"],0,"分子分母交换位置就是倒数。"],["3/4÷3=？",["1/4","9/4","4/9","3/12"],0,"3/4×1/3=1/4。"]]},
+{n:"第四单元 · 比",bk:"人教版六上",cards:[["比的意义","两个数相除又叫两个数的比：3:2，有前项、后项和比值。化简比用公因数去除。"],["按比分配","把 30 按 2:3 分：一共 5 份，每份 6，两份分别是 12 和 18。"]],qs:[["化简比 8:12 得？",["2:3","4:6","8:12","1:2"],0,"前后项同除以 4，得 2:3。"],["把 20 按 1:4 分，大的一份是？",["16","4","10","15"],0,"共 5 份，每份 4，大的一份 4×4=16。"]]},
+{n:"第五单元 · 圆",bk:"人教版六上",cards:[["圆的认识","圆心 O 定位置，半径 r 定大小。同一个圆里所有半径都相等，直径 d=2r。"],["周长与面积","圆的周长 C=πd=2πr；面积 S=πr²。π≈3.14。"]],qs:[["半径 3cm 的圆周长是？",["18.84cm","9.42cm","28.26cm","6cm"],0,"2×3.14×3=18.84cm。"],["半径 2cm 的圆面积是？",["12.56cm²","6.28cm²","4cm²","25.12cm²"],0,"3.14×2²=12.56cm²。"]]},
+{n:"第六单元 · 百分数（一）",bk:"人教版六上",cards:[["百分数的意义","表示一个数是另一个数的百分之几的数叫百分数，又叫百分率。25% 就是 25/100。"],["百分数与小数互化","百分数化小数：去掉 % 再除以 100，45%=0.45；小数化百分数：乘 100 加 %。"]],qs:[["0.6=？%",["60%","6%","0.6%","600%"],0,"0.6×100=60。"],["1/2=？%",["50%","25%","20%","100%"],0,"1/2=0.5=50%。"]]},
+{n:"第七单元 · 扇形统计图",bk:"人教版六上",cards:[["扇形统计图","扇形统计图表示各部分与总数的百分比关系，整个圆代表 100%。"],["选择统计图","看变化趋势用折线图，比多少用条形图，看占比用扇形图。"]],qs:[["想表示各部分占总数的百分比，用？",["扇形统计图","条形统计图","折线统计图","表格"],0,"扇形统计图最擅长表示占比关系。"],["扇形统计图中整个圆表示？",["100%","50%","1","10"],0,"圆代表总数，即 100%。"]]},
+{n:"第八单元 · 数学广角（数与形）",bk:"人教版六上",cards:[["数形结合","1=1²，1+3=2²，1+3+5=3²——从 1 开始的连续奇数之和，等于个数的平方。"],["图形找规律","借助正方形网格图找点数的规律——图形能帮我们「看见」数。"]],qs:[["1+3+5+7=？",["16","10","12","8"],0,"4 个连续奇数相加=4²=16。"],["1+3+5+……+(2n−1)=？",["n²","2n","n(n+1)","n³"],0,"n 个连续奇数的和是 n²。"]]}
+];
+CHAPTERS["6"]["数学"].push(
+{n:"第一单元 · 负数",bk:"人教版六下",cards:[["认识负数","零上 5℃ 记作 +5℃，零下 5℃ 记作 −5℃——负数表示与正数意义相反的量。0 既不是正数也不是负数。"],["负数比大小","在数轴上越往右越大：−5<−3<−1<0<2。"]],qs:[["零下 3℃ 记作？",["−3℃","+3℃","3℃","0℃"],0,"零下温度用负数表示。"],["下面最小的数是？",["−5","−1","0","3"],0,"负数比 0 小，负得越多越小。"]]},
+{n:"第二单元 · 百分数（二）",bk:"人教版六下",cards:[["折扣与成数","打八折就是按原价的 80% 出售；成数表示十分之几：五成=50%。"],["税率与利率","应纳税额=收入×税率；利息=本金×利率×存期。"]],qs:[["一件 100 元的衣服打八折是？",["80 元","8 元","100 元","108 元"],0,"100×80%=80 元。"],["存 1000 元，年利率 2%，一年利息多少？",["20 元","200 元","2 元","1020 元"],0,"1000×2%×1=20 元。"]]},
+{n:"第三单元 · 圆柱与圆锥",bk:"人教版六下",cards:[["圆柱体积","圆柱体积=底面积×高=πr²h。"],["圆锥体积","圆锥体积=1/3×底面积×高——等底等高的圆锥体积是圆柱的三分之一。"]],qs:[["圆柱底面半径 2、高 5，体积是？",["20π","10π","40π","4π"],0,"π×2²×5=20π。"],["等底等高的圆柱与圆锥体积比是？",["3:1","1:3","2:1","1:1"],0,"圆锥是同圆柱的三分之一，比是 3:1。"]]},
+{n:"第四单元 · 比例",bk:"人教版六下",cards:[["比例的意义","表示两个比相等的式子叫比例：2:3=4:6。比例的内项积等于外项积。"],["正比例与反比例","比值一定的两个量成正比例；乘积一定的两个量成反比例。"]],qs:[["3:4=？:8",["6","5","9","12"],0,"3:4 化成 6:8，比值都是 0.75。"],["速度一定，路程和时间成？",["正比例","反比例","没关系","随机变化"],0,"路程÷时间=速度（一定），成正比例。"]]},
+{n:"第五单元 · 数学广角（鸽巢问题）",bk:"人教版六下",cards:[["鸽巢原理","4 只鸽子飞进 3 个鸽巢，总有一个巢里至少有 2 只鸽子——物体数÷巢数，有余数时至少数=商+1。"],["抽屉应用","5 只鸽子 4 个巢：5÷4=1……1，至少数=1+1=2。"]],qs:[["5 只鸽子飞进 4 个巢，总有一个巢至少几只？",["2 只","1 只","5 只","3 只"],0,"5÷4=1……1，至少 1+1=2 只。"],["鸽巢问题也叫？",["抽屉原理","鸡兔同笼","植树问题","烙饼问题"],0,"鸽巢问题又叫抽屉原理。"]]},
+{n:"第六单元 · 整理与复习",bk:"人教版六下",cards:[["数与代数回顾","整数、小数、分数、百分数、比和比例、式与方程——把六年的知识串成网络。"],["图形与统计回顾","平面图形、立体图形的周长面积体积，以及统计图的选择——温故而知新。"]],qs:[["四则运算里先算什么？",["乘除再算加减","先算加减","随便算","只算括号外"],0,"先乘除后加减，有括号先算括号里。"],["复习最好的方法是？",["梳理成知识网络","只刷题","不看","背答案"],0,"把知识串成网络才记得牢、用得活。"]]}
+);
+
+CHAPTERS["3"]["英语"]=[
+{n:"Unit 1 · Hello!",bk:"PEP 三年级上册",cards:[["打招呼","Hello! Hi! 你好！I'm Sarah. 我是萨拉——自我介绍用 I'm 加名字。What's your name? 你叫什么名字？Goodbye! 再见！"],["文具单词","ruler 尺子、pencil 铅笔、eraser 橡皮、crayon 蜡笔、bag 书包、pen 钢笔、school 学校。"]],qs:[["ruler 是什么意思？",["尺子","钢笔","书包","橡皮"],0,"ruler 是尺子。"],["自我介绍应该说？",["I'm Mike.","Goodbye.","What's your name?","OK!"],0,"I'm 加名字表示我是谁。"]]},
+{n:"Unit 2 · Colours",bk:"PEP 三年级上册",cards:[["颜色单词","red 红色、yellow 黄色、green 绿色、blue 蓝色、black 黑色、white 白色、brown 棕色、orange 橙色。"],["介绍与问候","This is Miss Green. 这位是格林小姐。Nice to meet you. 见到你很高兴。Good morning! 早上好！"]],qs:[["white 是什么颜色？",["白色","黑色","红色","绿色"],0,"white 是白色，black 是黑色。"],["见到新朋友要说？",["Nice to meet you.","Goodbye.","What's your name?","I'm fine."],0,"初次见面说 Nice to meet you."]]},
+{n:"Unit 3 · Look at me!",bk:"PEP 三年级上册",cards:[["身体部位","head 头、ear 耳朵、eye 眼睛、nose 鼻子、face 脸、mouth 嘴、arm 手臂、hand 手、leg 腿、foot 脚。"],["问候身体","How are you? 你好吗？—I'm fine, thank you. 我很好，谢谢。Look at me! 看我！"]],qs:[["ear 是身体的哪个部位？",["耳朵","眼睛","嘴巴","手"],0,"ear 是耳朵。"],["回答 How are you? 要说？",["I'm fine, thank you.","My name is Lily.","Goodbye.","OK!"],0,"我很好，谢谢：I'm fine, thank you."]]},
+{n:"Unit 4 · We love animals",bk:"PEP 三年级上册",cards:[["动物单词","cat 猫、dog 狗、monkey 猴子、panda 熊猫、rabbit 兔子、duck 鸭子、pig 猪、bear 熊、tiger 老虎、elephant 大象。"],["表达喜爱","Look! A panda! 看！一只熊猫！Cool! Super! Great! 都是赞叹。I like it. 我喜欢它。"]],qs:[["elephant 是什么动物？",["大象","老虎","猴子","熊猫"],0,"elephant 是大象。"],["表示「太棒了！」可以说？",["Super!","Milk.","Bag.","Ear."],0,"Cool! Super! Great! 都可以表示赞叹。"]]},
+{n:"Unit 5 · Let's eat!",bk:"PEP 三年级上册",cards:[["食物单词","bread 面包、juice 果汁、egg 鸡蛋、milk 牛奶、water 水、cake 蛋糕、fish 鱼、rice 米饭。"],["吃喝用语","I'm hungry. 我饿了。Have some bread. 吃点面包吧。Thank you. 谢谢。You're welcome. 不客气。"]],qs:[["milk 是什么？",["牛奶","面包","水","蛋糕"],0,"milk 是牛奶。"],["别人请你吃东西，你要说？",["Thank you.","I'm hungry.","Water.","Bye."],0,"说 Thank you. 表示感谢。"]]},
+{n:"Unit 6 · Happy birthday!",bk:"PEP 三年级上册",cards:[["数字 1-10","one、two、three、four、five、six、seven、eight、nine、ten——1 到 10 要会认会读。"],["生日用语","Happy birthday! 生日快乐！This gift is for you. 这是给你的礼物。How many plates? 多少个盘子？—Six. 六个。"]],qs:[["seven 是几？",["7","6","8","9"],0,"seven 是 7。"],["朋友过生日要说？",["Happy birthday!","How many?","I'm hungry.","Look at me!"],0,"Happy birthday! 祝你生日快乐！"]]}
+];
+CHAPTERS["3"]["英语"].push(
+{n:"Unit 1 · Welcome back to school",bk:"PEP 三年级下册",cards:[["国家与自我介绍","UK 英国、Canada 加拿大、USA 美国、China 中国。I'm from China. 我来自中国。We have two new friends. 我们有两个新朋友。"],["he 和 she","he 他（男孩），she 她（女孩）。This is Amy. She is a new student. 这是艾米，她是新同学。"]],qs:[["USA 指哪个国家？",["美国","英国","中国","加拿大"],0,"USA 是美国。"],["介绍女生用哪个词？",["she","he","it","you"],0,"she 指女孩，he 指男孩。"]]},
+{n:"Unit 2 · My family",bk:"PEP 三年级下册",cards:[["家庭成员","father 爸爸、mother 妈妈、grandfather 爷爷/外公、grandmother 奶奶/外婆、brother 兄弟、sister 姐妹、family 家庭。"],["介绍家人","This is my father. 这是我的爸爸。Who's that man? 那位男士是谁？—He's my father."]],qs:[["grandmother 是？",["奶奶","妈妈","姐姐","阿姨"],0,"grandmother 是奶奶或外婆。"],["Who's that woman? 问的是？",["那位女士是谁","几点了","这是谁的书","几岁了"],0,"woman 是女士，问那位女士是谁。"]]},
+{n:"Unit 3 · At the zoo",bk:"PEP 三年级下册",cards:[["动物与形容词","tall 高的、short 矮的/短的、fat 胖的、thin 瘦的、long 长的、big 大的、small 小的。giraffe 长颈鹿、elephant 大象。"],["描述动物","Look at the giraffe. It's so tall! 看长颈鹿，好高呀！It has a long nose. 它有长长的鼻子。"]],qs:[["thin 的意思是？",["瘦的","胖的","高的","矮的"],0,"thin 瘦的，fat 胖的。"],["大象有长长的鼻子：It has a long ______.",["nose","ear","tail","eye"],0,"nose 是鼻子。"]]},
+{n:"Unit 4 · Where is my car?",bk:"PEP 三年级下册",cards:[["方位词","in 在里面、on 在上面、under 在下面。desk 桌子、chair 椅子、cap 帽子、ball 球、boat 船、car 汽车、toy 玩具。"],["问路找物","Where is my car? 我的汽车在哪？—It's under the chair. 在椅子下面。Is it in your bag? 在你书包里吗？"]],qs:[["under 的意思是？",["在下面","在上面","在里面","旁边"],0,"under 在下面，on 在上面，in 在里面。"],["书在桌子上：The book is ______ the desk.",["on","in","under","at"],0,"on 表示在物体上面。"]]},
+{n:"Unit 5 · Do you like pears?",bk:"PEP 三年级下册",cards:[["水果单词","pear 梨、apple 苹果、orange 橙子、banana 香蕉、watermelon 西瓜、strawberry 草莓、grape 葡萄。"],["喜欢与否","Do you like pears? 你喜欢梨吗？—Yes, I do. / No, I don't. An apple a day keeps the doctor away. 一天一苹果，医生远离我。"]],qs:[["watermelon 是什么？",["西瓜","苹果","梨","葡萄"],0,"watermelon 是西瓜。"],["问「你喜欢苹果吗？」用？",["Do you like apples?","Where are you?","How are you?","What is it?"],0,"Do you like...? 问喜欢什么。"]]},
+{n:"Unit 6 · How many?",bk:"PEP 三年级下册",cards:[["数字 11-20","eleven 11、twelve 12、thirteen 13、fourteen 14、fifteen 15、sixteen 16、seventeen 17、eighteen 18、nineteen 19、twenty 20。"],["点数用语","How many kites do you see? 你看见几只风筝？—I see fifteen. How many crayons do you have? 你有多少支蜡笔？"]],qs:[["fifteen 是几？",["15","5","50","14"],0,"fifteen 是 15，five 是 5。"],["问「你有多少个？」用？",["How many... do you have?","What's this?","Where is it?","Who is she?"],0,"How many... do you have? 问数量。"]]}
+);
+
+CHAPTERS["4"]["英语"]=[
+{n:"Unit 1 · My classroom",bk:"PEP 四年级上册",cards:[["教室物品","classroom 教室、window 窗户、door 门、blackboard 黑板、light 灯、picture 图片、computer 计算机、fan 风扇、wall 墙、floor 地板。"],["方位表达","Where is my seat? 我的座位在哪？—It's near the door. 在门附近。We have a new classroom. Let's go and see!"]],qs:[["blackboard 是？",["黑板","窗户","灯","门"],0,"blackboard 是黑板。"],["「在门附近」用英语说？",["near the door","in the door","under the door","on the door"],0,"near 表示在……附近。"]]},
+{n:"Unit 2 · My schoolbag",bk:"PEP 四年级上册",cards:[["学习用品","schoolbag 书包、book 书、pencil 铅笔、pen 钢笔、ruler 尺子、eraser 橡皮、candy 糖果、notebook 笔记本、toy 玩具、key 钥匙。"],["颜色与物品","What's in your schoolbag? 书包里有什么？—An English book and three storybooks. What colour is it? 它是什么颜色？"]],qs:[["schoolbag 是？",["书包","课本","铅笔盒","钥匙"],0,"schoolbag 是书包。"],["三本故事书用英语说？",["three storybooks","three storybook","three books two","three toy"],0,"复数要加 s：three storybooks."]]},
+{n:"Unit 3 · My friends",bk:"PEP 四年级上册",cards:[["外貌形容词","strong 强壮的、friendly 友好的、quiet 安静的、tall 高的、thin 瘦的、hair 头发、glasses 眼镜。"],["介绍朋友","I have a good friend. He's tall and strong. 我有一个好朋友，他又高又壮。She has long hair. 她留长发。"]],qs:[["friendly 的意思是？",["友好的","强壮的","安静的","瘦的"],0,"friendly 友好的。"],["「他又高又壮」说？",["He's tall and strong.","She's tall and thin.","He's quiet.","She has glasses."],0,"tall 高、strong 壮，he 指男孩。"]]},
+{n:"Unit 4 · My home",bk:"PEP 四年级上册",cards:[["房间名称","bedroom 卧室、living room 客厅、study 书房、kitchen 厨房、bathroom 浴室、bed 床、phone 电话、table 桌子、sofa 沙发、fridge 冰箱。"],["在家的活动","Is she in the kitchen? 她在厨房吗？—Yes, she is. Where are the keys? 钥匙在哪？—They're on the table."]],qs:[["kitchen 是做什么的地方？",["做饭","睡觉","洗澡","学习"],0,"kitchen 是厨房，用来做饭。"],["钥匙在桌上：The keys are ______ the table.",["on","in","under","to"],0,"on 表示在桌面上。"]]},
+{n:"Unit 5 · Dinner's ready",bk:"PEP 四年级上册",cards:[["食物与餐具","beef 牛肉、chicken 鸡肉、noodles 面条、soup 汤、vegetable 蔬菜、chopsticks 筷子、bowl 碗、fork 叉子、knife 刀、spoon 勺子。"],["用餐用语","What would you like for dinner? 晚饭想吃什么？—I'd like some soup and bread. Help yourself. 随便吃。"]],qs:[["chopsticks 是？",["筷子","叉子","刀","碗"],0,"chopsticks 是筷子。"],["「我想吃面条」说？",["I'd like some noodles.","I have noodles.","Noodles good.","Eat noodles!"],0,"I'd like... 表示我想要……"]]},
+{n:"Unit 6 · Meet my family",bk:"PEP 四年级上册",cards:[["家庭成员与职业","parents 父母、uncle 叔叔、aunt 姑姑、baby brother 弟弟、cousin 表兄妹；doctor 医生、driver 司机、farmer 农民、nurse 护士。"],["职业问答","How many people are in your family? 你家有几口人？—Six. What's your uncle's job? 你叔叔做什么工作？—He's a driver."]],qs:[["nurse 的工作是？",["护理病人","开车","种地","做饭"],0,"nurse 是护士。"],["问职业用？",["What's his job?","Who is he?","How old is he?","Where is he?"],0,"What's his job? 问他是做什么工作的。"]]}
+];
+CHAPTERS["4"]["英语"].push(
+{n:"Unit 1 · My school",bk:"PEP 四年级下册",cards:[["学校场所","first floor 一楼、second floor 二楼、teacher's office 教师办公室、library 图书馆、playground 操场、computer room 计算机房、art room 美术室、music room 音乐室。"],["方位问答","Where's the teachers' office? 教师办公室在哪？—It's on the second floor. 在二楼。Is this the library? 这是图书馆吗？"]],qs:[["playground 是？",["操场","图书馆","教室","办公室"],0,"playground 是操场。"],["办公室在二楼：It's on the ______ floor.",["second","one","two","three"],0,"second floor 表示二楼。"]]},
+{n:"Unit 2 · What time is it?",bk:"PEP 四年级下册",cards:[["时间与课程","breakfast 早餐、lunch 午餐、dinner 晚餐、English class 英语课、music class 音乐课、PE class 体育课、o'clock ……点钟。"],["时间问答","What time is it? 几点了？—It's 7 o'clock. 七点。It's time for breakfast. 该吃早饭了。It's time to go to school. 该上学了。"]],qs:[["dinner 指哪一餐？",["晚餐","早餐","午餐","点心"],0,"dinner 是晚餐。"],["It's time for ______. 填什么？",["lunch","to lunch","lunch eat","eating"],0,"It's time for + 名词：该吃午饭了。"]]},
+{n:"Unit 3 · Weather",bk:"PEP 四年级下册",cards:[["天气单词","cold 冷的、cool 凉爽的、warm 温暖的、hot 热的、sunny 晴朗的、rainy 下雨的、snowy 下雪的、windy 刮风的、cloudy 多云的。"],["天气问答","What's the weather like in Beijing? 北京天气怎么样？—It's rainy. 在下雨。Is it cold? 天冷吗？"]],qs:[["snowy 是什么天气？",["下雪的","下雨的","晴朗的","刮风的"],0,"snowy 下雪的，rainy 下雨的。"],["问天气用哪句？",["What's the weather like?","What time is it?","Where are you?","How many?"],0,"What's the weather like? 问天气怎么样。"]]},
+{n:"Unit 4 · At the farm",bk:"PEP 四年级下册",cards:[["农场动物","sheep 绵羊、hen 母鸡、cow 奶牛、horse 马、goat 山羊、farm 农场。"],["蔬果与数量","tomato 西红柿、potato 土豆、carrot 胡萝卜、green beans 豆角。这些词的复数要加 es：tomatoes、potatoes。"]],qs:[["cow 是？",["奶牛","马","羊","鸡"],0,"cow 是奶牛。"],["potato 的复数是？",["potatoes","potatos","potatoe","potatoss"],0,"tomato 和 potato 的复数加 es。"]]},
+{n:"Unit 5 · My clothes",bk:"PEP 四年级下册",cards:[["服装单词","coat 大衣、sweater 毛衣、shirt 衬衫、dress 连衣裙、pants 裤子、hat 帽子、skirt 短裙、socks 袜子、jacket 夹克。"],["归属表达","Whose is it? 这是谁的？—It's mine. 是我的。Whose pants are these? 这是谁的裤子？—They're my father's."]],qs:[["sweater 是？",["毛衣","帽子","裤子","鞋子"],0,"sweater 是毛衣。"],["Whose dress is this? 问的是？",["谁的","什么颜色","多大","在哪"],0,"whose 问「谁的」。"]]},
+{n:"Unit 6 · Shopping",bk:"PEP 四年级下册",cards:[["购物用品","gloves 手套、scarf 围巾、umbrella 雨伞、sunglasses 太阳镜、expensive 昂贵的、cheap 便宜的、pretty 漂亮的、size 尺码。"],["购物用语","Can I help you? 要买点什么？—Yes. How much is it? 多少钱？—It's 99 yuan. I'll take it. 我买了。"]],qs:[["umbrella 是？",["雨伞","围巾","手套","眼镜"],0,"umbrella 是雨伞。"],["问价钱用哪句？",["How much is it?","How many is it?","How old is it?","What colour is it?"],0,"How much 问价钱，How many 问数量。"]]}
+);
+CHAPTERS["5"]["英语"]=[
+{n:"Unit 1 · What's he like?",bk:"PEP 五年级上册",cards:[["人物形容词","old 年长的、young 年轻的、funny 滑稽的、kind 和蔼的、strict 严厉的、polite 有礼貌的、hard-working 勤奋的、helpful 乐于助人的、clever 聪明的、shy 害羞的。"],["人物问答","Who's your English teacher? 你的英语老师是谁？—Miss White. Is she young? 她年轻吗？What's she like? 她是个什么样的人？"]],qs:[["strict 的意思是？",["严厉的","和蔼的","害羞的","聪明的"],0,"strict 严厉的，kind 和蔼的。"],["问「她是个什么样的人？」用？",["What's she like?","Who is she?","Where is she?","How is she?"],0,"What's she like? 问性格长相。"]]},
+{n:"Unit 2 · My week",bk:"PEP 五年级上册",cards:[["星期与课程","Monday 星期一、Tuesday 星期二、Wednesday 星期三、Thursday 星期四、Friday 星期五、Saturday 星期六、Sunday 星期日。weekend 周末。"],["课程安排","What do you have on Mondays? 周一你们有什么课？—We have Chinese, English and maths. Do you often read books? 你经常读书吗？"]],qs:[["Wednesday 是星期几？",["星期三","星期二","星期四","星期五"],0,"Wednesday 是星期三。"],["问周一有什么课用？",["What do you have on Mondays?","What time is it?","What's your name?","Where is it?"],0,"What do you have on...? 问课程安排。"]]},
+{n:"Unit 3 · What would you like?",bk:"PEP 五年级上册",cards:[["食物与味道","sandwich 三明治、salad 沙拉、hamburger 汉堡包、ice cream 冰激凌、tea 茶；fresh 新鲜的、healthy 健康的、delicious 美味的、hot 辣的、sweet 甜的。"],["点餐表达","What would you like to eat? 你想吃点什么？—I'd like a sandwich. What's your favourite food? 你最喜欢的食物是什么？—Noodles. 面条。"]],qs:[["delicious 的意思是？",["美味的","新鲜的","辣的","甜的"],0,"delicious 美味的。"],["「我最喜欢的食物是面条」说？",["My favourite food is noodles.","I like noodle.","Noodles is me.","Me noodles."],0,"favourite food 表示最喜欢的食物。"]]},
+{n:"Unit 4 · What can you do?",bk:"PEP 五年级上册",cards:[["活动短语","sing English songs 唱英文歌、play the pipa 弹琵琶、do kung fu 练武术、dance 跳舞、draw cartoons 画漫画、cook 做饭、swim 游泳、play basketball 打篮球。"],["能力表达","What can you do? 你会做什么？—I can sing English songs. Can you do any kung fu? —Yes, I can. / No, I can't."]],qs:[["do kung fu 是？",["练武术","唱歌","跳舞","做饭"],0,"do kung fu 练武术。"],["「我会游泳」说？",["I can swim.","I do swim.","I am swim.","I swim can."],0,"can 加动词原形表示会做某事。"]]},
+{n:"Unit 5 · There is a big bed",bk:"PEP 五年级上册",cards:[["家居与方位","clock 时钟、plant 植物、bottle 瓶子、bike 自行车、photo 照片；front 在前面、above 在上面、beside 在旁边、between 在中间、behind 在后面。"],["There be 句型","There is a big bed. 有一张大床。There are two plants. 有两盆植物。单数用 is，复数用 are。"]],qs:[["between 的意思是？",["在中间","在后面","在旁边","在上面"],0,"between 表示在两者之间。"],["「有两盆植物」说？",["There are two plants.","There is two plants.","Have two plants.","Two plants is."],0,"复数用 There are。"]]},
+{n:"Unit 6 · In a nature park",bk:"PEP 五年级上册",cards:[["自然景观","forest 森林、river 河流、lake 湖泊、mountain 高山、hill 小山、tree 树、bridge 桥、building 建筑物、village 村庄、house 房子。"],["there be 问答","Is there a river in the park? 公园里有河吗？—Yes, there is. Are there any tall buildings? —No, there aren't."]],qs:[["bridge 是？",["桥","房子","山","树"],0,"bridge 是桥。"],["「公园里有湖吗？」说？",["Is there a lake in the park?","Are there a lake?","Where is lake?","Lake is?"],0,"单数用 Is there...? 提问。"]]}
+];
+CHAPTERS["5"]["英语"].push(
+{n:"Unit 1 · My day",bk:"PEP 五年级下册",cards:[["日常活动","do morning exercises 晨练、eat breakfast 吃早饭、have class 上课、play sports 进行体育运动、eat dinner 吃晚饭、clean my room 打扫房间、go for a walk 散步、go shopping 购物。"],["时间频率","When do you go to bed? 你几点睡觉？—At 9 o'clock. I usually / often / sometimes... 我通常 / 经常 / 有时……"]],qs:[["do morning exercises 是？",["晨练","吃早饭","购物","睡觉"],0,"do morning exercises 做晨练。"],["「通常」用哪个词？",["usually","never","yesterday","tomorrow"],0,"usually 通常，often 经常，sometimes 有时。"]]},
+{n:"Unit 2 · My favourite season",bk:"PEP 五年级下册",cards:[["四季","spring 春天、summer 夏天、autumn 秋天、winter 冬天；picnic 野餐、pick apples 摘苹果、make a snowman 堆雪人、go swimming 去游泳。"],["季节表达","Which season do you like best? 你最喜欢哪个季节？—Winter. Why do you like summer? —Because I can swim."]],qs:[["make a snowman 是？",["堆雪人","游泳","摘苹果","野餐"],0,"make a snowman 堆雪人。"],["问最喜欢哪个季节用？",["Which season do you like best?","What season is?","When is winter?","How season?"],0,"Which season do you like best?"]]},
+{n:"Unit 3 · My school calendar",bk:"PEP 五年级下册",cards:[["月份","January 1 月、February 2 月、March 3 月、April 4 月、May 5 月、June 6 月、July 7 月、August 8 月、September 9 月、October 10 月、November 11 月、December 12 月。"],["月份活动","When is the trip? 旅行在什么时候？—It's in October. We'll have an English party in November. 十一月我们要开英语派对。"]],qs:[["September 是几月？",["9 月","7 月","10 月","12 月"],0,"September 是 9 月。"],["「聚会将在 5 月」说？",["The party will be in May.","The party is May.","May party is.","Party in at May."],0,"月份前用介词 in。"]]},
+{n:"Unit 4 · When is Easter?",bk:"PEP 五年级下册",cards:[["节日日期","Easter 复活节、Chinese New Year 春节、Children's Day 儿童节、Teachers' Day 教师节、Mid-Autumn Festival 中秋节、National Day 国庆节。日期：May 1st 5 月 1 日。"],["日期问答","When is Children's Day? 儿童节是什么时候？—It's on June 1st. When is your birthday? 你的生日在哪天？"]],qs:[["Teachers' Day 是几月？",["9 月","6 月","10 月","1 月"],0,"教师节是 9 月 10 日。"],["「儿童节在 6 月 1 日」说？",["It's on June 1st.","It's on June one.","It's in June 1st.","June 1st at."],0,"具体某一天用介词 on。"]]},
+{n:"Unit 5 · Whose dog is it?",bk:"PEP 五年级下册",cards:[["动物与物主代词","play with 和……玩、sleep 睡觉、jump 跳、run 跑、climb 爬；mine 我的、yours 你的、his 他的、hers 她的、theirs 他们的。"],["现在进行时","Look! The dog is sleeping. 看！狗在睡觉。The pandas are climbing. 熊猫在爬树——be 加动词 ing 表示正在进行。"]],qs:[["The dog is sleeping. 的意思是？",["狗正在睡觉","狗会睡觉","狗想睡觉","狗睡过了"],0,"is sleeping 表示正在睡觉。"],["「她的」(名词性物主代词)是？",["hers","his","its","their"],0,"hers 是名词性物主代词，her 是形容词性。"]]},
+{n:"Unit 6 · Work quickly!",bk:"PEP 五年级下册",cards:[["祈使句","Work quickly! 快点做！Walk slowly! 慢点走！Talk quietly! 轻声讲话！Keep your desk clean! 保持桌面整洁！"],["文明行为","Keep to the right! 靠右走！Take turns! 按顺序来！Talk quietly in the library. 在图书馆要轻声讲话。"]],qs:[["在图书馆应该？",["Talk quietly.","Shout!","Run!","Sing loudly!"],0,"在图书馆要轻声讲话。"],["「靠右走」是？",["Keep to the right!","Turn left!","Go home!","Stand up!"],0,"Keep to the right 靠右走。"]]}
+);
+CHAPTERS["6"]["英语"]=[
+{n:"Unit 1 · How can I get there?",bk:"PEP 六年级上册",cards:[["地点与路线","science museum 科学博物馆、post office 邮局、bookstore 书店、cinema 电影院、hospital 医院；turn left 左转、turn right 右转、go straight 直走。"],["问路与指路","Where is the cinema? 电影院在哪？—It's next to the bookstore. 在书店旁边。Turn left at the crossing. 在十字路口左转。"]],qs:[["hospital 是？",["医院","书店","电影院","邮局"],0,"hospital 是医院。"],["「在书店旁边」说？",["next to the bookstore","in bookstore","behind bookstore","under bookstore"],0,"next to 表示紧挨着、在旁边。"]]},
+{n:"Unit 2 · Ways to go to school",bk:"PEP 六年级上册",cards:[["交通方式","by bus 乘公交车、by plane 乘飞机、by taxi 乘出租车、on foot 步行、by subway 乘地铁、by ship 乘船、by ferry 乘渡轮。"],["交通规则","Stop and wait at a red light. 红灯停。Go at a green light. 绿灯行。Slow down and stop at a yellow light. 黄灯减速停。"]],qs:[["on foot 是？",["步行","坐公交","坐船","骑马"],0,"on foot 步行。"],["绿灯时应该？",["Go","Stop and wait","Slow down and stop","Run"],0,"绿灯行：Go at a green light."]]},
+{n:"Unit 3 · My weekend plan",bk:"PEP 六年级上册",cards:[["周末计划","visit my grandparents 看望祖父母、go to the supermarket 去超市、take a trip 去旅行、see a film 看电影；tonight 今晚、tomorrow 明天、next week 下周。"],["be going to 句型","What are you going to do tomorrow? 明天你打算做什么？—I'm going to see a film. Where are you going? —To the supermarket."]],qs:[["take a trip 是？",["去旅行","看电影","逛超市","探亲"],0,"take a trip 去旅行。"],["「明天我要去看电影」说？",["I'm going to see a film tomorrow.","I go to film tomorrow.","I saw a film.","Film me go."],0,"be going to 表示打算、计划。"]]},
+{n:"Unit 4 · I have a pen pal",bk:"PEP 六年级上册",cards:[["爱好","doing kung fu 练功夫、dancing 跳舞、singing 唱歌、reading stories 读故事、cooking 做饭、playing football 踢足球；hobby 爱好、pen pal 笔友。"],["第三人称单数","Does he live in China? 他住在中国吗？—Yes, he does. He lives on a farm. He likes reading stories. 第三人称单数动词加 s / es。"]],qs:[["hobby 是？",["爱好","功课","假期","职业"],0,"hobby 是爱好。"],["「他喜欢读书」说？",["He likes reading.","He like reading.","He liking read.","He read likes."],0,"第三人称单数动词要加 s。"]]},
+{n:"Unit 5 · What does he do?",bk:"PEP 六年级上册",cards:[["职业","factory worker 工厂工人、postman 邮递员、businessman 商人、police officer 警察、fisherman 渔民、scientist 科学家、pilot 飞行员、coach 教练、head teacher 校长、reporter 记者。"],["职业问答","What does he do? 他是做什么的？—He's a businessman. Where does she work? 她在哪工作？—She works at a university."]],qs:[["scientist 是？",["科学家","教练","渔民","记者"],0,"scientist 是科学家。"],["问「他做什么工作？」用？",["What does he do?","Who is he?","Where does he do?","How does he do?"],0,"What does he do? 问职业。"]]},
+{n:"Unit 6 · How do you feel?",bk:"PEP 六年级上册",cards:[["情绪形容词","angry 生气的、afraid 害怕的、sad 难过的、worried 担心的、happy 高兴的；see a doctor 看病、take a deep breath 深呼吸、count to ten 数到十。"],["情绪问答","How does Sarah feel? 萨拉感觉怎么样？—She is sad. What's wrong? 怎么了？—He is ill. You should take a deep breath. 你应该深呼吸。"]],qs:[["worried 的意思是？",["担心的","高兴的","害怕的","生气的"],0,"worried 担心的。"],["生病了应该？",["see a doctor","take a deep breath","count to ten","run fast"],0,"see a doctor 看医生。"]]}
+];
+CHAPTERS["6"]["英语"].push(
+{n:"Unit 1 · How tall are you?",bk:"PEP 六年级下册",cards:[["比较级","taller 更高的、shorter 更矮/更短的、stronger 更强壮的、older 更年长的、younger 更年轻的、bigger 更大的、heavier 更重的、thinner 更瘦的、longer 更长的。"],["比较句型","How tall are you? 你多高？—I'm 1.65 metres. You're taller than me. 你比我高。Your feet are bigger than mine. 你的脚比我的大。"]],qs:[["heavier 的意思是？",["更重的","更高的","更瘦的","更小的"],0,"heavier 是 heavy（重）的比较级。"],["「你比我高」说？",["You're taller than me.","You're tall than I.","You taller me.","You are tall."],0,"比较级 + than 表示比……更……"]]},
+{n:"Unit 2 · Last weekend",bk:"PEP 六年级下册",cards:[["动词过去式","cleaned 打扫、stayed 停留、watched 看、washed 洗（规则加 ed）；had 有(have→had)、saw 看(see→saw)、went 去(go→went)、read 读(read→read)、slept 睡(sleep→slept)。"],["过去表达","How was your weekend? 周末过得怎么样？—It was fine. What did you do? 你做了什么？—I watched TV. Did you do anything else? 你还做了什么吗？"]],qs:[["go 的过去式是？",["went","goed","gone","going"],0,"go 的过去式是 went。"],["「你周末做了什么？」用？",["What did you do?","What do you do?","What are you doing?","What will you do?"],0,"过去的事用 What did you do?"]]},
+{n:"Unit 3 · Where did you go?",bk:"PEP 六年级下册",cards:[["假期活动","went camping 去野营、went fishing 去钓鱼、went swimming 去游泳、rode a horse 骑马、hurt my foot 伤到脚、took pictures 拍照、bought gifts 买礼物；Labour Day 劳动节。"],["过去问答","Where did you go? 你去了哪？—I went to Xinjiang. How did you go there? 你怎么去的？—We went there by plane. Did you ride a horse? 你骑马了吗？"]],qs:[["rode a horse 是？",["骑马（过去式）","喂马","买马","看马"],0,"rode 是 ride（骑）的过去式。"],["问「你怎么去的？」用？",["How did you go there?","Where did you go?","When did you go?","What did you do?"],0,"How 问交通方式。"]]},
+{n:"Unit 4 · Then and now",bk:"PEP 六年级下册",cards:[["今昔对比","dining hall 饭厅、grass 草坪、gym 体育馆、go cycling 去骑自行车、ice-skate 滑冰、badminton 羽毛球。"],["过去与现在","There was no gym in my school 20 years ago. 20 年前学校没有体育馆。Now there is a big one. 现在有一个大的。Now we can use the Internet. 现在我们可以用互联网。"]],qs:[["gym 是？",["体育馆","饭厅","草坪","图书馆"],0,"gym 是体育馆。"],["「20 年前没有体育馆」说？",["There was no gym.","There were no gym.","There is no gym.","Gym no was."],0,"过去没有用 There was no..."]]}
+);
+
+
+var NAVS = [
+  {k:'today',n:'今日',cn:'今天要处理',title:'今天要处理',color:'#FF6FAE',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="32" rx="8" fill="currentColor"/><path d="M16 25h16M16 32h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'},
+  {k:'map',n:'闯关',cn:'关卡地图',title:'关卡地图 · 选择课本单元',color:'#7B4FD8',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M6 38l10-4 10 4 10-4 6 2V12l-6-2-10 4-10-4-10 4z" fill="currentColor"/></svg>'},
+  {k:'read',n:'点读',cn:'课本点读',title:'课本点读 · 章节点读与练习',color:'#54B8F5',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M24 8c-4-3-9-3-14-2v30c5-1 10-1 14 2 4-3 9-3 14-2V6c-5-1-10-1-14 2z" fill="currentColor"/><path d="M24 8v30" stroke="#fff" stroke-width="2.5"/></svg>'},
+  {k:'wrong',n:'错题',cn:'错题本',title:'错题本 · 像错题多练一样反复消灭',color:'#E8547A',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M24 42C13 33 6 25.5 6 17.5 6 11 11 6 17 6c3 0 5.5 1.2 7 3.2C25.5 7.2 28 6 31 6c6 0 11 5 11 11.5 0 8-7 15.5-18 24.5z" fill="currentColor"/></svg>'},
+  {k:'battle',n:'战斗',cn:'月光战斗',title:'月光战斗 · 打败课本题怪',color:'#FF6FAE',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M24 5l3.5 8 8.5 1-6.5 6 2 8.5L24 24.5 16.5 28.5l2-8.5L12 14l8.5-1z" fill="currentColor"/></svg>'},
+  {k:'grow',n:'养成',cn:'升级养成',title:'升级养成 · 徽章与战绩',color:'#FFC93C',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><circle cx="24" cy="18" r="12" fill="currentColor"/><path d="M12 35h24v4H12z" fill="currentColor"/></svg>'},
+  {k:'sync',n:'存档',cn:'存档同步',title:'存档同步与备份',color:'#54B8F5',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M14 6h16l8 8v28H14z" fill="currentColor"/><path d="M20 24h12M20 31h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'}
+];
+var BADGES = [
+  {id:'first',nm:'初战告捷',ds:'通关任意第 1 关'},
+  {id:'yw5',nm:'语文星辉',ds:'语文通关 5 关'},
+  {id:'sx5',nm:'数学魔导',ds:'数学通关 5 关'},
+  {id:'yy5',nm:'英语星语',ds:'英语通关 5 关'},
+  {id:'combo5',nm:'连击女王',ds:'单场战斗连对 5 题'},
+  {id:'star50',nm:'星尘收藏',ds:'累计 50 颗星星'},
+  {id:'lv5',nm:'满月战士',ds:'等级达到 Lv.5'},
+  {id:'allgrade',nm:'全年级勇者',ds:'6 个年级均有通关'}
+];
+var LV_TITLES = ['见习月光战士','星月学徒','月光少女','银月骑士','新月守护者','满月战士','星河女王','永恒月光'];
+
+var state = null;
+function $(id){ return document.getElementById(id); }
+function escapeHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function rnd(n){ return Math.floor(Math.random()*n); }
+function shuffle(a){ var b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=rnd(i+1),t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function pad(n){ return n<10?'0'+n:''+n; }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function cnDate(s){ var p=s.split('-'); return p[0]+'年'+parseInt(p[1],10)+'月'+parseInt(p[2],10)+'日'; }
+function makeCode(){ return 'MOON-'+String(1000+rnd(9000)); }
+function expNeed(lv){ return 100 + (lv-1)*50; }
+function lvTitle(lv){ return LV_TITLES[Math.min(lv-1,LV_TITLES.length-1)]; }
+function levelKey(g,s,i){ return g+'|'+s+'|'+i; }
+function unitsOf(g,s){ return (COURSES[String(g)] && COURSES[String(g)][s]) || []; }
+
+function defaultState(){
+  return {
+    v:1, demo:false, code:makeCode(), grade:1, subject:'语文', view:'map',
+    lv:1, exp:0, stars:0, hearts:0, cleared:{}, right:0, wrong:0, maxCombo:0, badges:{},
+    wrongBook:[], wrongKilled:0, gameOffered:false, gameBest:0, chapDone:{},
+    readQuiz:null, readCards:null,
+    daily:{date:'',tasks:[]}, lastDay:'', streak:0, battle:null,
+    cloudRecordId:'', updatedAt:''
+  };
+}
+var HEART_GOAL = 10;           /* 爱心阈值：攒够 10 颗可玩一局游乐园小游戏 */
+var MG_TIME = 90;              /* 游乐园小游戏每局时间（秒） */
+var MG_EMOJIS = ['🌙','⭐','💖','🌸','🐰','🌈','🍎','🦄','🍭','🎁'];
+var PRAISES = [
+  ['👍','答对啦！','豆豆真棒，继续冲！'],
+  ['🌟','太厉害了！','月光女神为你点赞！'],
+  ['💖','好聪明呀！','这道题轻松拿下～'],
+  ['✨','超级棒！','知识能量 +1！'],
+  ['🎉','完美命中！','怪兽被打疼啦！'],
+  ['👏','漂亮！','学霸气质拉满！']
+];
+function freshTasks(){
+  return [
+    {id:'clear',title:'通关 1 个课本关卡',sub:'关卡地图 · 挑战单元小怪',need:1,got:0,done:false},
+    {id:'answer',title:'答对 5 道课本题',sub:'任意学科 · 答对即算',need:5,got:0,done:false},
+    {id:'combo',title:'达成 3 连击',sub:'一场战斗连续答对 3 题',need:3,got:0,done:false},
+    {id:'exp',title:'获得 20 点经验',sub:'打怪升级攒经验',need:20,got:0,done:false}
+  ];
+}
+function ensureDaily(){
+  var t = todayStr();
+  if(!state.daily || state.daily.date!==t){
+    var old = state.daily && state.daily.tasks ? state.daily.tasks : [];
+    var carried=[], ids={};
+    for(var i=0;i<old.length;i++){
+      var x=old[i]; if(x.done || ids[x.id]) continue;
+      ids[x.id]=1;
+      carried.push({id:x.id,title:x.title,sub:'昨天没完成，今天补上',need:x.need,got:0,done:false,over:true});
+    }
+    var fresh=freshTasks(), add=[];
+    for(var j=0;j<fresh.length;j++){ if(!ids[fresh[j].id]) add.push(fresh[j]); }
+    state.daily={date:t,tasks:carried.concat(add)};
+  }
+  if(state.lastDay!==t){
+    state.streak = (state.lastDay===yesterdayStr()) ? state.streak+1 : 1;
+    state.lastDay = t;
+  }
+}
+function seedDemo(s){
+  s.demo=true; s.lv=2; s.exp=35; s.stars=12; s.right=9; s.wrong=2; s.maxCombo=3;
+  s.cleared={'1|语文|0':{stars:3},'1|数学|0':{stars:2}};
+  s.badges={first:true};
+  var y=yesterdayStr();
+  s.daily={date:y,tasks:[
+    {id:'combo',title:'达成 3 连击',sub:'昨天没完成，今天补上',need:3,got:0,done:false,over:true},
+    {id:'clear',title:'通关 1 个课本关卡',sub:'已完成',need:1,got:1,done:true},
+    {id:'answer',title:'答对 5 道课本题',sub:'已完成',need:5,got:5,done:true}
+  ]};
+  s.lastDay=y; s.streak=1;
+}
+function loadState(){
+  var s=null;
+  try{ var raw=localStorage.getItem(LS_KEY); if(raw) s=JSON.parse(raw); }catch(e){}
+  if(!s || !s.v){ s=defaultState(); seedDemo(s); }
+  var d=defaultState();
+  for(var k in d){ if(!(k in s)) s[k]=d[k]; }
+  if(!s.daily || !s.daily.tasks) s.daily={date:'',tasks:freshTasks()};
+  return s;
+}
+function saveLocal(){
+  state.updatedAt=new Date().toISOString();
+  try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){}
+}
+function saveState(){ saveLocal(); Sync.push(); }
+
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
+}
+
+/* ===== 答对点赞动效：醒目又有趣 ===== */
+var praiseTimer=null;
+function praise(){
+  var p=PRAISES[rnd(PRAISES.length)];
+  var old=document.querySelectorAll('.praise,.praise-fly');
+  for(var i=0;i<old.length;i++){ if(old[i].parentNode) old[i].parentNode.removeChild(old[i]); }
+  var box=document.createElement('div');
+  box.className='praise';
+  box.innerHTML='<div class="praise-box"><span class="pz-emoji">'+p[0]+'</span>'
+    +'<span class="pz-txt">'+p[1]+'</span><span class="pz-sub">'+p[2]+'</span></div>';
+  document.body.appendChild(box);
+  /* 四散飞出的小爱心 */
+  var flies=['💖','👍','⭐','✨','💖','🌟','👍','💖'];
+  for(var f=0;f<flies.length;f++){
+    var sp=document.createElement('span');
+    sp.className='praise-fly'; sp.textContent=flies[f];
+    var ang=(f/flies.length)*Math.PI*2+rnd(30)/50;
+    sp.style.left='calc(50% + '+(Math.cos(ang)*30)+'px)';
+    sp.style.top='calc(50% + '+(Math.sin(ang)*30)+'px)';
+    sp.style.setProperty('--fx',(Math.cos(ang)*(120+rnd(90)))+'px');
+    sp.style.setProperty('--fy',(Math.sin(ang)*(120+rnd(90))-60)+'px');
+    sp.style.setProperty('--fr',(rnd(80)-40)+'deg');
+    sp.style.animationDelay=(f*0.03)+'s';
+    document.body.appendChild(sp);
+  }
+  clearTimeout(praiseTimer);
+  praiseTimer=setTimeout(function(){
+    var els=document.querySelectorAll('.praise,.praise-fly');
+    for(var j=0;j<els.length;j++){ if(els[j].parentNode) els[j].parentNode.removeChild(els[j]); }
+  },1300);
+}
+
+/* ===== 爱心奖励系统 ===== */
+function renderHearts(bump){
+  var el=$('topHeartsN');
+  if(el) el.textContent=state.hearts;
+  var chip=$('topHearts');
+  if(chip && bump){ chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); }
+}
+function addHearts(n){
+  var before=state.hearts;
+  state.hearts=Math.max(0,state.hearts+n);
+  renderHearts(true);
+  if(state.hearts<HEART_GOAL) state.gameOffered=false;
+  if(before<HEART_GOAL && state.hearts>=HEART_GOAL && !state.gameOffered){
+    state.gameOffered=true;
+    confirmBox('游乐园开门啦！','💖 攒够 '+HEART_GOAL+' 颗爱心，可以免费玩一局「月光记忆翻牌」小游戏（限时 '+MG_TIME+' 秒）！<br>现在就去玩吗？',function(){ openMemoryGame(); });
+  }
+}
+
+/* ===== 错题本：闯关失败的题自动收录，反复练到消灭 ===== */
+function wrongKey(g,s,u,qi){ return g+'|'+s+'|'+u+'|'+qi; }
+function chapKey(g,s,ci,qi){ return 'C|'+g+'|'+s+'|'+ci+'|'+qi; }
+function recordWrong(g,s,u,qi){
+  var k=wrongKey(g,s,u,qi);
+  var wb=state.wrongBook;
+  for(var i=0;i<wb.length;i++){ if(wb[i].k===k){ wb[i].wrong++; wb[i].ok=0; wb[i].t=Date.now(); return; } }
+  wb.push({k:k,g:g,s:s,u:u,qi:qi,wrong:1,ok:0,t:Date.now()});
+  if(wb.length>200) wb.shift();  /* 最多保留 200 条，防止存档过大 */
+}
+function recordWrongChap(g,s,ci,qi){
+  var k=chapKey(g,s,ci,qi);
+  var wb=state.wrongBook;
+  for(var i=0;i<wb.length;i++){ if(wb[i].k===k){ wb[i].wrong++; wb[i].ok=0; wb[i].t=Date.now(); return; } }
+  wb.push({k:k,g:g,s:s,ci:ci,qi:qi,src:'c',wrong:1,ok:0,t:Date.now()});
+  if(wb.length>200) wb.shift();
+}
+function chapUnit(g,s,ci){
+  var arr=(window.CHAPTERS && CHAPTERS[String(g)] && CHAPTERS[String(g)][s]) || [];
+  return arr[ci] || null;
+}
+function wrongQuestion(item){
+  if(item.src==='c'){
+    var cu=chapUnit(item.g,item.s,item.ci);
+    if(!cu || !cu.qs[item.qi]) return null;
+    return cu.qs[item.qi];
+  }
+  var us=unitsOf(item.g,item.s), u=us[item.u];
+  if(!u || !u.qs[item.qi]) return null;
+  return u.qs[item.qi];
+}
+/* 错题练习的答题展示状态（内存态，不进存档） */
+var wPick={};
+function wrongAnswer(k,idx){
+  var wb=state.wrongBook, item=null;
+  for(var i=0;i<wb.length;i++){ if(wb[i].k===k){ item=wb[i]; break; } }
+  if(!item) return;
+  var q=wrongQuestion(item); if(!q) return;
+  var ok=(idx===q[2]);
+  wPick[k]={picked:idx,ok:ok};
+  if(ok){
+    item.ok++; state.right++; addExp(5); state.stars+=1; addHearts(1);
+    bumpTask('answer',1); praise();
+    if(item.ok>=2){
+      state.wrongBook.splice(i,1); state.wrongKilled++;
+      toast('🎉 错题消灭成功！已经完全掌握啦');
+    }else{
+      toast('答对了！再连对 1 次就能消灭这道错题');
+    }
+  }else{
+    item.wrong++; item.ok=0; state.wrong++; addExp(2);
+    toast('没关系，看看解析，学～术～朋～再试一次！');
+  }
+  checkBadges(); saveState(); renderWrong(); renderStars(); renderHearts();
+}
+function renderWrong(){
+  var v=$('view-wrong'); if(!v) return;
+  var wb=state.wrongBook||[];
+  var head='<div class="card"><div class="card-h"><h3>错题本 · 多练多消灭</h3>'
+    +'<span class="hint">答错自动收录 · 连对 2 次移出 · 已消灭 '+state.wrongKilled+' 题</span></div>';
+  if(!wb.length){
+    head+='<div style="text-align:center;padding:16px 0">'+heroSVG(80)
+      +'<p style="font-weight:900;font-size:17px;margin:10px 0">错题本是空的，太厉害啦！</p>'
+      +'<p class="hint">闯关答错的题目会自动出现在这里，像错题多练一样反复练，连对 2 次就消灭～</p></div></div>';
+    setHTML(v,head); return;
+  }
+  var items='';
+  for(var i=0;i<wb.length;i++){
+    var it=wb[i], q=wrongQuestion(it);
+    if(!q){ continue; }
+    var pk=wPick[it.k];
+    var opts='';
+    for(var j=0;j<q[1].length;j++){
+      var cls='';
+      if(pk){ if(j===q[2]) cls=' right'; else if(j===pk.picked) cls=' wrong'; }
+      opts+='<button class="opt'+cls+'" data-act="wrong-ans" data-k="'+escapeHtml(it.k)+'" data-i="'+j+'">'+escapeHtml(q[1][j])+'</button>';
+    }
+    var expHtml=pk?'<div class="wi-exp"><b>'+(pk.ok?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>':'';
+    items+='<div class="wrong-item"><div class="wi-head">'
+      +'<span class="wi-tag">'+it.g+'年级 · '+escapeHtml(it.s)+'</span>'
+      +'<span class="wi-prog">消灭进度 '+'●'.repeat(it.ok)+'○'.repeat(2-it.ok)+'</span>'
+      +'<span class="hint">错 '+it.wrong+' 次</span></div>'
+      +'<div class="wi-stem">'+escapeHtml(q[0])+'</div>'
+      +'<div class="wi-opts">'+opts+'</div>'+expHtml+'</div>';
+  }
+  setHTML(v, head+'<div class="card">'+items+'</div>');
+}
+
+/* ===== 课本点读：章节点读 + 章节练习 ===== */
+function renderRead(){
+  var v=$('view-read'); if(!v) return;
+  if(state.readQuiz){ renderReadQuiz(); return; }
+  if(state.readCards!==null){ renderReadCards(); return; }
+  var g=String(state.grade), s=state.subject;
+  var grades='';
+  for(var i=1;i<=6;i++){ grades+='<button class="sel-chip'+(g===String(i)?' on':'')+'" data-act="grade" data-g="'+i+'">'+i+'年级</button>'; }
+  var names=[['语文','c-sy'],['数学','c-sx'],['英语','c-yy']], subs='';
+  for(var j=0;j<names.length;j++){
+    subs+='<button class="sub-tab'+(s===names[j][0]?' on '+names[j][1]:'')+'" data-act="subject" data-s="'+names[j][0]+'">'+names[j][0]+'</button>';
+  }
+  var arr=(window.CHAPTERS && CHAPTERS[g] && CHAPTERS[g][s])||[];
+  if(!arr.length){
+    setHTML(v,'<div class="card"><div class="card-h"><h3>课本点读</h3></div>'
+      +'<div class="chips">'+grades+'</div><div class="sub-tabs">'+subs+'</div>'
+      +'<div class="note">这一册暂时还没有章节内容，选别的年级或学科看看吧～</div></div>');
+    return;
+  }
+  var list='';
+  for(var c=0;c<arr.length;c++){
+    var ch=arr[c], done=state.chapDone[chapKey(g,s,c,'fin')];
+    var wrongN=0;
+    for(var w=0;w<state.wrongBook.length;w++){
+      var it=state.wrongBook[w];
+      if(it.src==='c'&&String(it.g)===g&&it.s===s&&String(it.ci)===String(c)) wrongN++;
+    }
+    list+='<div class="rd-chap'+(done?' done':'')+'">'
+      +'<div><span class="lv-no">第 '+(c+1)+' 章</span>'
+      +(done?'<span class="wi-prog" style="margin-left:6px">✓ 已掌握</span>':(wrongN?'<span class="wi-tag" style="margin-left:6px">'+wrongN+' 题待消灭</span>':''))
+      +'<div class="nm">'+escapeHtml(ch.n)+'</div>'
+      +'<div class="bk">'+escapeHtml(ch.bk||'')+' · '+ch.cards.length+' 张点读卡 · '+ch.qs.length+' 道练习</div></div>'
+      +'<div class="rd-btns"><button class="btn blue sm" data-act="read-open" data-c="'+c+'">🔊 点读</button>'
+      +'<button class="btn mint sm" data-act="read-quiz" data-c="'+c+'">✏️ 练习</button></div></div>';
+  }
+  var doneN=0;
+  for(var k2 in state.chapDone){ if(state.chapDone[k2]) doneN++; }
+  setHTML(v,'<div class="card"><div class="card-h"><h3>课本点读</h3><span class="hint">像课本一样的章节点读与练习 · 已掌握 '+doneN+' 章</span></div>'
+    +'<div class="chips">'+grades+'</div><div class="sub-tabs">'+subs+'</div>'
+    +'<div class="note">按课本章节目录学习：先点「点读」听一遍本章知识点（中英文自动分段朗读），再做「练习」，答错的题会自动进错题本多练。</div></div>'
+    +'<div class="rd-list">'+list+'</div>');
+}
+function readOpen(ci){ state.readCards=ci; state.readQuiz=null; saveLocal(); goView('read'); }
+function renderReadCards(){
+  var v=$('view-read'), g=String(state.grade), s=state.subject, ci=state.readCards;
+  var ch=chapUnit(g,s,ci);
+  if(!ch){ state.readCards=null; renderRead(); return; }
+  var cards='';
+  for(var i=0;i<ch.cards.length;i++){
+    var c=ch.cards[i];
+    cards+='<button class="rd-card" data-act="read-speak" data-i="'+i+'">'
+      +'<div class="rc-txt"><div class="rc-title">'+(i+1)+'. '+escapeHtml(c[0])+'</div>'
+      +'<div class="rc-body">'+escapeHtml(c[1])+'</div></div>'
+      +'<span class="rc-spk">🔊</span></button>';
+  }
+  setHTML(v,'<div class="card"><div class="rd-head"><h3>'+escapeHtml(ch.n)+'</h3>'
+    +'<button class="btn ghost sm" data-act="read-list">返回章节</button></div>'
+    +'<div class="rd-bk">'+escapeHtml(ch.bk||'')+' · 点卡片即可朗读（中英文自动分段）</div>'
+    +'<div style="margin-top:12px">'+cards+'</div>'
+    +'<div class="btn-row" style="justify-content:center;margin-top:6px">'
+    +'<button class="btn mint" data-act="read-quiz" data-c="'+ci+'">✏️ 学完了，做练习</button></div></div>');
+}
+function readSpeak(i){
+  var g=String(state.grade), s=state.subject, ci=state.readCards;
+  var ch=chapUnit(g,s,ci); if(!ch||!ch.cards[i]) return;
+  speak(ch.cards[i][0]+'。'+ch.cards[i][1]);
+}
+function readStartQuiz(ci){
+  var g=String(state.grade), s=state.subject;
+  var ch=chapUnit(g,s,ci); if(!ch) return;
+  state.readCards=null;
+  state.readQuiz={ci:ci,qi:0,picked:-1,right:0,wrongN:0};
+  saveLocal(); goView('read');
+}
+function renderReadQuiz(){
+  var v=$('view-read'), g=String(state.grade), s=state.subject, Q=state.readQuiz;
+  var ch=chapUnit(g,s,Q.ci);
+  if(!ch){ state.readQuiz=null; renderRead(); return; }
+  var q=ch.qs[Q.qi];
+  if(Q.picked<0){
+    var opts='';
+    for(var i=0;i<q[1].length;i++){
+      opts+='<button class="opt" data-act="read-answer" data-i="'+i+'">'+escapeHtml(q[1][i])+'</button>';
+    }
+    setHTML(v,'<div class="card"><div class="rd-head"><h3>'+escapeHtml(ch.n)+' · 练习</h3>'
+      +'<button class="btn ghost sm" data-act="read-list">返回章节</button></div>'
+      +'<div class="quiz-state"><span class="q-tag">第 '+(Q.qi+1)+' / '+ch.qs.length+' 题</span>'
+      +'<span class="hint">答对 +5 经验 +1★ +1💖</span></div>'
+      +'<div class="quiz-q"><div class="q-title">'+escapeHtml(q[0])+'</div>'
+      +'<div class="opts">'+opts+'</div>'
+      +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="read-speak-q">🔊 朗读题目</button></div></div></div>');
+  }else{
+    var ok=(Q.picked===q[2]);
+    setHTML(v,'<div class="card"><div class="rd-head"><h3>'+escapeHtml(ch.n)+' · 练习</h3>'
+      +'<button class="btn ghost sm" data-act="read-list">返回章节</button></div>'
+      +'<div class="quiz-q"><div class="q-title">'+escapeHtml(q[0])+'</div>'
+      +'<div class="explain show"><b>'+(ok?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>'
+      +'<div class="btn-row" style="margin-top:14px;justify-content:flex-end"><button class="btn pink" data-act="read-next">'
+      +(Q.qi+1>=ch.qs.length?'完成本章':'下一题')+'</button></div></div></div>');
+  }
+}
+function readAnswer(idx){
+  var Q=state.readQuiz; if(!Q||Q.picked>=0) return;
+  var g=String(state.grade), s=state.subject;
+  var q=chapUnit(g,s,Q.ci).qs[Q.qi];
+  var ok=(idx===q[2]);
+  Q.picked=idx;
+  if(ok){
+    Q.right++; state.right++; addExp(5); state.stars+=1; addHearts(1);
+    bumpTask('answer',1); praise();
+  }else{
+    Q.wrongN++; state.wrong++; addExp(2);
+    recordWrongChap(g,s,Q.ci,Q.qi);
+  }
+  checkBadges(); saveState(); renderReadQuiz(); renderStars(); renderHearts();
+}
+function readNext(){
+  var Q=state.readQuiz; if(!Q||Q.picked<0) return;
+  var g=String(state.grade), s=state.subject;
+  var ch=chapUnit(g,s,Q.ci);
+  if(Q.qi+1>=ch.qs.length){
+    var key=chapKey(g,s,Q.ci,'fin');
+    var first=!state.chapDone[key];
+    if(Q.wrongN===0) state.chapDone[key]=1;
+    if(Q.wrongN===0){
+      if(first){ addExp(15); state.stars+=3; toast('🎉 本章已掌握！+15 EXP +3★'); }
+      else{ addExp(5); toast('✓ 复习完成，继续保持！'); }
+    }else{
+      toast('本章有 '+Q.wrongN+' 道错题已进错题本，去多练消灭它们吧');
+    }
+    Q.done=true;
+    saveState();
+    state.readQuiz=null; state.readCards=null;
+    refreshAll(); goView('read');
+    if(state.hearts>=HEART_GOAL && !state.gameOffered){ addHearts(0); }
+    return;
+  }
+  Q.qi++; Q.picked=-1; saveLocal(); renderReadQuiz();
+}
+
+/* ===== 月光记忆翻牌 · 游乐园小游戏 ===== */
+var MG={timer:null,left:0,first:null,lock:false,matched:0,total:0,over:false};
+function openMemoryGame(){
+  if(state.hearts<HEART_GOAL){ toast('爱心还不够 '+HEART_GOAL+' 颗，快去答题赢爱心吧！'); return; }
+  confirmBox('月光记忆翻牌','消耗 '+HEART_GOAL+' 颗💖，玩一局 '+MG_TIME+' 秒记忆翻牌。<br>每配对一对 +1★，全部配完额外 +3💖，练记性又好玩！',function(){
+    state.hearts-=HEART_GOAL; renderHearts(); saveState();
+    mgStart();
+  });
+}
+function mgStart(){
+  var pairs=state.grade<=2?6:(state.grade<=4?8:10);   /* 按年级自适应难度 */
+  var cols=state.grade<=2?4:(state.grade<=4?4:5);
+  var pool=shuffle(MG_EMOJIS).slice(0,pairs);
+  var cards=[];
+  for(var i=0;i<pairs;i++){ cards.push(pool[i],pool[i]); }
+  cards=shuffle(cards);
+  MG.first=null; MG.lock=false; MG.matched=0; MG.total=pairs; MG.over=false;
+  MG.left=MG_TIME;
+  clearInterval(MG.timer);
+  var grid='';
+  for(var c=0;c<cards.length;c++){
+    grid+='<button class="mg-card" data-act="mg-flip" data-i="'+c+'" data-e="\u241F"><span class="back">🌙</span></button>';
+  }
+  setHTML($('modalBox'), '<div class="mg-wrap"><div class="card-h"><h3>🌙 月光记忆翻牌</h3>'
+    +'<button class="btn ghost sm" data-act="mg-quit">退出</button></div>'
+    +'<div class="mg-head"><span class="mg-timer" id="mgTimer">⏰ '+MG_TIME+'s</span>'
+    +'<span class="mg-pairs" id="mgPairs">配对 0 / '+pairs+'</span></div>'
+    +'<div class="mg-grid" style="grid-template-columns:repeat('+cols+',minmax(56px,86px))">'+grid+'</div>'
+    +'<div class="mg-note">点开两张牌，一样就配对成功！全部配完有大奖励～</div></div>');
+  $('modal').classList.add('show');
+  MG.cards=cards;
+  MG.timer=setInterval(mgTick,1000);
+}
+function mgTick(){
+  MG.left--;
+  var t=$('mgTimer');
+  if(t){ t.textContent='⏰ '+MG.left+'s'; if(MG.left<=10) t.classList.add('hot'); }
+  if(MG.left<=0){ mgEnd(false); }
+}
+function mgFlip(idx,el){
+  if(MG.over||MG.lock) return;
+  if(el.classList.contains('flip')||el.classList.contains('matched')) return;
+  el.classList.add('flip');
+  el.innerHTML='<span style="transform:rotateY(180deg)">'+MG.cards[idx]+'</span>';
+  if(MG.first===null){ MG.first={idx:idx,el:el}; return; }
+  var a=MG.first; MG.first=null; MG.lock=true;
+  if(MG.cards[a.idx]===MG.cards[idx]){
+    setTimeout(function(){
+      a.el.classList.add('matched'); el.classList.add('matched');
+      MG.matched++; MG.lock=false;
+      var p=$('mgPairs'); if(p) p.textContent='配对 '+MG.matched+' / '+MG.total;
+      praise();
+      if(MG.matched>=MG.total){ mgEnd(true); }
+    },300);
+  }else{
+    setTimeout(function(){
+      a.el.classList.remove('flip'); a.el.innerHTML='<span class="back">🌙</span>';
+      el.classList.remove('flip'); el.innerHTML='<span class="back">🌙</span>';
+      MG.lock=false;
+    },700);
+  }
+}
+function mgEnd(win){
+  clearInterval(MG.timer); MG.over=true;
+  var pairs=MG.matched, gotStars=pairs, bonus=win?3:0;
+  state.stars+=gotStars; state.hearts+=bonus;
+  if(pairs>state.gameBest) state.gameBest=pairs;
+  state.gameOffered=false;
+  addExp(pairs*3); checkBadges(); saveState(); renderStars(); renderHearts();
+  setHTML($('modalBox'), '<div class="mg-result" style="text-align:center">'
+    +'<div class="big">'+(win?'🏆':'⏰')+'</div>'
+    +'<h3 style="font-size:20px;margin-bottom:8px">'+(win?'全部配对完成！记忆大师！':'时间到！配对 '+pairs+' / '+MG.total)+'</h3>'
+    +'<p style="font-weight:800">获得 +'+gotStars+'★'+(bonus?('　额外 +'+bonus+'💖'):'')+'　+'+(pairs*3)+' EXP</p>'
+    +'<p class="hint" style="margin:8px 0 14px">答对课本题赢爱心，就能再来一局哦～</p>'
+    +'<div class="btn-row" style="justify-content:center">'
+    +(state.hearts>=HEART_GOAL?'<button class="btn pink" data-act="open-game">再来一局（-10💖）</button>':'')
+    +'<button class="btn ghost" data-act="modal-no">回去答题</button></div></div>');
+}
+var speakWarn=false;
+var ttsVoices=[];
+function ttsLoadVoices(){
+  try{ ttsVoices=window.speechSynthesis.getVoices()||[]; }catch(e){ ttsVoices=[]; }
+}
+if('speechSynthesis' in window){
+  ttsLoadVoices();
+  try{ window.speechSynthesis.onvoiceschanged=ttsLoadVoices; }catch(e){}
+}
+function ttsPickVoice(prefix){
+  var lower=String(prefix).toLowerCase();
+  for(var p=0;p<ttsVoices.length;p++){ if((ttsVoices[p].lang||'').toLowerCase().indexOf(lower)===0) return ttsVoices[p]; }
+  return null;
+}
+function ttsVoiceFor(cjk){
+  if(cjk) return ttsPickVoice('zh-cn')||ttsPickVoice('zh');
+  return ttsPickVoice('en-us')||ttsPickVoice('en');
+}
+/* 把文本按 中文 / 英文 连续片段切分，分别用对应语言的语音朗读 */
+var CJK_RE=/[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\u2018\u2019\u201c\u201d\u2013\u2014\u2026]/;
+function ttsSplitRuns(text){
+  var s=String(text), runs=[], cur='', curCJK=null;
+  function flush(){
+    var t=cur.replace(/^\s+|\s+$/g,'');
+    /* 纯标点片段不单独朗读，避免碎片化语音 */
+    if(t && /[\u4e00-\u9fa5a-zA-Z0-9üÜ]/.test(t)) runs.push({t:t,cjk:curCJK});
+    cur='';
+  }
+  for(var i=0;i<s.length;i++){
+    var cjk=CJK_RE.test(s[i]);
+    if(curCJK===null) curCJK=cjk;
+    if(cjk!==curCJK){ flush(); curCJK=cjk; }
+    cur+=s[i];
+  }
+  flush();
+  return runs;
+}
+function speak(text,lang){
+  try{
+    if(!('speechSynthesis' in window)){ if(!speakWarn){ speakWarn=true; toast('当前浏览器不支持朗读'); } return; }
+    var syn=window.speechSynthesis;
+    syn.cancel();
+    var runs=ttsSplitRuns(text);
+    if(!runs.length) return;
+    for(var i=0;i<runs.length;i++){
+      var r=runs[i];
+      var u=new SpeechSynthesisUtterance(r.t);
+      if(r.cjk){ u.lang='zh-CN'; var vc=ttsVoiceFor(true); if(vc) u.voice=vc; u.rate=.9; }
+      else{ u.lang=lang&&String(lang).indexOf('en')===0?lang:'en-US'; var ve=ttsVoiceFor(false); if(ve) u.voice=ve; u.rate=.85; }
+      syn.speak(u);
+    }
+  }catch(e){}
+}
+function addExp(n){
+  state.exp+=n;
+  var up=0;
+  while(state.exp>=expNeed(state.lv)){ state.exp-=expNeed(state.lv); state.lv++; up++; }
+  bumpTask('exp',n);
+  if(up){ toast('月光变身升级！Lv.'+state.lv+' '+lvTitle(state.lv)); }
+  checkBadges();
+}
+function checkBadges(){
+  var b=state.badges, got=[], cleared=state.cleared;
+  var total=0, bySub={语文:0,数学:0,英语:0}, grades={};
+  for(var k in cleared){
+    if(!cleared[k]) continue;
+    total++;
+    var p=k.split('|');
+    if(bySub[p[1]]!==undefined) bySub[p[1]]++;
+    grades[p[0]]=1;
+  }
+  if(!b.first && total>=1){ b.first=true; got.push('初战告捷'); }
+  if(!b.yw5 && bySub['语文']>=5){ b.yw5=true; got.push('语文星辉'); }
+  if(!b.sx5 && bySub['数学']>=5){ b.sx5=true; got.push('数学魔导'); }
+  if(!b.yy5 && bySub['英语']>=5){ b.yy5=true; got.push('英语星语'); }
+  if(!b.star50 && state.stars>=50){ b.star50=true; got.push('星尘收藏'); }
+  if(!b.lv5 && state.lv>=5){ b.lv5=true; got.push('满月战士'); }
+  var gn=0; for(var g in grades) gn++;
+  if(!b.allgrade && gn>=6){ b.allgrade=true; got.push('全年级勇者'); }
+  if(got.length){ state.stars+=got.length*5; toast('解锁徽章：'+got.join('、')); }
+}
+function bumpTask(id,n){
+  var ts=state.daily.tasks||[];
+  for(var i=0;i<ts.length;i++){
+    var x=ts[i]; if(x.done || x.id!==id) continue;
+    x.got=(x.got||0)+n;
+    if(x.got>=x.need){
+      x.done=true; state.stars+=3;
+      toast('今日任务完成：'+x.title+' +3★');
+      checkBadges();
+    }
+    return;
+  }
+}
+function goView(k){
+  state.view=k;
+  renderNav(); renderStars(); applyView();
+  window.scrollTo(0,0);
+}
+function refreshAll(){
+  ensureDaily();
+  renderNav(); renderStars(); renderHearts(); renderSyncChip();
+  renderToday(); renderMap(); renderRead(); renderWrong(); renderBattle(); renderGrow(); renderSync();
+  applyView();
+}
+function renderNav(){
+  var nav='',tabs='';
+  for(var i=0;i<NAVS.length;i++){
+    var m=NAVS[i],on=state.view===m.k;
+    nav+='<button class="nav-item'+(on?' on':'')+'" data-act="nav" data-k="'+m.k+'"><span class="nav-dot">'+m.ic+'</span>'+m.cn+'</button>';
+    tabs+='<button class="tab'+(on?' on':'')+'" data-act="nav" data-k="'+m.k+'"><span class="ic" style="color:'+(on?m.color:'#7C7298')+'">'+m.ic+'</span>'+m.n+'</button>';
+  }
+  setHTML($('navList'), nav); setHTML($('tabbar'), tabs);
+}
+function renderStars(){
+  $('topStars').textContent=state.stars;
+  $('topStars').setAttribute('data-sp-bindable','database');
+  $('topStars').setAttribute('data-sp-database-id','5r8DTN6lveYoisIef80q2T');
+  $('topLv').textContent='Lv.'+state.lv;
+  $('topLv').setAttribute('data-sp-bindable','database');
+  $('topLv').setAttribute('data-sp-database-id','5r8DTN6lveYoisIef80q2T');
+  $('topTitle').textContent=(NAVS.filter(function(n){return n.k===state.view;})[0]||NAVS[0]).title;
+  $('sideLv').textContent='Lv.'+state.lv+' '+lvTitle(state.lv);
+  var pct=Math.min(100,Math.round(state.exp/expNeed(state.lv)*100));
+  $('sideExp').style.width=pct+'%';
+  $('sideExpTxt').textContent=state.exp+' / '+expNeed(state.lv)+' EXP';
+  $('sideCode').textContent=state.code;
+}
+function applyView(){
+  for(var i=0;i<NAVS.length;i++){
+    var el=$('view-'+NAVS[i].k);
+    if(el) el.className='view'+(state.view===NAVS[i].k?' on':'');
+  }
+}
+function renderToday(){
+  var ts=state.daily.tasks||[], rows='';
+  for(var i=0;i<ts.length;i++){
+    var x=ts[i];
+    var sub=x.done?'已完成':(x.over?x.sub:(x.sub+'（'+(x.got||0)+'/'+x.need+'）'));
+    var bg=x.over?'#E8547A':'#7B4FD8';
+    rows+='<div class="task-row'+(x.over?' over':'')+'">'
+      +'<span class="task-ic" style="background:'+bg+'22">'
+      +'<svg width="20" height="20" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="'+bg+'"/>'
+      +'<path d="M17 24.5l4.5 4.5L31 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+      +'<span class="task-main"><span class="task-title">'+escapeHtml(x.title)+'</span><span class="task-sub">'+escapeHtml(sub)+'</span></span>'
+      +(x.done?'<span class="task-done">已完成</span>':'<button class="task-go" data-act="nav" data-k="map">去战斗</button>')
+      +'</div>';
+  }
+  setHTML($('todayCard'), '<div class="today-head"><h2>'
+    +'<svg width="22" height="22" viewBox="0 0 48 48"><path d="M24 4l6 13 14 1.6-10.6 9.4 3 13.8L24 34.8l-12.4 7 3-13.8L4.1 18.6 18 17z" fill="#FFC93C"/></svg>'
+    +'今天要处理</h2><span class="today-date">'+cnDate(todayStr())+' · 连续 '+state.streak+' 天</span></div>'
+    +'<div class="today-list">'+rows+'</div>'
+    +'<div class="btn-row" style="margin-top:12px"><button class="btn ghost sm" data-act="export">导出 JSON 备份</button>'
+    +'<button class="btn ghost sm" data-act="import">导入恢复</button>'
+    +'<button class="btn ghost sm" data-act="nav" data-k="sync">存档同步</button></div>');
+}
+
+function renderMap(){
+  var g=String(state.grade), s=state.subject;
+  var grades='';
+  for(var i=1;i<=6;i++){
+    grades+='<button class="sel-chip'+(g===String(i)?' on':'')+'" data-act="grade" data-g="'+i+'">'+i+'年级</button>';
+  }
+  var subs='';
+  var names=[['语文','c-sy'],['数学','c-sx'],['英语','c-yy']];
+  for(var j=0;j<names.length;j++){
+    var cls=names[j][1];
+    subs+='<button class="sub-tab'+(s===names[j][0]?' on '+cls:'')+'" data-act="subject" data-s="'+names[j][0]+'">'+names[j][0]+'</button>';
+  }
+  var body='';
+  if(s==='英语' && (g==='1'||g==='2')){
+    body='<div class="note" style="font-size:14px">国家课程从三年级起开设英语。一、二年级英语以地方预备级听说为主，各校教材不统一，建议先选「3 年级 · 英语」开始打怪～</div>'
+      +'<div class="btn-row" style="margin-top:12px"><button class="btn mint sm" data-act="grade" data-g="3">去 3 年级英语</button></div>';
+  }else{
+    var us=unitsOf(g,s), cards='';
+    for(var u=0;u<us.length;u++){
+      var unit=us[u], key=levelKey(g,s,u), rec=state.cleared[key];
+      var prev=(u===0) || state.cleared[levelKey(g,s,u-1)];
+      var cls=rec?' clear':(prev?' open':' lock');
+      var st=rec?('★'.repeat(rec.stars)+'☆'.repeat(3-rec.stars)):(prev?'待挑战':'先过上一关');
+      var stars=rec?('★'.repeat(rec.stars)):'☆☆☆';
+      cards+='<button class="lv-card '+cls+'" data-act="'+(prev?'start':'locked')+'" data-g="'+g+'" data-s="'+s+'" data-u="'+u+'">'
+        +'<div><div class="lv-top"><span class="lv-no">第 '+(u+1)+' 关</span><span class="lv-stars">'+stars+'</span></div>'
+        +'<div class="lv-unit">'+escapeHtml(unit.u)+'</div>'
+        +'<div class="lv-book">'+escapeHtml(unit.book)+' · '+unit.qs.length+' 道题</div></div>'
+        +'<div class="lv-boss">'+(!prev?'未解锁':(rec?'已通关 · 可重打':'BOSS：'+escapeHtml(unit.boss)+' · '+st))+'</div></button>';
+    }
+    body='<div class="levels">'+cards+'</div>';
+  }
+  var active=state.battle&&!state.battle.end?'<button class="btn pink sm" data-act="nav" data-k="battle">继续当前战斗</button>':'';
+  setHTML($('view-map'), '<div class="card"><div class="card-h"><h3>选择学科</h3><span class="hint">点学科 → 选年级 → 开打！</span></div>'
+    +'<div class="big-subs">'
+    +'<button class="big-sub sy'+(s==='语文'?' on':'')+'" data-act="subject" data-s="语文"><span class="bs-ic">📖</span><b>语 文</b><i>识字阅读 · 古诗积累</i></button>'
+    +'<button class="big-sub sx'+(s==='数学'?' on':'')+'" data-act="subject" data-s="数学"><span class="bs-ic">➗</span><b>数 学</b><i>口算思维 · 应用闯关</i></button>'
+    +'<button class="big-sub yy'+(s==='英语'?' on':'')+'" data-act="subject" data-s="英语"><span class="bs-ic">🔤</span><b>英 语</b><i>单词句型 · 三年级起</i></button>'
+    +'</div>'
+    +'<div class="card-h" style="margin-top:14px;margin-bottom:0"><h3 style="font-size:15px">选择年级</h3><span class="hint">广东省中山市 · 人教版教材对齐</span></div>'
+    +'<div class="chips" style="margin-top:10px">'+grades+'</div>'
+    +'<div class="note">题库按现行人教版单元知识点原创编写：语文统编版、数学人教版、英语 PEP（三年级起点）。最终请以孩子学校发放的课本版次为准。题目不照录课文原文。</div></div>'
+    +'<div class="card"><div class="card-h"><h3>'+g+' 年级 · '+s+' 关卡</h3>'+active+'</div>'+body+'</div>');
+}
+function startBattle(g,s,u){
+  var unit=unitsOf(g,s)[u];
+  if(!unit) return;
+  state.battle={
+    g:g,s:s,u:u,qi:0,order:shuffle(unit.qs.map(function(_,i){return i;})),
+    heroHP:100,monHP:100,right:0,wrong:0,combo:0,maxCombo:0,
+    picked:-1,msg:'豆豆战士登场！答对课本知识即可释放月光必杀技～',end:false,win:false
+  };
+  state.grade=Number(g); state.subject=s;
+  saveState(); goView('battle');
+}
+function battleAnswer(idx){
+  var B=state.battle; if(!B||B.end||B.picked>=0) return;
+  var unit=unitsOf(B.g,B.s)[B.u], q=unit.qs[B.order[B.qi]];
+  var ok=(idx===q[2]);
+  B.picked=idx;
+  if(ok){
+    B.right++; B.combo++; if(B.combo>B.maxCombo) B.maxCombo=B.combo;
+    B.monHP=Math.max(0,B.monHP-34);
+    B.msg='月光斩击！命中 '+escapeHtml(unit.boss)+' −34 HP'+(B.combo>=2?' · '+B.combo+' 连击！':'');
+    state.right++; addExp(10); state.stars+=1; addHearts(1); praise();
+    bumpTask('answer',1); bumpTask('combo',1);
+    if(B.combo>=5 && !state.badges.combo5){ state.badges.combo5=true; state.stars+=5; toast('解锁徽章：连击女王'); }
+  }else{
+    B.wrong++; B.combo=0;
+    B.heroHP=Math.max(0,B.heroHP-25);
+    B.msg=escapeHtml(unit.boss)+' 反击！豆豆战士 −25 HP，看看解析再接再厉～';
+    state.wrong++; addExp(2);
+    recordWrong(B.g,B.s,B.u,B.order[B.qi]);   /* 答错自动收录进错题本 */
+  }
+  checkBadges();
+  saveState(); renderBattle(); renderStars(); renderHearts(); renderToday(); renderGrow();
+}
+function battleNext(){
+  var B=state.battle; if(!B||B.end||B.picked<0) return;
+  var unit=unitsOf(B.g,B.s)[B.u];
+  if(B.qi+1>=B.order.length || B.monHP<=0 || B.heroHP<=0){
+    B.end=true;
+    B.win=(B.monHP<=0 || (B.heroHP>0 && B.right>=2));
+    if(B.win){
+      var got=B.right>=3?3:(B.right>=2?2:1);
+      var key=levelKey(B.g,B.s,B.u), old=state.cleared[key];
+      state.cleared[key]={stars:Math.max(got,old?old.stars:0)};
+      state.stars+=3; addExp(20); addHearts(2); bumpTask('clear',1);
+      B.msg='关卡通过！获得 '+got+' 星评价 +20 EXP +3★ +2💖';
+      toast('通关成功！豆豆战士又变强啦');
+    }else{
+      B.msg='月光能量不足，去错题本练一练，再来挑战吧！';
+    }
+    checkBadges();
+  }else{
+    B.qi++; B.picked=-1; B.msg='继续战斗！第 '+(B.qi+1)+' 题';
+  }
+  saveState(); refreshAll();
+}
+function renderBattle(){
+  var v=$('view-battle'), B=state.battle;
+  if(!B){
+    setHTML(v, '<div class="card"><div class="card-h"><h3>豆豆打怪兽</h3></div>'
+      +'<div style="text-align:center;padding:18px 0">'+heroSVG(92)
+      +'<p style="font-weight:900;font-size:18px;margin:12px 0">还没有进入战斗哦</p>'
+      +'<p class="hint" style="margin-bottom:14px">去关卡地图选一个课本单元，和豆豆战士一起打败课本题怪吧！</p>'
+      +'<button class="btn pink" data-act="nav" data-k="map">前往关卡地图</button></div></div>');
+    return;
+  }
+  var unit=unitsOf(B.g,B.s)[B.u];
+  var q=unit.qs[B.order[B.qi]];
+  var opts='';
+  if(!B.end){
+    for(var i=0;i<q[1].length;i++){
+      var cls='';
+      if(B.picked>=0){ if(i===q[2]) cls=' right'; else if(i===B.picked) cls=' wrong'; }
+      opts+='<button class="opt'+cls+'" data-act="answer" data-i="'+i+'">'+escapeHtml(q[1][i])+'</button>';
+    }
+  }
+  var explain='';
+  if(B.picked>=0 && !B.end){
+    explain='<div class="explain show"><b>'+(B.picked===q[2]?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>'
+      +'<div class="btn-row" style="margin-top:14px;justify-content:flex-end"><button class="btn pink" data-act="bnext">'+(B.qi+1>=B.order.length||B.monHP<=0||B.heroHP<=0?'结算战斗':'下一题')+'</button></div>';
+  }
+  var endBox='';
+  if(B.end){
+    endBox='<div class="q-box" style="text-align:center">'
+      +'<h3 style="font-size:22px;color:'+(B.win?'#1E8A57':'#E8547A')+'">'+(B.win?'关卡通过 · 月光胜利！':'挑战失败 · 再接再厉')+'</h3>'
+      +'<p style="font-weight:800;margin:10px 0">答对 '+B.right+' / '+B.order.length+' 题 · 最高连击 '+B.maxCombo+'</p>'
+      +(B.win?'':'<p class="hint" style="margin-bottom:6px">本次答错的题已自动收进错题本，去练一练就能消灭它们！</p>')
+      +'<div class="btn-row" style="justify-content:center">'
+      +'<button class="btn pink" data-act="start" data-g="'+B.g+'" data-s="'+B.s+'" data-u="'+B.u+'">再打一次</button>'
+      +(B.win?'':'<button class="btn mint" data-act="nav" data-k="wrong">去错题本多练</button>')
+      +'<button class="btn ghost" data-act="nav" data-k="map">返回关卡地图</button></div></div>';
+  }else{
+    endBox='<div class="q-box">'
+      +'<span class="q-tag">'+B.g+'年级 · '+B.s+' · 第 '+(B.qi+1)+'/'+B.order.length+' 题</span>'
+      +'<div class="q-title">'+escapeHtml(q[0])+'</div>'
+      +'<div class="opts">'+opts+'</div>'
+      +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="speak-q">朗读题目</button></div>'
+      +explain+'</div>';
+  }
+  var arena='<div class="battle-arena'+(B.picked===q[2]?' transforming':'')+'">'
+    +'<div class="battle-row">'
+    +'<div class="fighter">'+heroSVG(84)+'<div class="nm">豆豆战士 · Lv.'+state.lv+'</div>'
+    +'<div class="hp-wrap"><div class="hp-fill hero" style="width:'+B.heroHP+'%"></div></div><div class="hp-txt">HP '+B.heroHP+'/100</div></div>'
+    +'<div class="vs">VS</div>'
+    +'<div class="fighter'+(B.picked===q[2]?' hit-flash':'')+'" id="monsterBox">'+monsterSVG(84,B.u)+'<div class="nm">'+escapeHtml(unit.boss)+'</div>'
+    +'<div class="hp-wrap"><div class="hp-fill monster" style="width:'+B.monHP+'%"></div></div><div class="hp-txt">HP '+B.monHP+'/100</div></div>'
+    +'</div><div class="battle-msg">'+escapeHtml(B.msg)+'</div></div>';
+  setHTML(v, '<div class="card"><div class="card-h"><h3>'+escapeHtml(unit.u)+'</h3>'
+    +'<button class="btn ghost sm" data-act="nav" data-k="map">换关卡</button></div>'
+    +arena+endBox+'</div>');
+}
+function renderGrow(){
+  var need=expNeed(state.lv), pct=Math.min(100,Math.round(state.exp/need*100));
+  var R=52,C=2*Math.PI*R,off=C*(1-pct/100);
+  var ring='<svg width="130" height="130" viewBox="0 0 130 130">'
+    +'<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="#EDE5F6" stroke-width="13"/>'
+    +'<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="#FF6FAE" stroke-width="13" stroke-linecap="round"'
+    +' stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 65 65)"/>'
+    +'<text x="65" y="61" text-anchor="middle" font-size="21" font-weight="900" fill="#2F2450">Lv.'+state.lv+'</text>'
+    +'<text x="65" y="81" text-anchor="middle" font-size="11" fill="#7C7298">'+state.exp+'/'+need+' EXP</text></svg>';
+  var total=0; for(var k in state.cleared){ if(state.cleared[k]) total++; }
+  var bg='';
+  for(var i=0;i<BADGES.length;i++){
+    var b=BADGES[i], got=!!state.badges[b.id];
+    bg+='<div class="bg'+(got?' got':' lock')+'">'
+      +'<svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="'+(got?'#FFC93C':'#EAE2F4')+'"/>'
+      +'<path d="M24 12l3.4 7.2 7.8.9-5.7 5.3 1.5 7.8L24 29.6l-7 3.6 1.5-7.8-5.7-5.3 7.8-.9z" fill="'+(got?'#fff':'#B7AEC9')+'"/></svg>'
+      +'<div class="nm">'+b.nm+'</div><div class="ds">'+b.ds+'</div></div>';
+  }
+  var gradeRows='';
+  for(var g=1;g<=6;g++){
+    var c=0;
+    for(var sI in COURSES[String(g)]){
+      var us=unitsOf(g,sI);
+      for(var u=0;u<us.length;u++){ if(state.cleared[levelKey(g,sI,u)]) c++; }
+    }
+    gradeRows+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
+      +'<span style="width:52px;font-weight:900;font-size:14px">'+g+'年级</span>'
+      +'<div style="flex:1;height:12px;border-radius:99px;background:#F1EAF9;overflow:hidden">'
+      +'<div style="height:100%;width:'+Math.min(100,Math.round(c/12*100))+'%;background:linear-gradient(90deg,#7B4FD8,#FF6FAE);border-radius:99px"></div></div>'
+      +'<span style="width:48px;text-align:right;font-size:12px;font-weight:800;color:#7C7298">'+c+'/12</span></div>';
+  }
+  setHTML($('view-grow'), '<div class="card"><div class="card-h"><h3>月光战士养成</h3><span class="hint">'+lvTitle(state.lv)+'</span></div>'
+    +'<div class="grow-top">'+heroSVG(100)+ring+'<div class="stat-row">'
+    +'<div class="stat"><span>已通关</span><b data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T">'+escapeHtml(total)+'</b></div>'
+    +'<div class="stat"><span>答对题</span><b>'+state.right+'</b></div>'
+    +'<div class="stat"><span>最高连击</span><b>'+state.maxCombo+'</b></div>'
+    +'<div class="stat"><span>小星星</span><b style="color:#E39A00">'+state.stars+'</b></div>'
+    +'<div class="stat"><span>爱心💖</span><b style="color:#E8547A">'+state.hearts+'</b></div>'
+    +'</div></div></div>'
+    +'<div class="card"><div class="card-h"><h3>游乐园 · 月光记忆翻牌</h3><span class="hint">最佳纪录 '+state.gameBest+' 对</span></div>'
+    +'<div style="text-align:center;padding:6px 0">'+(state.hearts>=HEART_GOAL?'':'<p class="hint" style="margin-bottom:8px">还差 '+(HEART_GOAL-state.hearts)+' 颗💖 开门，答对一题 +1💖、通关一关 +2💖</p>')
+    +'<button class="btn gold" data-act="open-game">🎮 进入游乐园（'+HEART_GOAL+'💖 一局 · '+MG_TIME+' 秒）</button></div></div>'
+    +'<div class="card"><div class="card-h"><h3>错题本</h3><span class="hint">像错题多练一样反复消灭</span></div>'
+    +'<div class="btn-row"><button class="btn pink" data-act="nav" data-k="wrong">去错题本（'+(state.wrongBook?state.wrongBook.length:0)+' 题待消灭）</button></div></div>'
+    +'<div class="card"><div class="card-h"><h3>成就徽章墙</h3><span class="hint">解锁徽章每枚 +5★</span></div><div class="badges">'+bg+'</div></div>'
+    +'<div class="card"><div class="card-h"><h3>1-6 年级通关进度</h3><span class="hint">每年级 12 关（语数英各 4 关）</span></div>'+gradeRows+'</div>');
+}
+function renderSync(){
+  var status = Sync.status();
+  setHTML($('view-sync'), '<div class="card"><div class="card-h"><h3>在线存档同步</h3><span class="chip '+status.cls+'">'+status.text+'</span></div>'
+    +'<div class="field"><label for="codeIn">战斗档案码（多设备输入相同码即可同步进度）</label>'
+    +'<input id="codeIn" type="text" value="'+escapeHtml(state.code)+'" maxlength="24" placeholder="例如 MOON-1234"></div>'
+    +'<div class="btn-row"><button class="btn pink sm" data-act="code-save">保存并同步档案码</button>'
+    +'<button class="btn blue sm" data-act="sync-now">立即从云端拉取</button></div>'
+    +'<div class="note">进度保存在资料库数据表中并实时双向同步；断网时自动暂存本机，恢复后可点「立即从云端拉取」。档案码只是区分进度，不是密码，请勿写入真实姓名等隐私。</div></div>'
+    +'<div class="card"><div class="card-h"><h3>数据备份与重置</h3></div>'
+    +'<div class="btn-row"><button class="btn mint sm" data-act="export">导出 JSON 备份</button>'
+    +'<button class="btn blue sm" data-act="import">导入恢复</button>'
+    +'<button class="btn ghost sm" data-act="cleardemo">清空示例数据</button>'
+    +'<button class="btn ghost sm" data-act="reset">重置全部</button></div>'
+    +'<input type="file" id="fileIn" accept="application/json,.json" style="display:none">'
+    +'<div class="note">数据积累较多时建议导出一份本地快照。导入支持任意条数，不设上限。</div></div>');
+}
+function renderSyncChip(){
+  var s=Sync.status(), el=$('syncChip');
+  if(el){ el.textContent=s.text; el.className='chip sync-chip '+s.cls; }
+}
+var Sync = {
+  db: (window.__SMART_PAGE__ && window.__SMART_PAGE__.database) || null,
+  state: 'init', // init | ok | busy | off
+  pushTimer: null, pullTimer: null, onUpdatedBound: false, ready: false,
+  status: function(){
+    if(!this.db || this.state==='off') return {text:'离线模式',cls:'sync-off'};
+    if(this.state==='busy' || this.state==='init') return {text:'同步中',cls:'sync-ing'};
+    return {text:'已同步',cls:'sync-ok'};
+  },
+  props: function(){
+    return {
+      '档案码':{text:state.code},
+      '年级':{text:String(state.grade)},
+      '等级':{number:state.lv},
+      '经验':{number:state.exp},
+      '星星':{number:state.stars},
+      '存档数据':{text:JSON.stringify(state)},
+      '更新时间':{text:state.updatedAt||new Date().toISOString()}
+    };
+  },
+  findRecords: function(code, startCursor, acc, guard){
+    var self=this;
+    acc=acc||[]; guard=guard||0;
+    if(guard>100) return Promise.resolve(acc);
+    return this.db.query({
+      databaseId:DATABASE_ID,
+      filter:{property:{property:'档案码',text:{equals:code}}},
+      pageSize:200,
+      startCursor:startCursor
+    }).then(function(res){
+      var rows=(res && res.results) || [];
+      acc=acc.concat(rows);
+      var next=res && res.nextCursor;
+      if(res && res.hasMore && next && next!==startCursor && rows.length){
+        return self.findRecords(code,next,acc,guard+1);
+      }
+      return acc;
+    }).catch(function(err){
+      console.error('[database] 查询失败:',err);
+      return [];
+    });
+  },
+  pull: function(silent){
+    var self=this;
+    if(!this.db) return Promise.resolve();
+    this.state='busy'; renderSyncChip();
+    return this.findRecords(state.code).then(function(rows){
+      var best=null, key='';
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i];
+        if(r && r['档案码']===state.code){
+          var k=r['更新时间']||'';
+          if(!best || k>key){ best=r; key=k; }
+        }
+      }
+      if(best){
+        state.cloudRecordId=best._id||'';
+        var raw=best['存档数据'];
+        if(typeof raw==='string' && raw){
+          try{
+            var o=JSON.parse(raw);
+            var cloudTime=o.updatedAt||key||'';
+            var localTime=state.updatedAt||'';
+            if(cloudTime>localTime){
+              var d=defaultState();
+              for(var f in d){ if(f in o) state[f]=o[f]; }
+              state.code=best['档案码']; state.view=state.view||'map';
+              state.updatedAt=cloudTime;
+              saveLocal(); refreshAll();
+              if(!silent) toast('已从云端恢复最新进度');
+            }
+          }catch(e){}
+        }
+      }
+      self.state='ok'; self.ready=true; renderSyncChip();
+    }).catch(function(err){
+      console.error('[database] 拉取失败:',err);
+      self.state='off'; renderSyncChip();
+      toast('云端同步失败，进度已暂存本机');
+    });
+  },
+  push: function(){
+    var self=this;
+    if(!this.db) return;
+    clearTimeout(this.pushTimer);
+    this.pushTimer=setTimeout(function(){
+      self.state='busy'; renderSyncChip();
+      var props=self.props();
+      var req;
+      try{
+        req = state.cloudRecordId
+          ? self.db.updateRecord({databaseId:DATABASE_ID,recordId:state.cloudRecordId,properties:props})
+              .catch(function(err){ console.error('[database] 更新失败:',err); throw err; })
+          : self.findRecords(state.code).then(function(rows){
+              var found=null;
+              for(var i=0;i<rows.length;i++){ if(rows[i] && rows[i]['档案码']===state.code){ found=rows[i]; break; } }
+              if(found){
+                state.cloudRecordId=found._id||'';
+                return self.db.updateRecord({databaseId:DATABASE_ID,recordId:state.cloudRecordId,properties:props})
+                  .catch(function(err){ console.error('[database] 更新失败:',err); throw err; });
+              }
+              return self.db.addRecord({databaseId:DATABASE_ID,properties:props}).then(function(res){
+                if(res && (res.id || res._id)) state.cloudRecordId=res.id||res._id;
+              }).catch(function(err){ console.error('[database] 新增失败:',err); throw err; });
+            });
+      }catch(e){ self.state='off'; renderSyncChip(); return; }
+      Promise.resolve(req).then(function(){
+        self.state='ok'; self.ready=true; renderSyncChip();
+      }).catch(function(err){
+        console.error('[database] 保存失败:',err);
+        self.state='off'; renderSyncChip();
+        toast('云端保存失败，进度已暂存本机');
+      });
+    },600);
+  },
+  init: function(){
+    if(!this.db){ this.state='off'; renderSyncChip(); return; }
+    if(!this.onUpdatedBound && typeof this.db.onUpdated==='function'){
+      this.onUpdatedBound=true;
+      var self=this;
+      this.db.onUpdated(function(payload){
+        var ids=(payload && payload.databaseIds)||[];
+        if(ids.indexOf(DATABASE_ID)===-1) return;
+        clearTimeout(self.pullTimer);
+        self.pullTimer=setTimeout(function(){ self.pull(true); },300);
+      });
+    }
+    this.pull(true).then(function(){
+      if(!state.cloudRecordId) Sync.push();
+    });
+  }
+};
+
+var modalYes=null;
+function confirmBox(title,msg,fn){
+  modalYes=fn;
+  setHTML($('modalBox'), '<h3>'+escapeHtml(title)+'</h3><p style="font-size:14px;line-height:1.7;color:#7C7298">'+msg+'</p>'
+    +'<div class="btn-row" style="margin-top:16px;justify-content:flex-end">'
+    +'<button class="btn ghost sm" data-act="modal-no">取消</button>'
+    +'<button class="btn pink sm" data-act="modal-yes">确定</button></div>');
+  $('modal').classList.add('show');
+}
+function closeModal(){ $('modal').classList.remove('show'); modalYes=null; }
+function exportJSON(){
+  try{
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='月光战士存档-'+state.code+'-'+todayStr()+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1500);
+    toast('存档已导出');
+  }catch(e){ toast('导出失败，请换浏览器试试'); }
+}
+function importJSON(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(r.result);
+      if(!o || typeof o!=='object' || !('stars' in o)){ toast('不是本工作台的存档文件'); return; }
+      var d=defaultState(); for(var k in d){ if(!(k in o)) o[k]=d[k]; }
+      state=o; state.cloudRecordId=''; state.updatedAt=new Date().toISOString();
+      ensureDaily(); saveState(); refreshAll();
+      toast('存档已恢复，Lv.'+state.lv);
+    }catch(e){ toast('文件读不出来，换一个备份试试'); }
+  };
+  r.readAsText(file);
+}
+
+function onClick(e){
+  var t=e.target;
+  var el=(t && t.closest)?t.closest('[data-act]'):null;
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+  if(act==='nav'){ goView(el.getAttribute('data-k')); return; }
+  if(act==='modal-no'){ closeModal(); return; }
+  if(act==='modal-yes'){ var f=modalYes; closeModal(); if(f) f(); return; }
+  if(act==='grade'){
+    state.grade=Number(el.getAttribute('data-g'));
+    if(state.grade<3 && state.subject==='英语') state.subject='语文';
+    saveState(); refreshAll(); return;
+  }
+  if(act==='subject'){ state.subject=el.getAttribute('data-s'); saveState(); refreshAll(); return; }
+  if(act==='start'){ startBattle(el.getAttribute('data-g'),el.getAttribute('data-s'),Number(el.getAttribute('data-u'))); return; }
+  if(act==='locked'){ toast('先通过上一关，即可解锁这里哦'); return; }
+  if(act==='answer'){ battleAnswer(Number(el.getAttribute('data-i'))); return; }
+  if(act==='wrong-ans'){ wrongAnswer(el.getAttribute('data-k'),Number(el.getAttribute('data-i'))); return; }
+  if(act==='hearts'){ openMemoryGame(); return; }
+  if(act==='open-game'){ openMemoryGame(); return; }
+  if(act==='mg-flip'){ mgFlip(Number(el.getAttribute('data-i')),el); return; }
+  if(act==='mg-quit'){ clearInterval(MG.timer); MG.over=true; closeModal(); return; }
+  if(act==='bnext'){ battleNext(); return; }
+  if(act==='read-open'){ readOpen(Number(el.getAttribute('data-c'))); return; }
+  if(act==='read-speak'){ readSpeak(Number(el.getAttribute('data-i'))); return; }
+  if(act==='read-quiz'){ readStartQuiz(Number(el.getAttribute('data-c'))); return; }
+  if(act==='read-speak-q'){
+    var Q=state.readQuiz; if(!Q) return;
+    var q2=chapUnit(String(state.grade),state.subject,Q.ci);
+    if(q2){ var qq=q2.qs[Q.qi]; speak(qq[0]+'。'+qq[1].join('，')+'。'); }
+    return;
+  }
+  if(act==='read-answer'){ readAnswer(Number(el.getAttribute('data-i'))); return; }
+  if(act==='read-next'){ readNext(); return; }
+  if(act==='read-list'){ state.readCards=null; state.readQuiz=null; saveLocal(); refreshAll(); goView('read'); return; }
+  if(act==='speak-q'){
+    var B=state.battle; if(!B) return;
+    var q=unitsOf(B.g,B.s)[B.u].qs[B.order[B.qi]];
+    speak(q[0]+'。'+q[1].join('，')+'。'); return;
+  }
+  if(act==='code-save'){
+    var inp=$('codeIn');
+    var val=inp?inp.value.trim():'';
+    if(!val){ toast('请输入档案码'); return; }
+    if(!/^[A-Za-z0-9_-]{3,24}$/.test(val)){ toast('档案码只支持 3-24 位字母、数字、下划线或短横线'); return; }
+    state.code=val; state.cloudRecordId=''; state.updatedAt=new Date().toISOString();
+    saveState();
+    Sync.pull(false).then(function(){ if(!state.cloudRecordId) Sync.push(); });
+    toast('档案码已切换，正在同步'); return;
+  }
+  if(act==='sync-now'){
+    var status=Sync.status();
+    if(status.text==='离线模式'){ toast('当前离线，已暂存本机，联网后可再同步'); return; }
+    Sync.pull(false); return;
+  }
+  if(act==='export'){ exportJSON(); return; }
+  if(act==='import'){ var fi=$('fileIn'); if(fi) fi.click(); return; }
+  if(act==='cleardemo'){
+    confirmBox('清空示例数据','会清掉预置的等级、星星和通关记录，从 Lv.1 重新开始。确定吗？',function(){
+      var code=state.code;
+      state=defaultState(); state.code=code; state.demo=false;
+      ensureDaily(); saveState(); refreshAll(); toast('示例已清空，开始新的冒险吧');
+    });
+    return;
+  }
+  if(act==='reset'){
+    confirmBox('重置全部数据','所有等级、星星、徽章和通关记录都会消失，且无法恢复。建议先导出备份。确定重置吗？',function(){
+      try{ localStorage.removeItem(LS_KEY); }catch(e){}
+      var code=state.code;
+      state=defaultState(); state.code=code; state.demo=false;
+      ensureDaily(); saveState(); refreshAll(); toast('已重置');
+    });
+    return;
+  }
+}
+
+function init(){
+  state=loadState();
+  state.view='map';
+  document.addEventListener('click',onClick);
+  document.addEventListener('change',function(e){
+    if(e.target && e.target.id==='fileIn' && e.target.files && e.target.files[0]){
+      importJSON(e.target.files[0]); e.target.value='';
+    }
+  });
+  $('modal').addEventListener('click',function(e){ if(e.target===$('modal')) closeModal(); });
+  refreshAll();
+  Sync.init();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+</script>
+</body>
+</html>
