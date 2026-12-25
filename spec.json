@@ -1,0 +1,19 @@
+{
+  "title": "月光战士 · 课本打怪升级乐园",
+  "frontend": "D:/WORK BUDDY/2026-09-28-21-10-08/moon-guardian/frontend/index.html",
+  "entities": [
+    {
+      "key": "moon_progress",
+      "title": "月光战士存档",
+      "properties": {
+        "档案码": {"text": ""},
+        "年级": {"text": ""},
+        "等级": {"number": {"decimalPlaces": 0, "useSeparate": false}},
+        "经验": {"number": {"decimalPlaces": 0, "useSeparate": false}},
+        "星星": {"number": {"decimalPlaces": 0, "useSeparate": false}},
+        "存档数据": {"text": ""},
+        "更新时间": {"text": ""}
+      }
+    }
+  ]
+}

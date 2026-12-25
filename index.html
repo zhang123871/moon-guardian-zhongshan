@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5B3E9E">
+<title>月光战士 · 课本打怪升级乐园</title>
+<!-- 广东省中山市 1-6 年级人教版教材对齐 · 美少女战士打怪升级主题 · WorkBuddy 资料库数据表在线同步 -->
+<style>
+:root{
+  --purple:#7B4FD8; --purple-d:#3B2368; --pink:#FF6FAE; --pink-l:#FFE4F0;
+  --gold:#FFC93C; --gold-l:#FFF4D6; --blue:#54B8F5; --blue-l:#DFF2FE;
+  --mint:#5FD69B; --mint-l:#DFF7EB; --red:#E8547A; --red-l:#FFE5EC;
+  --ink:#2F2450; --ink2:#7C7298; --line:#EDE5F6; --card:#fff;
+  --shadow:0 6px 20px rgba(90,55,150,.13); --shadow-lg:0 12px 34px rgba(90,55,150,.22);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#FAF6FF;
+  background-image:radial-gradient(circle at 10% 6%,#FFE4F0 0,transparent 30%),
+                   radial-gradient(circle at 90% 10%,#E5D9FF 0,transparent 28%),
+                   radial-gradient(circle at 85% 88%,#DFF2FE 0,transparent 30%),
+                   radial-gradient(circle at 8% 92%,#FFF4D6 0,transparent 28%);
+  background-attachment:fixed;
+  color:var(--ink);font-size:16px;min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;height:auto}
+.layout{display:flex;min-height:100vh}
+
+/* 侧边栏 */
+.sidebar{
+  width:244px;flex:0 0 244px;padding:18px 14px;
+  background:linear-gradient(165deg,#341E61 0%,#4C2B84 58%,#6A3AA3 100%);
+  color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;
+  box-shadow:4px 0 24px rgba(60,30,110,.18);
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.brand h1{font-size:18px;letter-spacing:.4px;line-height:1.25}
+.brand p{font-size:11px;color:#E3D5FF;margin-top:3px}
+.hero-mini{background:rgba(255,255,255,.12);border:1px solid rgba(255,214,110,.35);border-radius:20px;padding:12px;text-align:center;margin-bottom:14px}
+.hero-mini svg{display:block;margin:0 auto 6px}
+.hero-mini .lv{font-size:17px;font-weight:900;color:#FFD86B}
+.hero-mini .expbar{height:9px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:8px}
+.hero-mini .expfill{height:100%;background:linear-gradient(90deg,#FF6FAE,#FFD86B);border-radius:99px;transition:width .4s}
+.hero-mini .exptxt{font-size:11px;color:#E3D5FF;margin-top:5px}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav-item{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:16px;font-size:15px;font-weight:700;color:#EDE4FF;text-align:left;width:100%;transition:.18s}
+.nav-item:hover{background:rgba(255,255,255,.12)}
+.nav-item.on{background:linear-gradient(90deg,#FF6FAE,#FF9CC8);color:#fff;box-shadow:0 6px 16px rgba(255,111,174,.35)}
+.nav-dot{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.side-foot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:11px;color:#D9C9F7;line-height:1.7}
+.code-chip{display:inline-block;background:rgba(255,255,255,.14);border-radius:9px;padding:4px 9px;font-weight:800;color:#FFD86B;margin-top:5px}
+
+/* 主区 */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;background:rgba(250,246,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top-title{font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;background:#fff;box-shadow:var(--shadow)}
+.chip.star{color:#D68A00}.chip.lv{color:#7B4FD8}
+.sync-ok{background:var(--mint-l);color:#1E8A57}
+.sync-ing{background:var(--blue-l);color:#1A7DB8}
+.sync-off{background:#F1EDF5;color:#8C83A6}
+.content{padding:16px 20px 40px;max-width:1120px;width:100%;margin:0 auto}
+
+/* 今天要处理 */
+.today-card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow-lg);border:3px solid var(--pink-l);margin-bottom:18px}
+.today-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.today-head h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.today-date{font-size:12px;color:var(--ink2);font-weight:700}
+.today-list{display:flex;flex-direction:column;gap:9px}
+.task-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:18px;background:#FBF8FE;border:2px solid var(--line)}
+.task-row.over{background:var(--red-l);border-color:#FFC2D2}
+.task-ic{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.task-main{flex:1;min-width:0}
+.task-title{font-size:15px;font-weight:800;display:block}
+.task-sub{font-size:12px;color:var(--ink2);display:block;margin-top:2px}
+.task-row.over .task-sub{color:var(--red);font-weight:800}
+.task-go{min-height:44px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:800;color:#fff;background:var(--pink);white-space:nowrap}
+.task-done{min-height:44px;padding:0 13px;border-radius:14px;font-size:13px;font-weight:800;background:var(--mint-l);color:#1E8A57;white-space:nowrap}
+
+/* 通用卡片 */
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;flex-wrap:wrap}
+.card-h h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.hint{font-size:12px;color:var(--ink2)}
+.view{display:none}.view.on{display:block}
+
+/* 按钮 */
+.btn{min-height:50px;padding:0 20px;border-radius:16px;font-size:16px;font-weight:800;background:var(--purple);color:#fff;box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.pink{background:linear-gradient(90deg,#FF6FAE,#FF94C4)}
+.btn.gold{background:linear-gradient(90deg,#FFB82E,#FFD86B);color:#5C3A00}
+.btn.blue{background:var(--blue)}.btn.mint{background:var(--mint)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{min-height:46px;padding:0 14px;font-size:14px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* 年级/学科选择 */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.sel-chip{min-width:52px;min-height:48px;padding:0 14px;border-radius:15px;background:#F6F1FC;border:2px solid var(--line);font-size:16px;font-weight:900;color:var(--ink2)}
+.sel-chip.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:var(--shadow)}
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sub-tab{min-height:46px;padding:0 16px;border-radius:14px;background:#F6F1FC;border:2px solid var(--line);font-size:15px;font-weight:800;color:var(--ink2)}
+.sub-tab.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.sub-tab.on.c-sy{background:var(--purple);border-color:var(--purple)}
+.sub-tab.on.c-sx{background:var(--blue);border-color:var(--blue)}
+.sub-tab.on.c-yy{background:var(--mint);border-color:var(--mint)}
+
+/* 关卡地图 */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lv-card{border:3px solid var(--line);border-radius:20px;padding:14px;text-align:left;background:#fff;transition:.15s;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.lv-card:active{transform:scale(.98)}
+.lv-card.open{border-color:#FFC2D2;background:linear-gradient(150deg,#fff,#FFF5F9)}
+.lv-card.clear{border-color:var(--mint);background:linear-gradient(150deg,#fff,#EEFBF4)}
+.lv-card.lock{opacity:.58}
+.lv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lv-no{font-size:12px;font-weight:900;color:#fff;background:var(--purple);border-radius:99px;padding:4px 10px}
+.lv-stars{font-size:14px;color:#E39A00;font-weight:900;letter-spacing:1px}
+.lv-unit{font-size:15px;font-weight:900;line-height:1.4;margin:8px 0 4px}
+.lv-book{font-size:11px;color:var(--ink2)}
+.lv-boss{font-size:12px;font-weight:800;color:var(--pink);margin-top:8px}
+
+/* 战斗场景 */
+.battle-arena{border-radius:24px;padding:18px;background:linear-gradient(160deg,#2E1B56,#563093 55%,#8A4DB8);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.battle-arena::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#FFE6A3 99%,transparent),radial-gradient(2px 2px at 78% 14%,#fff 99%,transparent),radial-gradient(2px 2px at 42% 8%,#FFD1E8 99%,transparent),radial-gradient(1.5px 1.5px at 90% 62%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 18% 70%,#FFE6A3 99%,transparent);opacity:.65;pointer-events:none}
+.battle-row{display:flex;align-items:center;justify-content:space-around;gap:10px;position:relative}
+.fighter{text-align:center;flex:1;min-width:0}
+.fighter svg{display:block;margin:0 auto;max-width:100%}
+.fighter .nm{font-size:13px;font-weight:900;margin-top:6px}
+.hp-wrap{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:7px auto 0;max-width:190px}
+.hp-fill{height:100%;border-radius:99px;transition:width .35s}
+.hp-fill.hero{background:linear-gradient(90deg,#5FD69B,#A6F0C8)}
+.hp-fill.monster{background:linear-gradient(90deg,#FF6FAE,#FFA46E)}
+.hp-txt{font-size:11px;opacity:.9;margin-top:3px}
+.vs{font-size:20px;font-weight:900;color:#FFD86B;letter-spacing:2px}
+.battle-msg{min-height:34px;margin:14px 0 8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.14);text-align:center;font-size:14px;font-weight:800;position:relative}
+.hit-flash{animation:hit .45s}
+@keyframes hit{0%{filter:brightness(1)}30%{filter:brightness(2.2) saturate(1.6);transform:translateX(-6px)}60%{transform:translateX(6px)}100%{filter:brightness(1);transform:none}}
+.attack-beam{animation:beam .6s ease-out}
+@keyframes beam{0%{opacity:0;transform:scale(.4) rotate(-12deg)}40%{opacity:1;transform:scale(1.15) rotate(0)}100%{opacity:0;transform:scale(1.3)}}
+.transforming .hero-svg{animation:tf 1s}
+@keyframes tf{0%{transform:scale(1)}50%{transform:scale(1.22) rotate(-6deg);filter:drop-shadow(0 0 18px #FFD86B)}100%{transform:scale(1)}}
+
+.q-box{background:#fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.q-tag{display:inline-block;font-size:11px;font-weight:900;color:var(--purple);background:#F1E9FF;border-radius:99px;padding:5px 11px}
+.q-title{font-size:19px;font-weight:900;line-height:1.5;margin:12px 0 15px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.opt{min-height:62px;padding:10px 12px;border-radius:16px;background:#FBF8FE;border:3px solid var(--line);font-size:16px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;transition:.15s}
+.opt:active{transform:scale(.97)}
+.opt.right{border-color:var(--mint);background:var(--mint-l);color:#16794B}
+.opt.wrong{border-color:var(--red);background:var(--red-l);color:#B83256}
+.explain{margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--gold-l);color:#6B4D00;font-size:13px;font-weight:700;line-height:1.6;display:none}
+.explain.show{display:block}
+
+/* 养成 */
+.grow-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:190px}
+.stat{flex:1;min-width:100px;border-radius:18px;padding:12px;background:#FBF8FE;border:2px solid var(--line);text-align:center}
+.stat b{display:block;font-size:22px;margin-top:2px;color:var(--purple)}
+.stat span{font-size:12px;color:var(--ink2)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.bg{border-radius:20px;padding:13px 8px;text-align:center;border:3px solid var(--line);background:#fff}
+.bg.got{border-color:var(--gold);background:var(--gold-l)}
+.bg.lock{opacity:.5}
+.bg .nm{font-size:13px;font-weight:900;margin-top:6px}
+.bg .ds{font-size:11px;color:var(--ink2);margin-top:3px}
+
+/* 底部 Tab */
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-in{display:flex}
+.tab{flex:1;min-width:44px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:800;color:var(--ink2)}
+.tab.on{color:var(--pink)}
+.tab .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:rgba(47,36,80,.96);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(47,36,80,.5);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:24px;padding:20px;max-width:430px;width:100%;box-shadow:var(--shadow-lg);max-height:86vh;overflow:auto}
+.modal-box h3{font-size:18px;margin-bottom:10px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.field input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font-size:16px;font-family:inherit;background:#FBF8FE}
+.field input:focus{outline:none;border-color:var(--purple)}
+.note{font-size:12px;color:var(--ink2);line-height:1.7;background:#FBF8FE;border-radius:12px;padding:10px;margin-top:10px}
+
+@media(max-width:820px){
+  .sidebar{display:none}.tabbar{display:block}
+  .content{padding:14px 13px 100px}.topbar{padding:11px 13px}.top-title{font-size:16px}
+  .opts{grid-template-columns:1fr}.levels{grid-template-columns:1fr}
+  .toast{bottom:86px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FFD86B" opacity=".2"/><path d="M30 9a15 15 0 100 30 12 12 0 010-30z" fill="#FFD86B"/><path d="M24 5l2 4.5 4.8.5-3.6 3.2 1 4.7-4.2-2.4-4.2 2.4 1-4.7-3.6-3.2 4.8-.5z" fill="#FF6FAE"/></svg>
+      <div><h1>月光战士<br>课本打怪乐园</h1><p>中山 1-6 年级 · 人教版对齐</p></div>
+    </div>
+    <div class="hero-mini">
+      <svg class="hero-svg" width="66" height="74" viewBox="0 0 70 80"></svg>
+      <div class="lv" id="sideLv">Lv.1 见习月光战士</div>
+      <div class="expbar"><div class="expfill" id="sideExp" style="width:0%"></div></div>
+      <div class="exptxt" id="sideExpTxt">0 / 100 EXP</div>
+    </div>
+    <nav class="nav" id="navList"></nav>
+    <div class="side-foot">
+      战斗档案码<span class="code-chip" id="sideCode">MOON-0000</span><br>
+      多设备输入同一档案码，进度自动同步
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="top-title" id="topTitle">今天要处理</div>
+      <div class="top-right">
+        <span class="chip sync-chip sync-ok" id="syncChip">同步中</span>
+        <span class="chip star"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7-6.2-3.4L5.8 21.2l1.3-7L2 9.4l7-.9z" fill="#FFC93C"/></svg><span id="topStars" data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T">0</span></span>
+        <span class="chip lv" id="topLv" data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T">Lv.1</span>
+      </div>
+    </header>
+    <div class="content">
+      <section class="today-card" id="todayCard"></section>
+      <section class="view" id="view-map"></section>
+      <section class="view" id="view-battle"></section>
+      <section class="view" id="view-grow"></section>
+      <section class="view" id="view-sync"></section>
+    </div>
+  </div>
+</div>
+<nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+/* ============================================================
+   月光战士 · 课本打怪升级乐园
+   教材依据：广东省中山市小学现行人教版（语文统编版 / 数学人教版 / 英语 PEP 三年级起点）
+   题库为对齐课本单元与知识点的原创练习，不含课文原文照录
+   ============================================================ */
+function sanitizeHTML(html){
+  return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+    .replace(/ on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'')
+    .replace(/javascript:/gi,'');
+}
+function setHTML(target, html){
+  var el=(typeof target==='string')?$(target):target;
+  if(el) el.innerHTML=sanitizeHTML(html);
+}
+var LS_KEY = 'wb_moon_guardian_v1';
+var DATABASE_ID = '5r8DTN6lveYoisIef80q2T';
+
+/* 原创 SVG：月光魔法少女与暗影小怪（不使用任何外部图片或官方形象素材） */
+function heroSVG(size){
+  var s = size || 66;
+  return '<svg class="hero-svg" viewBox="0 0 70 80" width="'+s+'" height="'+Math.round(s*80/70)+'">'
+  + '<circle cx="35" cy="42" r="32" fill="#FFE7F3" opacity=".9"/>'
+  + '<path d="M12 34 Q8 56 16 68 Q22 58 20 40Z" fill="#3B2368"/><path d="M58 34 Q62 56 54 68 Q48 58 50 40Z" fill="#3B2368"/>'
+  + '<path d="M20 76 Q35 64 50 76Z" fill="#FF6FAE"/><path d="M24 62 L46 62 L50 76 L20 76Z" fill="#fff" stroke="#FF6FAE" stroke-width="2"/>'
+  + '<path d="M21 52 L35 46 L49 52 L46 62 L24 62Z" fill="#fff" stroke="#7B4FD8" stroke-width="2"/>'
+  + '<path d="M23 53 L35 58 L47 53" fill="none" stroke="#7B4FD8" stroke-width="2"/>'
+  + '<circle cx="35" cy="54" r="3.6" fill="#FFC93C"/>'
+  + '<circle cx="35" cy="30" r="14" fill="#FFE0C8"/>'
+  + '<path d="M21 28 Q21 13 35 14 Q49 13 49 28 Q44 20 35 21 Q26 20 21 28Z" fill="#FF6FAE"/>'
+  + '<circle cx="35" cy="17" r="4" fill="#FFD86B"/>'
+  + '<path d="M39 11a6 6 0 100 12 5 5 0 010-12z" fill="#FFD86B"/>'
+  + '<circle cx="30" cy="31" r="1.8" fill="#3B2368"/><circle cx="40" cy="31" r="1.8" fill="#3B2368"/>'
+  + '<path d="M32 37 Q35 39.5 38 37" fill="none" stroke="#E8547A" stroke-width="1.6" stroke-linecap="round"/>'
+  + '</svg>';
+}
+function monsterSVG(size, kind){
+  var s = size || 96, k = kind || 0;
+  var body = k%3===0 ? '<path d="M20 70 Q16 28 50 24 Q84 28 80 70 Q50 80 20 70Z" fill="#8A5BD6"/>'
+    : (k%3===1 ? '<path d="M50 18 L84 42 L74 76 L26 76 L16 42Z" fill="#6C4BC4"/>'
+    : '<path d="M24 34 Q50 12 76 34 L82 72 Q50 84 18 72Z" fill="#9A55C8"/>');
+  return '<svg viewBox="0 0 100 90" width="'+s+'" height="'+Math.round(s*90/100)+'">'
+  + '<ellipse cx="50" cy="82" rx="30" ry="5" fill="#000" opacity=".18"/>'
+  + '<path d="M30 26 L24 10 L40 22 M70 26 L76 10 L60 22" fill="#FF6FAE"/>'
+  + body
+  + '<circle cx="38" cy="50" r="7" fill="#fff"/><circle cx="62" cy="50" r="7" fill="#fff"/>'
+  + '<circle cx="40" cy="51" r="3.4" fill="#2F2450"/><circle cx="64" cy="51" r="3.4" fill="#2F2450"/>'
+  + '<path d="M42 64 Q50 70 58 64" fill="none" stroke="#FFD86B" stroke-width="3" stroke-linecap="round"/>'
+  + '</svg>';
+}
+
+var COURSES = {
+"1":{
+ "语文":[
+  {u:"第一单元 识字（天地人 / 金木水火土 / 口耳目手足 / 日月山川）",book:"统编版一上 · 2024秋",boss:"迷路字妖",qs:[
+   ["与「上」意思相反的字是哪一个？",["下","大","多","左"],0,"「上—下」是一对反义词，课本《金木水火土》里也有「天—地」相对。"],
+   ["「日月明」中，「日」和「月」合起来是什么字？",["明","林","休","从"],0,"日+月=明，这是《日月明》里的会意字。"],
+   ["「口耳目手足」中，用来看东西的是哪个？",["目","口","耳","手"],0,"目就是眼睛，用来看；耳用来听，口用来说话。"]]},
+  {u:"第二至四单元 汉语拼音（声母 / 韵母 / 整体认读）",book:"统编版一上 · 2024秋",boss:"拼音魔影",qs:[
+   ["下面哪一个是声母？",["b","a","o","e"],0,"a、o、e 是单韵母，b 是声母。"],
+   ["「zh、ch、sh、r」被称为什么音？",["翘舌音","平舌音","单韵母","复韵母"],0,"舌尖翘起发音，叫翘舌音；z、c、s 是平舌音。"],
+   ["「ü」和「j、q、x」相拼时，头上的两点要怎样？",["去掉","保留","变成横","变成点"],0,"j、q、x 不和 u 相拼，所以 ü 相拼时省写两点，如 ju、qu、xu。"]]},
+  {u:"第五单元 阅读（秋天 / 江南 / 雪地里的小画家 / 四季）",book:"统编版一上 · 2024秋",boss:"落叶怪",qs:[
+   ["《雪地里的小画家》里，小鸡画的是什么？",["竹叶","梅花","月牙","枫叶"],0,"小鸡脚印像竹叶，小狗像梅花，小鸭像枫叶，小马像月牙。"],
+   ["《江南》一诗主要描写了什么景物？",["莲叶与鱼","大雪","草原","高山"],0,"「江南可采莲，莲叶何田田」，写的是采莲与鱼儿嬉戏。"],
+   ["「秋」字的偏旁是哪一个？",["禾","氵","木","日"],0,"「秋」由「禾」和「火」组成，偏旁是禾字旁。"]]},
+  {u:"第六至八单元 识字与阅读（对韵歌 / 乌鸦喝水 / 比尾巴 / 雨点儿）",book:"统编版一上 · 2024秋",boss:"乌鸦石怪",qs:[
+   ["《乌鸦喝水》中，乌鸦用什么办法喝到了水？",["往瓶里放小石子","把瓶子推倒","等下雨","找吸管"],0,"小石子让水位升高，乌鸦就喝到水了，说明遇事要动脑筋。"],
+   ["「云对雨，雪对风」出自哪一篇课文？",["对韵歌","升国旗","比尾巴","雨点儿"],0,"《对韵歌》用对子帮我们认识自然事物和字词。"],
+   ["《比尾巴》里，谁的尾巴最好看？",["孔雀","猴子","兔子","松鼠"],0,"课文说「孔雀的尾巴最好看」。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 5 以内数的认识和加、减法",book:"人教版一上 · 2024秋",boss:"数字史莱姆",qs:[
+   ["3 + 2 = ?",["4","5","6","3"],1,"把 3 和 2 合起来一共是 5。"],
+   ["5 − 2 = ?",["2","3","4","1"],1,"从 5 里面去掉 2，还剩 3。"],
+   ["4 前面的一个数是几？",["3","5","2","4"],0,"按顺序 1、2、3、4、5，4 前面是 3。"]]},
+  {u:"第二单元 6~10 的认识和加、减法（连加连减、加减混合）",book:"人教版一上 · 2024秋",boss:"十指魔兽",qs:[
+   ["6 + 3 = ?",["8","9","10","7"],1,"6 再往后数 3 个：7、8、9。"],
+   ["10 − 4 − 2 = ?",["3","4","5","6"],1,"先算 10−4=6，再算 6−2=4。"],
+   ["8 − 3 + 2 = ?",["6","7","8","5"],1,"先算 8−3=5，再算 5+2=7。"]]},
+  {u:"第三单元 认识立体图形",book:"人教版一上 · 2024秋",boss:"积木巨人",qs:[
+   ["下面哪个图形能向任意方向滚动，且没有平平的面？",["球","正方体","长方体","圆柱"],0,"球没有平面，可以向各个方向滚动。"],
+   ["魔方的形状最接近哪一种立体图形？",["正方体","球","圆柱","长方体"],0,"魔方六个面都是大小相同的正方形，是正方体。"],
+   ["易拉罐的形状最接近哪一种立体图形？",["圆柱","球","正方体","长方体"],0,"易拉罐上下是两个圆面，侧面是曲面，像圆柱。"]]},
+  {u:"第四、五单元 11~20 的认识与 20 以内进位加法（凑十法）",book:"人教版一上 · 2024秋",boss:"凑十暗影",qs:[
+   ["9 + 5 = ?",["13","14","15","16"],1,"凑十法：把 5 分成 1 和 4，9+1=10，10+4=14。"],
+   ["15 里面有几个十和几个一？",["1 个十和 5 个一","5 个十和 1 个一","15 个十","1 个十和 1 个一"],0,"十位上是 1，个位上是 5。"],
+   ["8 + 7 = ?",["14","15","16","17"],1,"把 7 分成 2 和 5，8+2=10，10+5=15。"]]}
+ ]
+},
+"2":{
+ "语文":[
+  {u:"第一单元 阅读（小蝌蚪找妈妈 / 我是什么 / 植物妈妈有办法）",book:"统编版二上 · 2025秋",boss:"蝌蚪雾怪",qs:[
+   ["《小蝌蚪找妈妈》中，小蝌蚪先长出什么？",["两条后腿","两条前腿","翅膀","长长的尾巴"],0,"先长两条后腿，再长两条前腿，最后尾巴变短消失。"],
+   ["《植物妈妈有办法》里，蒲公英靠什么传播种子？",["风","动物皮毛","水流","太阳晒"],0,"蒲公英有降落伞一样的绒毛，靠风把种子吹走。"],
+   ["课文《我是什么》中的「我」指的是什么？",["水","云","石头","风"],0,"水会变成汽、云、雨、冰雹和雪，所以「我」是水。"]]},
+  {u:"第二单元 识字（场景歌 / 树之歌 / 拍手歌 / 田家四季歌）",book:"统编版二上 · 2025秋",boss:"树林字精",qs:[
+   ["「一（ ）小溪」，括号里最适合填哪个量词？",["道","只","把","群"],0,"形容细长的小溪常用「一道小溪」。"],
+   ["「木棉喜暖在南方，桦树耐寒守北疆」出自哪篇？",["树之歌","场景歌","拍手歌","田家四季歌"],0,"《树之歌》介绍了不同树木的特点和习性。"],
+   ["「枫树秋天叶儿红」描写的是哪个季节？",["秋季","春季","夏季","冬季"],0,"秋天枫叶变红，是典型的秋季景象。"]]},
+  {u:"第四单元 古诗二首与写景（登鹳雀楼 / 望庐山瀑布 / 日月潭 / 葡萄沟）",book:"统编版二上 · 2025秋",boss:"山河幻兽",qs:[
+   ["「欲穷千里目，更上一层楼」的作者是谁？",["王之涣","李白","柳宗元","孟浩然"],0,"出自王之涣《登鹳雀楼》，说明站得高才能看得远。"],
+   ["「飞流直下三千尺」出自哪一首古诗？",["望庐山瀑布","登鹳雀楼","江雪","敕勒歌"],0,"李白《望庐山瀑布》用夸张手法写瀑布的壮观。"],
+   ["日月潭位于我国的哪个省？",["中国台湾省","广东省","云南省","四川省"],0,"日月潭是中国台湾省著名的风景区。"]]},
+  {u:"第五至七单元 寓言与童话（坐井观天 / 我要的是葫芦 / 雾在哪里 / 雪孩子）",book:"统编版二上 · 2025秋",boss:"井底暗怪",qs:[
+   ["《坐井观天》里，小鸟认为天是什么样的？",["无边无际","只有井口那么大","是蓝色的圆顶","天天在下雨"],0,"小鸟飞过高空，知道天无边无际；青蛙坐在井里看到的范围有限。"],
+   ["《我要的是葫芦》告诉我们叶子和葫芦之间有什么关系？",["没有关系","有密切关系","只要浇水就够","只要晒太阳就够"],1,"叶子能制造养分，叶子生病了葫芦也会落。"],
+   ["「危楼高百尺，手可摘星辰」出自哪首诗？",["夜宿山寺","江雪","登鹳雀楼","敕勒歌"],0,"李白《夜宿山寺》用夸张写出楼很高。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 分类与整理",book:"人教版二上 · 2025秋",boss:"分类幽灵",qs:[
+   ["把文具按「笔、本、尺」分成几组，这种做法叫？",["分类","测量","计算","估算"],0,"按相同标准把物品归组，就是分类与整理。"],
+   ["分类时，同一组物品应满足什么条件？",["有相同的分类标准","颜色都不同","数量一样多","大小一样"],0,"标准统一，分类才有意义。"],
+   ["用画「正」字的方法记录数量，一个完整的「正」字代表几个？",["5","1","10","2"],0,"「正」字共 5 画，一笔代表 1，一个字代表 5。"]]},
+  {u:"第二单元 1~6 的表内乘法",book:"人教版二上 · 2025秋",boss:"口诀石魔",qs:[
+   ["3 × 4 = ?",["7","12","14","10"],1,"三四十二。"],
+   ["5 × 6 = ?",["25","30","35","24"],1,"五六三十。"],
+   ["2+2+2+2 改写成乘法算式是？",["2 × 4","2 + 4","4 × 4","2 × 2"],0,"4 个 2 相加，就是 2×4（或 4×2）。"]]},
+  {u:"第三单元 1~6 的表内除法",book:"人教版二上 · 2025秋",boss:"平均分怪",qs:[
+   ["12 ÷ 3 = ?",["3","4","5","6"],1,"想乘法：三（四）十二，所以商是 4。"],
+   ["把 10 个苹果平均分给 2 个小朋友，每人几个？",["4","5","6","2"],1,"10÷2=5，平均分用除法。"],
+   ["18 ÷ 6 = ?",["2","3","4","6"],1,"三六十八，所以 18÷6=3。"]]},
+  {u:"第四、五单元 厘米和米 / 7~9 的表内乘除法",book:"人教版二上 · 2025秋",boss:"尺子巨兽",qs:[
+   ["1 米 = （ ）厘米？",["10","100","50","1000"],1,"米和厘米之间的进率是 100。"],
+   ["7 × 8 = ?",["54","56","63","64"],1,"七八五十六。"],
+   ["45 ÷ 9 = ?",["4","5","6","7"],1,"五九四十五，所以商是 5。"]]}
+ ]
+},
+"3":{
+ "语文":[
+  {u:"第一单元 校园生活（大青树下的小学 / 花的学校 / 不懂就要问）",book:"统编版三上 · 2025秋",boss:"铃声风妖",qs:[
+   ["《大青树下的小学》里，不同民族的同学上课时一起做什么？",["一起朗读课文","各自去玩耍","爬上大树","排队回家"],0,"课文描写各民族孩子在同一间教室里认真读书。"],
+   ["「花孩子们便穿了紫的、黄的、白的衣裳」出自哪篇？",["花的学校","大青树下的小学","不懂就要问","秋天的雨"],0,"《花的学校》把花当作会放假的孩子来写。"],
+   ["《不懂就要问》中，孙中山认为读书应该怎样？",["不懂就问","只背不思考","不敢提问","抄写即可"],0,"「学问学问，不懂就要问」是这篇课文的核心。"]]},
+  {u:"第二单元 秋天（古诗三首 / 铺满金色巴掌的水泥道 / 秋天的雨）",book:"统编版三上 · 2025秋",boss:"秋叶精灵",qs:[
+   ["「停车坐爱枫林晚，霜叶红于二月花」出自哪首诗？",["山行","赠刘景文","夜书所见","望天门山"],0,"杜牧《山行》赞美深秋枫叶比春花更红。"],
+   ["《铺满金色巴掌的水泥道》中，「金色巴掌」指的是？",["梧桐树叶","枫叶","银杏叶","花瓣"],0,"梧桐落叶金黄、形似手掌，铺在水泥道上。"],
+   ["「一年好景君须记，最是橙黄橘绿时」写的是哪个季节？",["秋天","春天","夏天","冬天"],0,"橙黄橘绿正是秋末冬初的丰收景象，苏轼《赠刘景文》。"]]},
+  {u:"第三、四单元 预测与童话（总也倒不了的老屋 / 犟龟 / 在牛肚子里旅行）",book:"统编版三上 · 2025秋",boss:"故事织梦怪",qs:[
+   ["读故事时，根据题目、插图猜想后面会发生什么，这种方法叫？",["预测","背诵","抄写","默读"],0,"「预测」是第三单元学习的阅读策略。"],
+   ["《在牛肚子里旅行》里，青头是怎样帮红头的？",["用学到的知识指导它脱险","跟着一起被吞下","躲在草堆里","去找农夫帮忙抬牛"],0,"青头知道牛有四个胃、会反刍，指导红头借机出来。"],
+   ["《总也倒不了的老屋》中，老屋一直没倒下的原因是？",["不断帮助需要帮助的小动物","墙特别厚没人推","年久失修","风景太美"],0,"老屋一次次答应小猫、老母鸡、小蜘蛛的请求。"]]},
+  {u:"第六、八单元 祖国山河与品质（富饶的西沙群岛 / 美丽的小兴安岭 / 司马光）",book:"统编版三上 · 2025秋",boss:"珊瑚海怪",qs:[
+   ["西沙群岛一带海水五光十色，主要因为？",["海底高低不平、海水有深有浅","天空特别蓝","鱼群太多","船只太多"],0,"海水深浅不同，阳光反射出的颜色就不同。"],
+   ["《司马光》中，同伴掉进水缸里，司马光怎么救人？",["拿石头砸破水缸放水","自己跳进缸里","跑去远处找大人","用力把缸推倒"],0,"「光持石击瓮破之，水迸，儿得活」。"],
+   ["「一年之计在于春」告诉我们要？",["早做打算、珍惜时间","多睡懒觉","先玩再学","不必计划"],0,"春天是规划一年的好时候，强调珍惜光阴。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 观察物体",book:"人教版三上 · 2025秋",boss:"积木幻影",qs:[
+   ["从不同位置观察同一个长方体，看到的形状？",["可能不同","一定相同","一定都是圆形","一定都是三角形"],0,"观察角度不同，看到的长方形大小或面可能不同。"],
+   ["从正面看一个正方体，看到的平面图形是？",["正方形","圆形","三角形","平行四边形"],0,"正方体每个面都是正方形。"],
+   ["从上面看一个竖直摆放的圆柱，看到的是？",["圆形","正方形","长方形","三角形"],0,"圆柱的上底面是圆形，从上面看就是圆。"]]},
+  {u:"第二单元 混合运算（含小括号）",book:"人教版三上 · 2025秋",boss:"运算铁卫",qs:[
+   ["24 ÷ (3 + 5) = ?",["3","5","6","8"],0,"先算括号里 3+5=8，再算 24÷8=3。"],
+   ["18 − 6 × 2 = ?",["24","6","12","10"],1,"先乘后减：6×2=12，18−12=6。"],
+   ["算式里有小括号，应该先算什么？",["括号里面的","乘除法","加减法","最左边"],0,"小括号可以改变运算顺序，优先计算。"]]},
+  {u:"第三单元 毫米、分米和千米 / 质量单位",book:"人教版三上 · 2025秋",boss:"度量魔尺",qs:[
+   ["1 厘米 = （ ）毫米？",["10","100","1","1000"],0,"厘米与毫米进率是 10。"],
+   ["1 千米 = （ ）米？",["100","1000","10","10000"],1,"「千」米就是一千米，即 1000 米。"],
+   ["一个鸡蛋大约重 50（ ）？",["克","千克","吨","米"],0,"较轻物品用「克」作单位。"]]},
+  {u:"第四至六单元 多位数乘一位数 / 线和角 / 分数的初步认识",book:"人教版三上 · 2025秋",boss:"分数暗夜兽",qs:[
+   ["123 × 3 = ?",["359","369","379","3690"],1,"100×3=300，20×3=60，3×3=9，合起来 369。"],
+   ["一个直角是多少度？",["90°","60°","180°","45°"],0,"直角 = 90°，小于直角是锐角，大于直角小于平角是钝角。"],
+   ["把一个蛋糕平均分成 4 份，其中 1 份是它的？",["四分之一","二分之一","三分之一","四"],0,"平均分成 4 份，每份就是四分之一（1/4）。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Making friends（交朋友）",book:"PEP 三上 · 2024秋新版",boss:"Greeting Goblin",qs:[
+   ["早上见到同学，打招呼最合适的是？",["Hello!","Goodbye!","Good night!","Sorry!"],0,"Hello / Hi 用于见面打招呼。"],
+   ["「I'm Amy.」的意思是？",["我是艾米","我喜欢艾米","艾米在哪儿","再见，艾米"],0,"I'm = I am，用来介绍自己。"],
+   ["想问新朋友叫什么名字，应该说？",["What's your name?","How old are you?","Where are you?","What's the weather like?"],0,"What's your name? 是询问姓名的常用句。"]]},
+  {u:"Unit 2 Different families（不同的家庭）",book:"PEP 三上 · 2024秋新版",boss:"Family Phantom",qs:[
+   ["「This is my mother.」中 mother 指谁？",["妈妈","爸爸","姐姐","爷爷"],0,"mother = 妈妈，father = 爸爸。"],
+   ["向别人介绍爸爸，应该说？",["This is my father.","This is my sister.","This is my grandma.","This is my brother."],0,"This is my... 用来介绍身边的人。"],
+   ["「Who is she?」恰当的回答是？",["She is my sister.","He is my brother.","It is a cat.","I am fine."],0,"she 指女性，回答也用 She is...。"]]},
+  {u:"Unit 3 Our animal friends（动物朋友）",book:"PEP 三上 · 2024秋新版",boss:"Shadow Cat",qs:[
+   ["「I like dogs.」的意思是？",["我喜欢狗","我有一只狗","狗在哪里","我不喜欢狗"],0,"like 表示「喜欢」，dogs 是狗的复数。"],
+   ["「猫」的英文单词是？",["cat","dog","bird","fish"],0,"cat = 猫，dog = 狗，bird = 鸟，fish = 鱼。"],
+   ["询问朋友喜欢什么动物，可以说？",["What animal do you like?","How are you?","What colour is it?","Where is it?"],0,"What animal do you like? 直译「你喜欢什么动物」。"]]},
+  {u:"Unit 4 Plants around us & Unit 6 Useful numbers（身边的植物与数字）",book:"PEP 三上 · 2024秋新版",boss:"Number Vine",qs:[
+   ["「How many apples?」是在问什么？",["苹果多少钱","有几个苹果","苹果什么颜色","苹果在哪里"],1,"How many + 复数名词，用来问数量。"],
+   ["「I can see three flowers.」中的 three 是几？",["2","3","4","5"],1,"one 1，two 2，three 3，four 4，five 5。"],
+   ["植物生长最需要下面哪一组？",["Water and sunshine","Candy and toys","Books and pens","Cars and bikes"],0,"water（水）和 sunshine（阳光）是植物生长所需。"]]}
+ ]
+}
+};
+COURSES["4"]={
+ "语文":[
+  {u:"第一、二单元（观潮 / 繁星 / 夜间飞行的秘密 / 田忌赛马）",book:"统编版四上 · 2026秋",boss:"潮声巨怪",qs:[
+   ["《观潮》描写的是哪一处自然景观？",["钱塘江大潮","黄河壶口","长江三峡","黄果树瀑布"],0,"课文按潮来前、潮来时、潮去后写钱塘江大潮。"],
+   ["《夜间飞行的秘密》中，蝙蝠夜间靠什么探路？",["嘴发出超声波、耳朵接收回声","眼睛特别亮","翅膀会发光","鼻子闻气味"],0,"科学家据此发明了雷达。"],
+   ["《田忌赛马》中，田忌获胜的关键是什么？",["调整了马的出场顺序","换来了更快的马","对手主动让赛","途中休息更久"],0,"孙膑用下等马对上等马、上等马对中等马、中等马对下等马取得胜利。"]]},
+  {u:"第三单元 观察与发现（古诗三首 / 爬山虎的脚 / 蟋蟀的住宅）",book:"统编版四上 · 2026秋",boss:"观察晶兽",qs:[
+   ["「不识庐山真面目，只缘身在此山中」出自哪首诗？",["题西林壁","暮江吟","雪梅","登鹳雀楼"],0,"苏轼《题西林壁》说明当局者迷、要跳出局部看整体。"],
+   ["《爬山虎的脚》中，爬山虎靠什么往上爬？",["茎上长出的脚吸附墙面","大风把它吹上去","根扎进墙缝","藤蔓缠绕树干"],0,"叶圣陶细致描写了爬山虎脚的位置、形状和向上爬的过程。"],
+   ["《蟋蟀的住宅》的作者法布尔把蟋蟀的洞穴称为什么？",["住宅","窝","洞","巢"],0,"拟人化的写法表现出蟋蟀修建住宅的认真与辛苦。"]]},
+  {u:"第四单元 神话（盘古开天地 / 精卫填海 / 普罗米修斯 / 女娲补天）",book:"统编版四上 · 2026秋",boss:"混沌魔王",qs:[
+   ["《精卫填海》中，精卫原是谁的女儿？",["炎帝","黄帝","尧","舜"],0,"「炎帝之少女，名曰女娃」，女娃化为精卫鸟。"],
+   ["普罗米修斯为人类盗取了什么？",["火种","粮食","水源","种子"],0,"他冒着被惩罚的危险把火种带到人间。"],
+   ["盘古倒下后，他的身体化成了什么？",["世间万物","一座高山","一条大河","一片白云"],0,"神话用想象解释天地万物的来历。"]]},
+  {u:"第六至八单元（长城 / 王戎不取道旁李 / 为中华之崛起而读书 / 凉州词）",book:"统编版四上 · 2026秋",boss:"边关暗将",qs:[
+   ["《王戎不取道旁李》中，王戎判断李子是苦的依据是？",["树长在路边却没人摘","叶子颜色太绿","果子太小","天气太热"],0,"「树在道边而多子，此必苦李」，善于观察推理。"],
+   ["「为中华之崛起而读书」是谁少年时立下的志向？",["周恩来","孙中山","毛泽东","鲁迅"],0,"周恩来在课堂上立下这一志向。"],
+   ["「醉卧沙场君莫笑，古来征战几人回」出自哪首诗？",["凉州词","出塞","夏日绝句","暮江吟"],0,"王翰《凉州词》写出边塞将士的豪迈与悲壮。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 万以上数的认识",book:"人教版四上 · 2026秋",boss:"大数幻兽",qs:[
+   ["10 个一千万是多少？",["一亿","一千万","一百万","十亿"],0,"千万进一就是亿，一亿 = 100000000。"],
+   ["8050000 读作？",["八百零五万","八百五万","八千零五万","八百万五万"],0,"分级读：805｜0000，万级是八百零五，个级不读。"],
+   ["在 356789 中，数字 5 在哪一位？",["万位","十万位","千位","百位"],0,"从右往左：个、十、百、千、万，5 在万位上。"]]},
+  {u:"第二、三单元 角的度量 / 多位数乘两位数",book:"人教版四上 · 2026秋",boss:"量角石怪",qs:[
+   ["从一点引出两条射线所组成的图形叫作？",["角","线段","直线","三角形"],0,"这一点是角的顶点，两条射线是角的边。"],
+   ["1 周角等于多少度？",["360°","180°","90°","720°"],0,"1 周角 = 2 平角 = 4 直角 = 360°。"],
+   ["125 × 12 = ?",["1400","1500","1450","1600"],1,"125×12 = 125×4×3 = 500×3 = 1500。"]]},
+  {u:"第四、五单元 加法模型和乘法模型 / 平行四边形和梯形",book:"人教版四上 · 2026秋",boss:"模型守卫",qs:[
+   ["单价 × 数量 = ？",["总价","路程","时间","工效"],0,"这是本册重点学习的乘法模型之一。"],
+   ["两组对边分别平行的四边形叫作？",["平行四边形","梯形","三角形","五边形"],0,"长方形、正方形都是特殊的平行四边形。"],
+   ["只有一组对边平行的四边形叫作？",["梯形","平行四边形","菱形","正方形"],0,"「只有一组」是梯形与平行四边形的关键区别。"]]},
+  {u:"第六单元 条形统计图 / 综合实践「寻找宝藏」",book:"人教版四上 · 2026秋",boss:"宝藏机关",qs:[
+   ["条形统计图最突出的优点是？",["便于直观比较数量的多少","看不出具体数量","只能表示时间","只能画圆形"],0,"条形长短一目了然，方便比较。"],
+   ["条形图中一格代表 5 人，某条有 4 格，表示几人？",["20 人","9 人","15 人","25 人"],0,"5×4 = 20 人。"],
+   ["按「向东 3 步，再向北 2 步」寻宝，主要用到了？",["方向与距离","面积公式","平均数","四舍五入"],0,"确定位置需要方向和距离两个要素。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Helping at home（在家帮忙）",book:"PEP 四上 · 2025秋新版",boss:"Tidy-up Troll",qs:[
+   ["想表达「我帮妈妈做家务」，最关键的动词是？",["help","play","sleep","run"],0,"help 表示「帮助」，help at home 就是在家里帮忙。"],
+   ["「What can you do?」是在问什么？",["你会做什么","你几岁","你在哪儿","你喜欢什么颜色"],0,"can 表示能力，回答常用 I can...。"],
+   ["「I can sweep the floor.」的意思是？",["我会扫地","我会唱歌","我会游泳","我会跳舞"],0,"sweep the floor 是「扫地」。"]]},
+  {u:"Unit 2 My friends & Unit 3 Places we live in",book:"PEP 四上 · 2025秋新版",boss:"Community Ghost",qs:[
+   ["形容朋友「又高又壮」，应该说？",["tall and strong","short and thin","small and cute","old and slow"],0,"tall=高，strong=强壮。"],
+   ["「There is a park in my community.」的意思是？",["我的社区里有一个公园","我喜欢公园","公园很大","我正在公园里"],0,"There is 表示「某地有某物（单数）」。"],
+   ["「Where do you live?」最合适的回答是？",["I live in Zhongshan.","I am ten.","It is red.","I like apples."],0,"Where 问地点，用 I live in... 回答，还可以介绍自己的家乡中山。"]]},
+  {u:"Unit 5 The weather and us（天气与我们）",book:"PEP 四上 · 2025秋新版",boss:"Storm Sprite",qs:[
+   ["「It's sunny today.」今天的天气是？",["晴天","雨天","下雪","刮风"],0,"sunny=晴朗的，rainy=下雨的，snowy=下雪的，windy=有风的。"],
+   ["下雨天出门最需要带哪样物品？",["umbrella","sunglasses","fan","kite"],0,"umbrella 是雨伞。"],
+   ["询问「今天天气怎么样」应该说？",["What's the weather like today?","What's your name?","How old are you?","Where is it?"],0,"What's the weather like...? 是问天气的常用句型。"]]},
+  {u:"Unit 6 Changing for the seasons（季节变化）",book:"PEP 四上 · 2025秋新版",boss:"Season Wisp",qs:[
+   ["冬天出门穿哪件衣服最合适？",["a warm coat","a swimsuit","a T-shirt","shorts"],0,"a warm coat 是厚外套，适合寒冷天气。"],
+   ["「春天」的英文单词是？",["spring","summer","autumn","winter"],0,"四季：spring、summer、autumn、winter。"],
+   ["「Make a travel card」是哪个单元的项目活动？",["Unit 6","Unit 1","Unit 3","Unit 5"],0,"四上 Unit 6 的 C Project 是制作旅行卡。"]]}
+ ]
+};
+COURSES["5"]={
+ "语文":[
+  {u:"第一单元（桂花雨 / 落花生 / 珍珠鸟）",book:"统编版五上 · 2026秋",boss:"桂影花妖",qs:[
+   ["《落花生》中，父亲借花生告诉我们做人要？",["朴实有用、不图外表","爱出风头","多说漂亮话","只看外表"],0,"「人要做有用的人，不要做只讲体面而对别人没有好处的人」。"],
+   ["《桂花雨》主要表达了作者怎样的感情？",["对故乡和童年的怀念","对大城市的向往","对冬天的喜爱","对学校的抱怨"],0,"摇桂花是作者记忆里温暖的家乡往事。"],
+   ["《珍珠鸟》结尾「信赖，往往创造出美好的境界」说明？",["人与动物要互相信任","鸟怕人最好","笼子越结实越好","不要给鸟喂食"],0,"作者通过细心照料赢得小鸟信赖。"]]},
+  {u:"第二单元 阅读策略（冀中的地道战 / 将相和 / 什么比猎豹的速度更快）",book:"统编版五上 · 2026秋",boss:"速读影魔",qs:[
+   ["为了提高阅读速度，下列做法正确的是？",["集中注意力、尽量连词成句地读","逐字出声慢慢读","每读一句就回头重读","遇到生词立刻停下来查"],0,"第二单元学习提高阅读速度的方法：不回读、连词成句读。"],
+   ["《将相和》中，「将」指廉颇，「相」指谁？",["蔺相如","诸葛亮","曹操","项羽"],0,"「将相和」讲完璧归赵、渑池会面、负荆请罪三个故事。"],
+   ["《「诺曼底号」遇难记》中，哈尔威船长最后怎样？",["镇定指挥救援，与轮船共存","最先坐救生艇离开","跳海游走","悄然消失"],0,"他忠于职守、临危不乱，是英雄形象。"]]},
+  {u:"第三、四单元 民间故事与家国（猎人海力布 / 古诗三首 / 少年中国说）",book:"统编版五上 · 2026秋",boss:"化石石怪",qs:[
+   ["《猎人海力布》中，海力布为救乡亲最后变成了？",["石头","大山","老鹰","河流"],0,"他宁可自己变成石头，也要把灾难消息告诉乡亲。"],
+   ["「王师北定中原日，家祭无忘告乃翁」出自哪一首？",["示儿","题临安邸","己亥杂诗","少年中国说"],0,"陆游《示儿》表达至死不渝的爱国心愿。"],
+   ["「少年强则国强」出自哪篇课文？",["少年中国说","圆明园的毁灭","忆读书","古人谈读书"],0,"梁启超《少年中国说》寄望少年担当强国重任。"]]},
+  {u:"第六至八单元（慈母情深 / 航天员写给孩子的信 / 山居秋暝 / 古人谈读书）",book:"统编版五上 · 2026秋",boss:"星河书灵",qs:[
+   ["《慈母情深》中，母亲毫不犹豫给钱让「我」买书，表现了？",["深沉无私的母爱","家里条件很好","书价很便宜","父亲早已同意"],0,"龟裂的手、疲惫的眼神，细节里藏着沉甸甸的爱。"],
+   ["「空山新雨后，天气晚来秋」出自哪首诗？",["山居秋暝","枫桥夜泊","示儿","己亥杂诗"],0,"王维《山居秋暝》描绘雨后山村的清幽秋景。"],
+   ["「知之为知之，不知为不知」强调读书要？",["实事求是","只背不思考","只读一遍","不懂装懂"],0,"出自《古人谈读书》所引《论语》，态度要诚实。"]]}
+ ],
+ "数学":[
+  {u:"第一、二单元 观察简单组合体 / 小数乘法",book:"人教版五上 · 2026秋",boss:"小数精灵",qs:[
+   ["0.8 × 3 = ?",["2.4","24","0.24","3.8"],0,"8×3=24，再点一位小数点，得 2.4。"],
+   ["1.25 × 0.8 = ?",["1","10","0.1","0.8"],0,"125×8=1000，共点三位小数，得 1.000 = 1。"],
+   ["从正面观察小正方体搭成的组合体，看到的是？",["平面图形","立体图形","曲面","圆球"],0,"观察得到的是投影下来的平面视图。"]]},
+  {u:"第三单元 小数除法（循环小数、商的近似数）",book:"人教版五上 · 2026秋",boss:"循环漩涡",qs:[
+   ["7.2 ÷ 0.9 = ?",["8","0.8","80","0.08"],0,"被除数和除数同时扩大 10 倍：72÷9=8。"],
+   ["2 ÷ 3 的商属于哪一类？",["有限小数","循环小数","整数","无限不循环小数"],1,"2÷3=0.666…，6 无限循环，是循环小数。"],
+   ["把商保留一位小数时，应看小数点后第几位？",["第二位","第一位","第三位","个位"],0,"按「四舍五入」看第二位来决定是否进位。"]]},
+  {u:"第四、五单元 图形的运动 / 用字母表示数和数量关系",book:"人教版五上 · 2026秋",boss:"变换魔方",qs:[
+   ["平行四边形沿高剪开再平移，可以转化成？",["长方形","三角形","圆","梯形"],0,"转化后面积不变，用长×宽推导出底×高。"],
+   ["每支笔 a 元，买 5 支一共多少元？",["5a","a+5","a÷5","5+a"],0,"单价×数量 = 总价，省略乘号写作 5a。"],
+   ["正方形边长用 a 表示，它的周长是？",["4a","a²","2a","a+4"],0,"四条边都相等，周长 = 4×边长。"]]},
+  {u:"第六、七单元 多边形的面积 / 可能性",book:"人教版五上 · 2026秋",boss:"面积领主",qs:[
+   ["三角形的面积公式是？",["底×高÷2","底×高","(上底+下底)×高","边长×4"],0,"两个完全一样的三角形可拼成一个平行四边形。"],
+   ["平行四边形的面积 = ？",["底×高","底×高÷2","底+高","边长×边长"],0,"用割补法转化为长方形推导得出。"],
+   ["袋子里全是红球，摸出一个是红球，这件事？",["一定发生","不可能发生","可能发生","无法判断"],0,"全部都是红球，所以「一定」摸到红球。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Different friends & Unit 2 My feelings",book:"PEP 五上 · 新版",boss:"Mood Cloud",qs:[
+   ["形容朋友「乐于助人」用哪个词？",["helpful","shy","lazy","strict"],0,"helpful=乐于助人的，shy=害羞的，lazy=懒惰的。"],
+   ["「I feel happy.」表达的心情是？",["开心","难过","生气","害怕"],0,"happy=开心，sad=难过，angry=生气，afraid=害怕。"],
+   ["关心地问别人「感觉怎么样」，可以说？",["How do you feel?","How much is it?","Where is it?","What colour is it?"],0,"How do you feel? 用来询问感受。"]]},
+  {u:"Unit 3 Work and play & Unit 4 Healthy habits",book:"PEP 五上 · 新版",boss:"Habit Owl",qs:[
+   ["「I often play football after school.」中的 often 意思是？",["经常","从不","偶尔一次","正在"],0,"频度副词：always 总是，often 经常，sometimes 有时，never 从不。"],
+   ["下面哪一项属于健康生活习惯？",["Go to bed early and eat well.","Stay up late every day.","Never eat breakfast.","Play all day without rest."],0,"早睡、好好吃饭才能保持健康。"],
+   ["问「你多久锻炼一次」应该说？",["How often do you exercise?","How many books do you have?","Where do you live?","What's your name?"],0,"How often 用来询问频率。"]]},
+  {u:"Unit 5 Food we eat（食物从哪里来 · 中山教研实例单元）",book:"PEP 五上 · 新版",boss:"Food Vine",qs:[
+   ["「Where does it come from?」是在询问？",["它来自哪里","它多少钱","它好不好吃","是谁做的"],0,"回答常用 It comes from...，本单元聚焦食物来源。"],
+   ["「Carrots are my favourite.」中的 carrots 是？",["胡萝卜","苹果","米饭","鸡蛋"],0,"carrot=胡萝卜，复数是 carrots。"],
+   ["我们吃的米饭主要来自哪种植物？",["rice","cotton","lotus","wheat"],0,"rice 是水稻/米饭；wheat 是小麦，多做面食。"]]},
+  {u:"Unit 6 Nature and us（自然与我们）",book:"PEP 五上 · 新版",boss:"River Spirit",qs:[
+   ["「We should protect the environment.」的意思是？",["我们应该保护环境","我们可以浪费水","我们要多砍树","垃圾不用分类"],0,"protect the environment = 保护环境。"],
+   ["「河流」的英文单词是？",["river","mountain","forest","desert"],0,"river=河流，mountain=山，forest=森林，desert=沙漠。"],
+   ["下面哪项是节约用水的做法？",["Turn off the tap when brushing teeth.","Leave the tap running.","Throw rubbish into the river.","Waste water every day."],0,"刷牙时关掉水龙头，能节约很多水。"]]}
+ ]
+};
+COURSES["6"]={
+ "语文":[
+  {u:"第一、二单元（草原 / 丁香结 / 古诗词三首 / 七律·长征 / 开国大典）",book:"统编版六上 · 2026秋",boss:"草原风魔",qs:[
+   ["「蒙汉情深何忍别，天涯碧草话斜阳」出自哪篇课文？",["草原","丁香结","宿建德江","六月二十七日望湖楼醉书"],0,"老舍《草原》写草原风光与蒙汉情谊。"],
+   ["「红军不怕远征难，万水千山只等闲」出自？",["七律·长征","开国大典","狼牙山五壮士","我的战友邱少云"],0,"毛泽东《七律·长征》概括长征的豪迈气概。"],
+   ["「稻花香里说丰年，听取蛙声一片」出自哪首词？",["西江月·夜行黄沙道中","宿建德江","六月二十七日望湖楼醉书","浪淘沙"],0,"辛弃疾的词描绘夏夜丰收景象。"]]},
+  {u:"第三、四单元（竹节人 / 宇宙生命之谜 / 桥 / 穷人）",book:"统编版六上 · 2026秋",boss:"迷宫星怪",qs:[
+   ["阅读《宇宙生命之谜》这类科普说明文，宜采用哪种方法？",["有目的地阅读、抓关键信息","逐字背诵全文","只读标题就够","随手跳着乱读"],0,"第三单元重点学习「有目的地阅读」，按任务筛选信息。"],
+   ["《桥》中，老支书在洪水来临时怎样安排乡亲过桥？",["让村民先走，儿子最后","自己第一个走","干部先走","儿子先走"],0,"他舍己为人，把生的希望留给群众。"],
+   ["《穷人》中，桑娜抱回西蒙的孩子后的心情是？",["忐忑不安却善良坚定","毫不在意","非常愤怒","立刻把孩子送回去"],0,"矛盾心理的描写更显出她纯朴善良。"]]},
+  {u:"第六单元 保护地球与古诗三首（只有一个地球 / 浪淘沙 / 江南春）",book:"统编版六上 · 2026秋",boss:"烟尘巨兽",qs:[
+   ["《只有一个地球》主要告诉我们？",["地球资源有限，要珍惜和保护","可以随意开采资源","还有无数个地球可搬去","污染无需担心"],0,"课文呼吁精心保护地球这唯一的家园。"],
+   ["「九曲黄河万里沙，浪淘风簸自天涯」出自？",["浪淘沙（其一）","江南春","书湖阴先生壁","宿建德江"],0,"刘禹锡《浪淘沙》写黄河的雄浑气势。"],
+   ["「千里莺啼绿映红，水村山郭酒旗风」描写的是？",["江南春景","边塞风光","秋日枫林","冬日雪原"],0,"杜牧《江南春》勾勒江南明媚春色。"]]},
+  {u:"第七、八单元（两小儿辩日 / 曹冲称象 / 少年闰土 / 有的人）",book:"统编版六上 · 2026秋",boss:"辩日灵兽",qs:[
+   ["《两小儿辩日》中，孔子面对争论的态度是？",["不能决也，实事求是","随意判定谁对","假装知道答案","转身不理"],0,"「孔子不能决也」体现实事求是的态度。"],
+   ["《曹冲称象》中，曹冲用什么办法称出大象的重量？",["用船和石头做等量替换","直接把象抬上大秤","把象分成几块","凭感觉估测"],0,"先把象赶上船划线，再换装石头至同一吃水线，称石头即可。"],
+   ["「有的人活着，他已经死了；有的人死了，他还活着」纪念的是？",["鲁迅","雷锋","孙中山","李大钊"],0,"臧克家《有的人》为纪念鲁迅而作。"]]}
+ ],
+ "数学":[
+  {u:"第一单元 确定位置（数对）",book:"人教版六上 · 2026秋",boss:"坐标暗影",qs:[
+   ["用数对（3，5）表示位置时，第一个数 3 通常表示？",["第 3 列","第 3 行","第 5 列","第 5 行"],0,"数对一般先写列、再写行，即（列，行）。"],
+   ["数对（4，2）和（2，4）表示的位置？",["不同","完全相同","在同一行","在同一列"],0,"列和行互换，位置就变了。"],
+   ["在平面上确定一个物体的位置，一般需要几个数据？",["2 个","1 个","3 个","4 个"],0,"列与行（或方向与距离）两个数据即可确定。"]]},
+  {u:"第二、三单元 分数乘法 / 分数除法（生活中的负数）",book:"人教版六上 · 2026秋",boss:"分数魔导",qs:[
+   ["3/4 × 8 = ?",["6","5","4","7"],0,"8÷4=2，2×3=6。"],
+   ["一个数的 2/3 是 12，这个数是多少？",["18","8","16","24"],0,"已知部分求整体用除法：12÷2/3 = 12×3/2 = 18。"],
+   ["零下 5℃ 记作？",["−5℃","+5℃","5℃","−0.5℃"],0,"零下用负号表示，读作负五摄氏度。"]]},
+  {u:"第四单元 圆",book:"人教版六上 · 2026秋",boss:"圆环守卫",qs:[
+   ["同一个圆里，直径是半径的几倍？",["2 倍","1 倍","3 倍","4 倍"],0,"d = 2r，直径经过圆心且两端都在圆上。"],
+   ["圆周率 π 约等于多少？",["3.14","2.14","3.41","6.28"],0,"π = 周长÷直径，通常取近似值 3.14。"],
+   ["半径 2 cm 的圆，周长约是多少？",["12.56 cm","6.28 cm","3.14 cm","25.12 cm"],0,"C = 2πr = 2×3.14×2 = 12.56 cm。"]]},
+  {u:"第五单元 百分数 / 综合实践「水是生命之源」",book:"人教版六上 · 2026秋",boss:"百分幻兽",qs:[
+   ["25% 化成分数是多少？",["1/4","1/2","1/5","3/4"],0,"25% = 25/100 = 1/4。"],
+   ["200 元的 30% 是多少元？",["60 元","30 元","70 元","50 元"],0,"200×30% = 200×0.3 = 60 元。"],
+   ["商品打八折出售，是按原价的百分之几卖？",["80%","20%","8%","120%"],0,"几折就是十分之几，八折 = 80%。"]]}
+ ],
+ "英语":[
+  {u:"Unit 1 Amazing places（奇妙的地方）",book:"PEP 六上 · 2026秋新版",boss:"Waterfall Wyrm",qs:[
+   ["「There is a waterfall in the canyon.」这个句型用来？",["描述某地有什么","询问价格","表达喜好","发出邀请"],0,"There is / There are 表示「某地存在某物」。"],
+   ["「There ___ two islands in the lake.」应填？",["are","is","am","be"],0,"后面的 two islands 是复数，用 There are。"],
+   ["「瀑布」的英文单词是？",["waterfall","desert","island","canyon"],0,"waterfall=瀑布，desert=沙漠，island=岛屿，canyon=峡谷。"]]},
+  {u:"Unit 2 Getting together & Unit 3 Healthy life",book:"PEP 六上 · 2026秋新版",boss:"Invite Imp",qs:[
+   ["「Would you like to come to my party?」是在？",["发出邀请","拒绝邀请","询问天气","问路"],0,"Would you like to...? 是礼貌邀请句型。"],
+   ["频度副词 always 的意思是？",["总是","从不","有时","很少"],0,"always(100%) > often > sometimes > never(0%)。"],
+   ["「You should eat more vegetables.」中 should 用来？",["提建议","说明过去","询问数量","表达惊讶"],0,"should + 动词原形，用来给出建议。"]]},
+  {u:"Unit 4 Managing money well & Unit 5 Exploring space",book:"PEP 六上 · 2026秋新版",boss:"Space Wanderer",qs:[
+   ["「How much is this book?」是在问？",["这本书多少钱","这本书有几页","这本书在哪里","谁写了这本书"],0,"How much 用来询问价格（或不可数名词数量）。"],
+   ["「Neil Armstrong ___ on the moon in 1969.」应填？",["landed","land","lands","landing"],0,"in 1969 是过去时间，用一般过去时 landed。"],
+   ["「第一」的英文序数词是？",["first","second","third","fourth"],0,"first(1st)、second(2nd)、third(3rd)、fourth(4th)。"]]},
+  {u:"Unit 6 Energy, nature and us & Revision Learning in museums",book:"PEP 六上 · 2026秋新版",boss:"Energy Titan",qs:[
+   ["「We must save energy.」中的 must 表达？",["责任与必须","随便做","过去习惯","不可能"],0,"must 表示「必须」，强调责任。"],
+   ["参观博物馆时，恰当的行为是？",["Follow the rules and don't touch exhibits.","Touch everything.","Run and shout.","Eat and drink everywhere."],0,"遵守规则、不触摸展品，是文明参观的表现。"],
+   ["风能的「风」，英文是？",["wind","coal","oil","gas"],0,"wind 是风，也属于可再生能源；coal 煤、oil 石油、gas 天然气。"]]}
+ ]
+};
+var NAVS = [
+  {k:'today',n:'今日',cn:'今天要处理',title:'今天要处理',color:'#FF6FAE',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="32" rx="8" fill="currentColor"/><path d="M16 25h16M16 32h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'},
+  {k:'map',n:'闯关',cn:'关卡地图',title:'关卡地图 · 选择课本单元',color:'#7B4FD8',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M6 38l10-4 10 4 10-4 6 2V12l-6-2-10 4-10-4-10 4z" fill="currentColor"/></svg>'},
+  {k:'battle',n:'战斗',cn:'月光战斗',title:'月光战斗 · 打败课本题怪',color:'#FF6FAE',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M24 5l3.5 8 8.5 1-6.5 6 2 8.5L24 24.5 16.5 28.5l2-8.5L12 14l8.5-1z" fill="currentColor"/></svg>'},
+  {k:'grow',n:'养成',cn:'升级养成',title:'升级养成 · 徽章与战绩',color:'#FFC93C',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><circle cx="24" cy="18" r="12" fill="currentColor"/><path d="M12 35h24v4H12z" fill="currentColor"/></svg>'},
+  {k:'sync',n:'存档',cn:'存档同步',title:'存档同步与备份',color:'#54B8F5',ic:'<svg width="18" height="18" viewBox="0 0 48 48"><path d="M14 6h16l8 8v28H14z" fill="currentColor"/><path d="M20 24h12M20 31h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'}
+];
+var BADGES = [
+  {id:'first',nm:'初战告捷',ds:'通关任意第 1 关'},
+  {id:'yw5',nm:'语文星辉',ds:'语文通关 5 关'},
+  {id:'sx5',nm:'数学魔导',ds:'数学通关 5 关'},
+  {id:'yy5',nm:'英语星语',ds:'英语通关 5 关'},
+  {id:'combo5',nm:'连击女王',ds:'单场战斗连对 5 题'},
+  {id:'star50',nm:'星尘收藏',ds:'累计 50 颗星星'},
+  {id:'lv5',nm:'满月战士',ds:'等级达到 Lv.5'},
+  {id:'allgrade',nm:'全年级勇者',ds:'6 个年级均有通关'}
+];
+var LV_TITLES = ['见习月光战士','星月学徒','月光少女','银月骑士','新月守护者','满月战士','星河女王','永恒月光'];
+
+var state = null;
+function $(id){ return document.getElementById(id); }
+function escapeHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function rnd(n){ return Math.floor(Math.random()*n); }
+function shuffle(a){ var b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=rnd(i+1),t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function pad(n){ return n<10?'0'+n:''+n; }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function cnDate(s){ var p=s.split('-'); return p[0]+'年'+parseInt(p[1],10)+'月'+parseInt(p[2],10)+'日'; }
+function makeCode(){ return 'MOON-'+String(1000+rnd(9000)); }
+function expNeed(lv){ return 100 + (lv-1)*50; }
+function lvTitle(lv){ return LV_TITLES[Math.min(lv-1,LV_TITLES.length-1)]; }
+function levelKey(g,s,i){ return g+'|'+s+'|'+i; }
+function unitsOf(g,s){ return (COURSES[String(g)] && COURSES[String(g)][s]) || []; }
+
+function defaultState(){
+  return {
+    v:1, demo:false, code:makeCode(), grade:1, subject:'语文', view:'map',
+    lv:1, exp:0, stars:0, cleared:{}, right:0, wrong:0, maxCombo:0, badges:{},
+    daily:{date:'',tasks:[]}, lastDay:'', streak:0, battle:null,
+    cloudRecordId:'', updatedAt:''
+  };
+}
+function freshTasks(){
+  return [
+    {id:'clear',title:'通关 1 个课本关卡',sub:'关卡地图 · 挑战单元小怪',need:1,got:0,done:false},
+    {id:'answer',title:'答对 5 道课本题',sub:'任意学科 · 答对即算',need:5,got:0,done:false},
+    {id:'combo',title:'达成 3 连击',sub:'一场战斗连续答对 3 题',need:3,got:0,done:false},
+    {id:'exp',title:'获得 20 点经验',sub:'打怪升级攒经验',need:20,got:0,done:false}
+  ];
+}
+function ensureDaily(){
+  var t = todayStr();
+  if(!state.daily || state.daily.date!==t){
+    var old = state.daily && state.daily.tasks ? state.daily.tasks : [];
+    var carried=[], ids={};
+    for(var i=0;i<old.length;i++){
+      var x=old[i]; if(x.done || ids[x.id]) continue;
+      ids[x.id]=1;
+      carried.push({id:x.id,title:x.title,sub:'昨天没完成，今天补上',need:x.need,got:0,done:false,over:true});
+    }
+    var fresh=freshTasks(), add=[];
+    for(var j=0;j<fresh.length;j++){ if(!ids[fresh[j].id]) add.push(fresh[j]); }
+    state.daily={date:t,tasks:carried.concat(add)};
+  }
+  if(state.lastDay!==t){
+    state.streak = (state.lastDay===yesterdayStr()) ? state.streak+1 : 1;
+    state.lastDay = t;
+  }
+}
+function seedDemo(s){
+  s.demo=true; s.lv=2; s.exp=35; s.stars=12; s.right=9; s.wrong=2; s.maxCombo=3;
+  s.cleared={'1|语文|0':{stars:3},'1|数学|0':{stars:2}};
+  s.badges={first:true};
+  var y=yesterdayStr();
+  s.daily={date:y,tasks:[
+    {id:'combo',title:'达成 3 连击',sub:'昨天没完成，今天补上',need:3,got:0,done:false,over:true},
+    {id:'clear',title:'通关 1 个课本关卡',sub:'已完成',need:1,got:1,done:true},
+    {id:'answer',title:'答对 5 道课本题',sub:'已完成',need:5,got:5,done:true}
+  ]};
+  s.lastDay=y; s.streak=1;
+}
+function loadState(){
+  var s=null;
+  try{ var raw=localStorage.getItem(LS_KEY); if(raw) s=JSON.parse(raw); }catch(e){}
+  if(!s || !s.v){ s=defaultState(); seedDemo(s); }
+  var d=defaultState();
+  for(var k in d){ if(!(k in s)) s[k]=d[k]; }
+  if(!s.daily || !s.daily.tasks) s.daily={date:'',tasks:freshTasks()};
+  return s;
+}
+function saveLocal(){
+  state.updatedAt=new Date().toISOString();
+  try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){}
+}
+function saveState(){ saveLocal(); Sync.push(); }
+
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
+}
+var speakWarn=false;
+var ttsVoices=[];
+function ttsLoadVoices(){
+  try{ ttsVoices=window.speechSynthesis.getVoices()||[]; }catch(e){ ttsVoices=[]; }
+}
+if('speechSynthesis' in window){
+  ttsLoadVoices();
+  try{ window.speechSynthesis.onvoiceschanged=ttsLoadVoices; }catch(e){}
+}
+function ttsPickVoice(prefix){
+  var lower=String(prefix).toLowerCase();
+  for(var p=0;p<ttsVoices.length;p++){ if((ttsVoices[p].lang||'').toLowerCase().indexOf(lower)===0) return ttsVoices[p]; }
+  return null;
+}
+function ttsVoiceFor(cjk){
+  if(cjk) return ttsPickVoice('zh-cn')||ttsPickVoice('zh');
+  return ttsPickVoice('en-us')||ttsPickVoice('en');
+}
+/* 把文本按 中文 / 英文 连续片段切分，分别用对应语言的语音朗读 */
+var CJK_RE=/[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\u2018\u2019\u201c\u201d\u2013\u2014\u2026]/;
+function ttsSplitRuns(text){
+  var s=String(text), runs=[], cur='', curCJK=null;
+  function flush(){
+    var t=cur.replace(/^\s+|\s+$/g,'');
+    /* 纯标点片段不单独朗读，避免碎片化语音 */
+    if(t && /[\u4e00-\u9fa5a-zA-Z0-9üÜ]/.test(t)) runs.push({t:t,cjk:curCJK});
+    cur='';
+  }
+  for(var i=0;i<s.length;i++){
+    var cjk=CJK_RE.test(s[i]);
+    if(curCJK===null) curCJK=cjk;
+    if(cjk!==curCJK){ flush(); curCJK=cjk; }
+    cur+=s[i];
+  }
+  flush();
+  return runs;
+}
+function speak(text,lang){
+  try{
+    if(!('speechSynthesis' in window)){ if(!speakWarn){ speakWarn=true; toast('当前浏览器不支持朗读'); } return; }
+    var syn=window.speechSynthesis;
+    syn.cancel();
+    var runs=ttsSplitRuns(text);
+    if(!runs.length) return;
+    for(var i=0;i<runs.length;i++){
+      var r=runs[i];
+      var u=new SpeechSynthesisUtterance(r.t);
+      if(r.cjk){ u.lang='zh-CN'; var vc=ttsVoiceFor(true); if(vc) u.voice=vc; u.rate=.9; }
+      else{ u.lang=lang&&String(lang).indexOf('en')===0?lang:'en-US'; var ve=ttsVoiceFor(false); if(ve) u.voice=ve; u.rate=.85; }
+      syn.speak(u);
+    }
+  }catch(e){}
+}
+function addExp(n){
+  state.exp+=n;
+  var up=0;
+  while(state.exp>=expNeed(state.lv)){ state.exp-=expNeed(state.lv); state.lv++; up++; }
+  bumpTask('exp',n);
+  if(up){ toast('月光变身升级！Lv.'+state.lv+' '+lvTitle(state.lv)); }
+  checkBadges();
+}
+function checkBadges(){
+  var b=state.badges, got=[], cleared=state.cleared;
+  var total=0, bySub={语文:0,数学:0,英语:0}, grades={};
+  for(var k in cleared){
+    if(!cleared[k]) continue;
+    total++;
+    var p=k.split('|');
+    if(bySub[p[1]]!==undefined) bySub[p[1]]++;
+    grades[p[0]]=1;
+  }
+  if(!b.first && total>=1){ b.first=true; got.push('初战告捷'); }
+  if(!b.yw5 && bySub['语文']>=5){ b.yw5=true; got.push('语文星辉'); }
+  if(!b.sx5 && bySub['数学']>=5){ b.sx5=true; got.push('数学魔导'); }
+  if(!b.yy5 && bySub['英语']>=5){ b.yy5=true; got.push('英语星语'); }
+  if(!b.star50 && state.stars>=50){ b.star50=true; got.push('星尘收藏'); }
+  if(!b.lv5 && state.lv>=5){ b.lv5=true; got.push('满月战士'); }
+  var gn=0; for(var g in grades) gn++;
+  if(!b.allgrade && gn>=6){ b.allgrade=true; got.push('全年级勇者'); }
+  if(got.length){ state.stars+=got.length*5; toast('解锁徽章：'+got.join('、')); }
+}
+function bumpTask(id,n){
+  var ts=state.daily.tasks||[];
+  for(var i=0;i<ts.length;i++){
+    var x=ts[i]; if(x.done || x.id!==id) continue;
+    x.got=(x.got||0)+n;
+    if(x.got>=x.need){
+      x.done=true; state.stars+=3;
+      toast('今日任务完成：'+x.title+' +3★');
+      checkBadges();
+    }
+    return;
+  }
+}
+function goView(k){
+  state.view=k;
+  renderNav(); renderStars(); applyView();
+  window.scrollTo(0,0);
+}
+function refreshAll(){
+  ensureDaily();
+  renderNav(); renderStars(); renderSyncChip();
+  renderToday(); renderMap(); renderBattle(); renderGrow(); renderSync();
+  applyView();
+}
+function renderNav(){
+  var nav='',tabs='';
+  for(var i=0;i<NAVS.length;i++){
+    var m=NAVS[i],on=state.view===m.k;
+    nav+='<button class="nav-item'+(on?' on':'')+'" data-act="nav" data-k="'+m.k+'"><span class="nav-dot">'+m.ic+'</span>'+m.cn+'</button>';
+    tabs+='<button class="tab'+(on?' on':'')+'" data-act="nav" data-k="'+m.k+'"><span class="ic" style="color:'+(on?m.color:'#7C7298')+'">'+m.ic+'</span>'+m.n+'</button>';
+  }
+  setHTML($('navList'), nav); setHTML($('tabbar'), tabs);
+}
+function renderStars(){
+  $('topStars').textContent=state.stars;
+  $('topStars').setAttribute('data-sp-bindable','database');
+  $('topStars').setAttribute('data-sp-database-id','5r8DTN6lveYoisIef80q2T');
+  $('topLv').textContent='Lv.'+state.lv;
+  $('topLv').setAttribute('data-sp-bindable','database');
+  $('topLv').setAttribute('data-sp-database-id','5r8DTN6lveYoisIef80q2T');
+  $('topTitle').textContent=(NAVS.filter(function(n){return n.k===state.view;})[0]||NAVS[0]).title;
+  $('sideLv').textContent='Lv.'+state.lv+' '+lvTitle(state.lv);
+  var pct=Math.min(100,Math.round(state.exp/expNeed(state.lv)*100));
+  $('sideExp').style.width=pct+'%';
+  $('sideExpTxt').textContent=state.exp+' / '+expNeed(state.lv)+' EXP';
+  $('sideCode').textContent=state.code;
+}
+function applyView(){
+  for(var i=0;i<NAVS.length;i++){
+    var el=$('view-'+NAVS[i].k);
+    if(el) el.className='view'+(state.view===NAVS[i].k?' on':'');
+  }
+}
+function renderToday(){
+  var ts=state.daily.tasks||[], rows='';
+  for(var i=0;i<ts.length;i++){
+    var x=ts[i];
+    var sub=x.done?'已完成':(x.over?x.sub:(x.sub+'（'+(x.got||0)+'/'+x.need+'）'));
+    var bg=x.over?'#E8547A':'#7B4FD8';
+    rows+='<div class="task-row'+(x.over?' over':'')+'">'
+      +'<span class="task-ic" style="background:'+bg+'22">'
+      +'<svg width="20" height="20" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="'+bg+'"/>'
+      +'<path d="M17 24.5l4.5 4.5L31 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+      +'<span class="task-main"><span class="task-title">'+escapeHtml(x.title)+'</span><span class="task-sub">'+escapeHtml(sub)+'</span></span>'
+      +(x.done?'<span class="task-done">已完成</span>':'<button class="task-go" data-act="nav" data-k="map">去战斗</button>')
+      +'</div>';
+  }
+  setHTML($('todayCard'), '<div class="today-head"><h2>'
+    +'<svg width="22" height="22" viewBox="0 0 48 48"><path d="M24 4l6 13 14 1.6-10.6 9.4 3 13.8L24 34.8l-12.4 7 3-13.8L4.1 18.6 18 17z" fill="#FFC93C"/></svg>'
+    +'今天要处理</h2><span class="today-date">'+cnDate(todayStr())+' · 连续 '+state.streak+' 天</span></div>'
+    +'<div class="today-list">'+rows+'</div>'
+    +'<div class="btn-row" style="margin-top:12px"><button class="btn ghost sm" data-act="export">导出 JSON 备份</button>'
+    +'<button class="btn ghost sm" data-act="import">导入恢复</button>'
+    +'<button class="btn ghost sm" data-act="nav" data-k="sync">存档同步</button></div>');
+}
+
+function renderMap(){
+  var g=String(state.grade), s=state.subject;
+  var grades='';
+  for(var i=1;i<=6;i++){
+    grades+='<button class="sel-chip'+(g===String(i)?' on':'')+'" data-act="grade" data-g="'+i+'">'+i+'年级</button>';
+  }
+  var subs='';
+  var names=[['语文','c-sy'],['数学','c-sx'],['英语','c-yy']];
+  for(var j=0;j<names.length;j++){
+    var cls=names[j][1];
+    subs+='<button class="sub-tab'+(s===names[j][0]?' on '+cls:'')+'" data-act="subject" data-s="'+names[j][0]+'">'+names[j][0]+'</button>';
+  }
+  var body='';
+  if(s==='英语' && (g==='1'||g==='2')){
+    body='<div class="note" style="font-size:14px">国家课程从三年级起开设英语。一、二年级英语以地方预备级听说为主，各校教材不统一，建议先选「3 年级 · 英语」开始打怪～</div>'
+      +'<div class="btn-row" style="margin-top:12px"><button class="btn mint sm" data-act="grade" data-g="3">去 3 年级英语</button></div>';
+  }else{
+    var us=unitsOf(g,s), cards='';
+    for(var u=0;u<us.length;u++){
+      var unit=us[u], key=levelKey(g,s,u), rec=state.cleared[key];
+      var prev=(u===0) || state.cleared[levelKey(g,s,u-1)];
+      var cls=rec?' clear':(prev?' open':' lock');
+      var st=rec?('★'.repeat(rec.stars)+'☆'.repeat(3-rec.stars)):(prev?'待挑战':'先过上一关');
+      var stars=rec?('★'.repeat(rec.stars)):'☆☆☆';
+      cards+='<button class="lv-card '+cls+'" data-act="'+(prev?'start':'locked')+'" data-g="'+g+'" data-s="'+s+'" data-u="'+u+'">'
+        +'<div><div class="lv-top"><span class="lv-no">第 '+(u+1)+' 关</span><span class="lv-stars">'+stars+'</span></div>'
+        +'<div class="lv-unit">'+escapeHtml(unit.u)+'</div>'
+        +'<div class="lv-book">'+escapeHtml(unit.book)+' · '+unit.qs.length+' 道题</div></div>'
+        +'<div class="lv-boss">'+(!prev?'未解锁':(rec?'已通关 · 可重打':'BOSS：'+escapeHtml(unit.boss)+' · '+st))+'</div></button>';
+    }
+    body='<div class="levels">'+cards+'</div>';
+  }
+  var active=state.battle&&!state.battle.end?'<button class="btn pink sm" data-act="nav" data-k="battle">继续当前战斗</button>':'';
+  setHTML($('view-map'), '<div class="card"><div class="card-h"><h3>选择年级</h3><span class="hint">广东省中山市 · 人教版教材对齐</span></div>'
+    +'<div class="chips">'+grades+'</div><div class="sub-tabs">'+subs+'</div>'
+    +'<div class="note">题库按现行人教版单元知识点原创编写：语文统编版、数学人教版、英语 PEP（三年级起点）。最终请以孩子学校发放的课本版次为准。题目不照录课文原文。</div></div>'
+    +'<div class="card"><div class="card-h"><h3>'+g+' 年级 · '+s+' 关卡</h3>'+active+'</div>'+body+'</div>');
+}
+function startBattle(g,s,u){
+  var unit=unitsOf(g,s)[u];
+  if(!unit) return;
+  state.battle={
+    g:g,s:s,u:u,qi:0,order:shuffle(unit.qs.map(function(_,i){return i;})),
+    heroHP:100,monHP:100,right:0,wrong:0,combo:0,maxCombo:0,
+    picked:-1,msg:'月光战士登场！答对课本知识即可释放月光必杀技～',end:false,win:false
+  };
+  state.grade=Number(g); state.subject=s;
+  saveState(); goView('battle');
+}
+function battleAnswer(idx){
+  var B=state.battle; if(!B||B.end||B.picked>=0) return;
+  var unit=unitsOf(B.g,B.s)[B.u], q=unit.qs[B.order[B.qi]];
+  var ok=(idx===q[2]);
+  B.picked=idx;
+  if(ok){
+    B.right++; B.combo++; if(B.combo>B.maxCombo) B.maxCombo=B.combo;
+    B.monHP=Math.max(0,B.monHP-34);
+    B.msg='月光斩击！命中 '+escapeHtml(unit.boss)+' −34 HP'+(B.combo>=2?' · '+B.combo+' 连击！':'');
+    state.right++; addExp(10); state.stars+=1;
+    bumpTask('answer',1); bumpTask('combo',1);
+    if(B.combo>=5 && !state.badges.combo5){ state.badges.combo5=true; state.stars+=5; toast('解锁徽章：连击女王'); }
+  }else{
+    B.wrong++; B.combo=0;
+    B.heroHP=Math.max(0,B.heroHP-25);
+    B.msg=escapeHtml(unit.boss)+' 反击！月光战士 −25 HP，看看解析再接再厉～';
+    state.wrong++; addExp(2);
+  }
+  checkBadges();
+  saveState(); renderBattle(); renderStars(); renderToday(); renderGrow();
+}
+function battleNext(){
+  var B=state.battle; if(!B||B.end||B.picked<0) return;
+  var unit=unitsOf(B.g,B.s)[B.u];
+  if(B.qi+1>=B.order.length || B.monHP<=0 || B.heroHP<=0){
+    B.end=true;
+    B.win=(B.monHP<=0 || (B.heroHP>0 && B.right>=2));
+    if(B.win){
+      var got=B.right>=3?3:(B.right>=2?2:1);
+      var key=levelKey(B.g,B.s,B.u), old=state.cleared[key];
+      state.cleared[key]={stars:Math.max(got,old?old.stars:0)};
+      state.stars+=3; addExp(20); bumpTask('clear',1);
+      B.msg='关卡通过！获得 '+got+' 星评价 +20 EXP +3★';
+      toast('通关成功！月光战士又变强啦');
+    }else{
+      B.msg='月光能量不足，回课本复习一下，再来挑战吧！';
+    }
+    checkBadges();
+  }else{
+    B.qi++; B.picked=-1; B.msg='继续战斗！第 '+(B.qi+1)+' 题';
+  }
+  saveState(); refreshAll();
+}
+function renderBattle(){
+  var v=$('view-battle'), B=state.battle;
+  if(!B){
+    setHTML(v, '<div class="card"><div class="card-h"><h3>月光战斗</h3></div>'
+      +'<div style="text-align:center;padding:18px 0">'+heroSVG(92)
+      +'<p style="font-weight:900;font-size:18px;margin:12px 0">还没有进入战斗哦</p>'
+      +'<p class="hint" style="margin-bottom:14px">去关卡地图选一个课本单元，打败课本题怪吧！</p>'
+      +'<button class="btn pink" data-act="nav" data-k="map">前往关卡地图</button></div></div>');
+    return;
+  }
+  var unit=unitsOf(B.g,B.s)[B.u];
+  var q=unit.qs[B.order[B.qi]];
+  var opts='';
+  if(!B.end){
+    for(var i=0;i<q[1].length;i++){
+      var cls='';
+      if(B.picked>=0){ if(i===q[2]) cls=' right'; else if(i===B.picked) cls=' wrong'; }
+      opts+='<button class="opt'+cls+'" data-act="answer" data-i="'+i+'">'+escapeHtml(q[1][i])+'</button>';
+    }
+  }
+  var explain='';
+  if(B.picked>=0 && !B.end){
+    explain='<div class="explain show"><b>'+(B.picked===q[2]?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>'
+      +'<div class="btn-row" style="margin-top:14px;justify-content:flex-end"><button class="btn pink" data-act="bnext">'+(B.qi+1>=B.order.length||B.monHP<=0||B.heroHP<=0?'结算战斗':'下一题')+'</button></div>';
+  }
+  var endBox='';
+  if(B.end){
+    endBox='<div class="q-box" style="text-align:center">'
+      +'<h3 style="font-size:22px;color:'+(B.win?'#1E8A57':'#E8547A')+'">'+(B.win?'关卡通过 · 月光胜利！':'挑战失败 · 再接再厉')+'</h3>'
+      +'<p style="font-weight:800;margin:10px 0">答对 '+B.right+' / '+B.order.length+' 题 · 最高连击 '+B.maxCombo+'</p>'
+      +'<div class="btn-row" style="justify-content:center">'
+      +'<button class="btn pink" data-act="start" data-g="'+B.g+'" data-s="'+B.s+'" data-u="'+B.u+'">再打一次</button>'
+      +'<button class="btn ghost" data-act="nav" data-k="map">返回关卡地图</button></div></div>';
+  }else{
+    endBox='<div class="q-box">'
+      +'<span class="q-tag">'+B.g+'年级 · '+B.s+' · 第 '+(B.qi+1)+'/'+B.order.length+' 题</span>'
+      +'<div class="q-title">'+escapeHtml(q[0])+'</div>'
+      +'<div class="opts">'+opts+'</div>'
+      +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="speak-q">朗读题目</button></div>'
+      +explain+'</div>';
+  }
+  var arena='<div class="battle-arena'+(B.picked===q[2]?' transforming':'')+'">'
+    +'<div class="battle-row">'
+    +'<div class="fighter">'+heroSVG(84)+'<div class="nm">月光战士 · Lv.'+state.lv+'</div>'
+    +'<div class="hp-wrap"><div class="hp-fill hero" style="width:'+B.heroHP+'%"></div></div><div class="hp-txt">HP '+B.heroHP+'/100</div></div>'
+    +'<div class="vs">VS</div>'
+    +'<div class="fighter'+(B.picked===q[2]?' hit-flash':'')+'" id="monsterBox">'+monsterSVG(84,B.u)+'<div class="nm">'+escapeHtml(unit.boss)+'</div>'
+    +'<div class="hp-wrap"><div class="hp-fill monster" style="width:'+B.monHP+'%"></div></div><div class="hp-txt">HP '+B.monHP+'/100</div></div>'
+    +'</div><div class="battle-msg">'+escapeHtml(B.msg)+'</div></div>';
+  setHTML(v, '<div class="card"><div class="card-h"><h3>'+escapeHtml(unit.u)+'</h3>'
+    +'<button class="btn ghost sm" data-act="nav" data-k="map">换关卡</button></div>'
+    +arena+endBox+'</div>');
+}
+function renderGrow(){
+  var need=expNeed(state.lv), pct=Math.min(100,Math.round(state.exp/need*100));
+  var R=52,C=2*Math.PI*R,off=C*(1-pct/100);
+  var ring='<svg width="130" height="130" viewBox="0 0 130 130">'
+    +'<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="#EDE5F6" stroke-width="13"/>'
+    +'<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="#FF6FAE" stroke-width="13" stroke-linecap="round"'
+    +' stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 65 65)"/>'
+    +'<text x="65" y="61" text-anchor="middle" font-size="21" font-weight="900" fill="#2F2450">Lv.'+state.lv+'</text>'
+    +'<text x="65" y="81" text-anchor="middle" font-size="11" fill="#7C7298">'+state.exp+'/'+need+' EXP</text></svg>';
+  var total=0; for(var k in state.cleared){ if(state.cleared[k]) total++; }
+  var bg='';
+  for(var i=0;i<BADGES.length;i++){
+    var b=BADGES[i], got=!!state.badges[b.id];
+    bg+='<div class="bg'+(got?' got':' lock')+'">'
+      +'<svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="'+(got?'#FFC93C':'#EAE2F4')+'"/>'
+      +'<path d="M24 12l3.4 7.2 7.8.9-5.7 5.3 1.5 7.8L24 29.6l-7 3.6 1.5-7.8-5.7-5.3 7.8-.9z" fill="'+(got?'#fff':'#B7AEC9')+'"/></svg>'
+      +'<div class="nm">'+b.nm+'</div><div class="ds">'+b.ds+'</div></div>';
+  }
+  var gradeRows='';
+  for(var g=1;g<=6;g++){
+    var c=0;
+    for(var sI in COURSES[String(g)]){
+      var us=unitsOf(g,sI);
+      for(var u=0;u<us.length;u++){ if(state.cleared[levelKey(g,sI,u)]) c++; }
+    }
+    gradeRows+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
+      +'<span style="width:52px;font-weight:900;font-size:14px">'+g+'年级</span>'
+      +'<div style="flex:1;height:12px;border-radius:99px;background:#F1EAF9;overflow:hidden">'
+      +'<div style="height:100%;width:'+Math.min(100,Math.round(c/12*100))+'%;background:linear-gradient(90deg,#7B4FD8,#FF6FAE);border-radius:99px"></div></div>'
+      +'<span style="width:48px;text-align:right;font-size:12px;font-weight:800;color:#7C7298">'+c+'/12</span></div>';
+  }
+  setHTML($('view-grow'), '<div class="card"><div class="card-h"><h3>月光战士养成</h3><span class="hint">'+lvTitle(state.lv)+'</span></div>'
+    +'<div class="grow-top">'+heroSVG(100)+ring+'<div class="stat-row">'
+    +'<div class="stat"><span>已通关</span><b data-sp-bindable="database" data-sp-database-id="5r8DTN6lveYoisIef80q2T">'+escapeHtml(total)+'</b></div>'
+    +'<div class="stat"><span>答对题</span><b>'+state.right+'</b></div>'
+    +'<div class="stat"><span>最高连击</span><b>'+state.maxCombo+'</b></div>'
+    +'<div class="stat"><span>小星星</span><b style="color:#E39A00">'+state.stars+'</b></div>'
+    +'</div></div></div>'
+    +'<div class="card"><div class="card-h"><h3>成就徽章墙</h3><span class="hint">解锁徽章每枚 +5★</span></div><div class="badges">'+bg+'</div></div>'
+    +'<div class="card"><div class="card-h"><h3>1-6 年级通关进度</h3><span class="hint">每年级 12 关（语数英各 4 关）</span></div>'+gradeRows+'</div>');
+}
+function renderSync(){
+  var status = Sync.status();
+  setHTML($('view-sync'), '<div class="card"><div class="card-h"><h3>在线存档同步</h3><span class="chip '+status.cls+'">'+status.text+'</span></div>'
+    +'<div class="field"><label for="codeIn">战斗档案码（多设备输入相同码即可同步进度）</label>'
+    +'<input id="codeIn" type="text" value="'+escapeHtml(state.code)+'" maxlength="24" placeholder="例如 MOON-1234"></div>'
+    +'<div class="btn-row"><button class="btn pink sm" data-act="code-save">保存并同步档案码</button>'
+    +'<button class="btn blue sm" data-act="sync-now">立即从云端拉取</button></div>'
+    +'<div class="note">进度保存在资料库数据表中并实时双向同步；断网时自动暂存本机，恢复后可点「立即从云端拉取」。档案码只是区分进度，不是密码，请勿写入真实姓名等隐私。</div></div>'
+    +'<div class="card"><div class="card-h"><h3>数据备份与重置</h3></div>'
+    +'<div class="btn-row"><button class="btn mint sm" data-act="export">导出 JSON 备份</button>'
+    +'<button class="btn blue sm" data-act="import">导入恢复</button>'
+    +'<button class="btn ghost sm" data-act="cleardemo">清空示例数据</button>'
+    +'<button class="btn ghost sm" data-act="reset">重置全部</button></div>'
+    +'<input type="file" id="fileIn" accept="application/json,.json" style="display:none">'
+    +'<div class="note">数据积累较多时建议导出一份本地快照。导入支持任意条数，不设上限。</div></div>');
+}
+function renderSyncChip(){
+  var s=Sync.status(), el=$('syncChip');
+  if(el){ el.textContent=s.text; el.className='chip sync-chip '+s.cls; }
+}
+var Sync = {
+  db: (window.__SMART_PAGE__ && window.__SMART_PAGE__.database) || null,
+  state: 'init', // init | ok | busy | off
+  pushTimer: null, pullTimer: null, onUpdatedBound: false, ready: false,
+  status: function(){
+    if(!this.db || this.state==='off') return {text:'离线模式',cls:'sync-off'};
+    if(this.state==='busy' || this.state==='init') return {text:'同步中',cls:'sync-ing'};
+    return {text:'已同步',cls:'sync-ok'};
+  },
+  props: function(){
+    return {
+      '档案码':{text:state.code},
+      '年级':{text:String(state.grade)},
+      '等级':{number:state.lv},
+      '经验':{number:state.exp},
+      '星星':{number:state.stars},
+      '存档数据':{text:JSON.stringify(state)},
+      '更新时间':{text:state.updatedAt||new Date().toISOString()}
+    };
+  },
+  findRecords: function(code, startCursor, acc, guard){
+    var self=this;
+    acc=acc||[]; guard=guard||0;
+    if(guard>100) return Promise.resolve(acc);
+    return this.db.query({
+      databaseId:DATABASE_ID,
+      filter:{property:{property:'档案码',text:{equals:code}}},
+      pageSize:200,
+      startCursor:startCursor
+    }).then(function(res){
+      var rows=(res && res.results) || [];
+      acc=acc.concat(rows);
+      var next=res && res.nextCursor;
+      if(res && res.hasMore && next && next!==startCursor && rows.length){
+        return self.findRecords(code,next,acc,guard+1);
+      }
+      return acc;
+    }).catch(function(err){
+      console.error('[database] 查询失败:',err);
+      return [];
+    });
+  },
+  pull: function(silent){
+    var self=this;
+    if(!this.db) return Promise.resolve();
+    this.state='busy'; renderSyncChip();
+    return this.findRecords(state.code).then(function(rows){
+      var best=null, key='';
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i];
+        if(r && r['档案码']===state.code){
+          var k=r['更新时间']||'';
+          if(!best || k>key){ best=r; key=k; }
+        }
+      }
+      if(best){
+        state.cloudRecordId=best._id||'';
+        var raw=best['存档数据'];
+        if(typeof raw==='string' && raw){
+          try{
+            var o=JSON.parse(raw);
+            var cloudTime=o.updatedAt||key||'';
+            var localTime=state.updatedAt||'';
+            if(cloudTime>localTime){
+              var d=defaultState();
+              for(var f in d){ if(f in o) state[f]=o[f]; }
+              state.code=best['档案码']; state.view=state.view||'map';
+              state.updatedAt=cloudTime;
+              saveLocal(); refreshAll();
+              if(!silent) toast('已从云端恢复最新进度');
+            }
+          }catch(e){}
+        }
+      }
+      self.state='ok'; self.ready=true; renderSyncChip();
+    }).catch(function(err){
+      console.error('[database] 拉取失败:',err);
+      self.state='off'; renderSyncChip();
+      toast('云端同步失败，进度已暂存本机');
+    });
+  },
+  push: function(){
+    var self=this;
+    if(!this.db) return;
+    clearTimeout(this.pushTimer);
+    this.pushTimer=setTimeout(function(){
+      self.state='busy'; renderSyncChip();
+      var props=self.props();
+      var req;
+      try{
+        req = state.cloudRecordId
+          ? self.db.updateRecord({databaseId:DATABASE_ID,recordId:state.cloudRecordId,properties:props})
+              .catch(function(err){ console.error('[database] 更新失败:',err); throw err; })
+          : self.findRecords(state.code).then(function(rows){
+              var found=null;
+              for(var i=0;i<rows.length;i++){ if(rows[i] && rows[i]['档案码']===state.code){ found=rows[i]; break; } }
+              if(found){
+                state.cloudRecordId=found._id||'';
+                return self.db.updateRecord({databaseId:DATABASE_ID,recordId:state.cloudRecordId,properties:props})
+                  .catch(function(err){ console.error('[database] 更新失败:',err); throw err; });
+              }
+              return self.db.addRecord({databaseId:DATABASE_ID,properties:props}).then(function(res){
+                if(res && (res.id || res._id)) state.cloudRecordId=res.id||res._id;
+              }).catch(function(err){ console.error('[database] 新增失败:',err); throw err; });
+            });
+      }catch(e){ self.state='off'; renderSyncChip(); return; }
+      Promise.resolve(req).then(function(){
+        self.state='ok'; self.ready=true; renderSyncChip();
+      }).catch(function(err){
+        console.error('[database] 保存失败:',err);
+        self.state='off'; renderSyncChip();
+        toast('云端保存失败，进度已暂存本机');
+      });
+    },600);
+  },
+  init: function(){
+    if(!this.db){ this.state='off'; renderSyncChip(); return; }
+    if(!this.onUpdatedBound && typeof this.db.onUpdated==='function'){
+      this.onUpdatedBound=true;
+      var self=this;
+      this.db.onUpdated(function(payload){
+        var ids=(payload && payload.databaseIds)||[];
+        if(ids.indexOf(DATABASE_ID)===-1) return;
+        clearTimeout(self.pullTimer);
+        self.pullTimer=setTimeout(function(){ self.pull(true); },300);
+      });
+    }
+    this.pull(true).then(function(){
+      if(!state.cloudRecordId) Sync.push();
+    });
+  }
+};
+
+var modalYes=null;
+function confirmBox(title,msg,fn){
+  modalYes=fn;
+  setHTML($('modalBox'), '<h3>'+escapeHtml(title)+'</h3><p style="font-size:14px;line-height:1.7;color:#7C7298">'+msg+'</p>'
+    +'<div class="btn-row" style="margin-top:16px;justify-content:flex-end">'
+    +'<button class="btn ghost sm" data-act="modal-no">取消</button>'
+    +'<button class="btn pink sm" data-act="modal-yes">确定</button></div>');
+  $('modal').classList.add('show');
+}
+function closeModal(){ $('modal').classList.remove('show'); modalYes=null; }
+function exportJSON(){
+  try{
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='月光战士存档-'+state.code+'-'+todayStr()+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1500);
+    toast('存档已导出');
+  }catch(e){ toast('导出失败，请换浏览器试试'); }
+}
+function importJSON(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(r.result);
+      if(!o || typeof o!=='object' || !('stars' in o)){ toast('不是本工作台的存档文件'); return; }
+      var d=defaultState(); for(var k in d){ if(!(k in o)) o[k]=d[k]; }
+      state=o; state.cloudRecordId=''; state.updatedAt=new Date().toISOString();
+      ensureDaily(); saveState(); refreshAll();
+      toast('存档已恢复，Lv.'+state.lv);
+    }catch(e){ toast('文件读不出来，换一个备份试试'); }
+  };
+  r.readAsText(file);
+}
+
+function onClick(e){
+  var t=e.target;
+  var el=(t && t.closest)?t.closest('[data-act]'):null;
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+  if(act==='nav'){ goView(el.getAttribute('data-k')); return; }
+  if(act==='modal-no'){ closeModal(); return; }
+  if(act==='modal-yes'){ var f=modalYes; closeModal(); if(f) f(); return; }
+  if(act==='grade'){
+    state.grade=Number(el.getAttribute('data-g'));
+    if(state.grade<3 && state.subject==='英语') state.subject='语文';
+    saveState(); refreshAll(); return;
+  }
+  if(act==='subject'){ state.subject=el.getAttribute('data-s'); saveState(); refreshAll(); return; }
+  if(act==='start'){ startBattle(el.getAttribute('data-g'),el.getAttribute('data-s'),Number(el.getAttribute('data-u'))); return; }
+  if(act==='locked'){ toast('先通过上一关，即可解锁这里哦'); return; }
+  if(act==='answer'){ battleAnswer(Number(el.getAttribute('data-i'))); return; }
+  if(act==='bnext'){ battleNext(); return; }
+  if(act==='speak-q'){
+    var B=state.battle; if(!B) return;
+    var q=unitsOf(B.g,B.s)[B.u].qs[B.order[B.qi]];
+    speak(q[0]+'。'+q[1].join('，')+'。'); return;
+  }
+  if(act==='code-save'){
+    var inp=$('codeIn');
+    var val=inp?inp.value.trim():'';
+    if(!val){ toast('请输入档案码'); return; }
+    if(!/^[A-Za-z0-9_-]{3,24}$/.test(val)){ toast('档案码只支持 3-24 位字母、数字、下划线或短横线'); return; }
+    state.code=val; state.cloudRecordId=''; state.updatedAt=new Date().toISOString();
+    saveState();
+    Sync.pull(false).then(function(){ if(!state.cloudRecordId) Sync.push(); });
+    toast('档案码已切换，正在同步'); return;
+  }
+  if(act==='sync-now'){
+    var status=Sync.status();
+    if(status.text==='离线模式'){ toast('当前离线，已暂存本机，联网后可再同步'); return; }
+    Sync.pull(false); return;
+  }
+  if(act==='export'){ exportJSON(); return; }
+  if(act==='import'){ var fi=$('fileIn'); if(fi) fi.click(); return; }
+  if(act==='cleardemo'){
+    confirmBox('清空示例数据','会清掉预置的等级、星星和通关记录，从 Lv.1 重新开始。确定吗？',function(){
+      var code=state.code;
+      state=defaultState(); state.code=code; state.demo=false;
+      ensureDaily(); saveState(); refreshAll(); toast('示例已清空，开始新的冒险吧');
+    });
+    return;
+  }
+  if(act==='reset'){
+    confirmBox('重置全部数据','所有等级、星星、徽章和通关记录都会消失，且无法恢复。建议先导出备份。确定重置吗？',function(){
+      try{ localStorage.removeItem(LS_KEY); }catch(e){}
+      var code=state.code;
+      state=defaultState(); state.code=code; state.demo=false;
+      ensureDaily(); saveState(); refreshAll(); toast('已重置');
+    });
+    return;
+  }
+}
+
+function init(){
+  state=loadState();
+  state.view='map';
+  document.addEventListener('click',onClick);
+  document.addEventListener('change',function(e){
+    if(e.target && e.target.id==='fileIn' && e.target.files && e.target.files[0]){
+      importJSON(e.target.files[0]); e.target.value='';
+    }
+  });
+  $('modal').addEventListener('click',function(e){ if(e.target===$('modal')) closeModal(); });
+  refreshAll();
+  Sync.init();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+</script>
+</body>
+</html>
