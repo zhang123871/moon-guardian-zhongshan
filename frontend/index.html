@@ -698,13 +698,56 @@ function toast(msg){
   toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
 }
 var speakWarn=false;
+var ttsVoices=[];
+function ttsLoadVoices(){
+  try{ ttsVoices=window.speechSynthesis.getVoices()||[]; }catch(e){ ttsVoices=[]; }
+}
+if('speechSynthesis' in window){
+  ttsLoadVoices();
+  try{ window.speechSynthesis.onvoiceschanged=ttsLoadVoices; }catch(e){}
+}
+function ttsPickVoice(prefix){
+  var lower=String(prefix).toLowerCase();
+  for(var p=0;p<ttsVoices.length;p++){ if((ttsVoices[p].lang||'').toLowerCase().indexOf(lower)===0) return ttsVoices[p]; }
+  return null;
+}
+function ttsVoiceFor(cjk){
+  if(cjk) return ttsPickVoice('zh-cn')||ttsPickVoice('zh');
+  return ttsPickVoice('en-us')||ttsPickVoice('en');
+}
+/* 把文本按 中文 / 英文 连续片段切分，分别用对应语言的语音朗读 */
+var CJK_RE=/[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\u2018\u2019\u201c\u201d\u2013\u2014\u2026]/;
+function ttsSplitRuns(text){
+  var s=String(text), runs=[], cur='', curCJK=null;
+  function flush(){
+    var t=cur.replace(/^\s+|\s+$/g,'');
+    /* 纯标点片段不单独朗读，避免碎片化语音 */
+    if(t && /[\u4e00-\u9fa5a-zA-Z0-9üÜ]/.test(t)) runs.push({t:t,cjk:curCJK});
+    cur='';
+  }
+  for(var i=0;i<s.length;i++){
+    var cjk=CJK_RE.test(s[i]);
+    if(curCJK===null) curCJK=cjk;
+    if(cjk!==curCJK){ flush(); curCJK=cjk; }
+    cur+=s[i];
+  }
+  flush();
+  return runs;
+}
 function speak(text,lang){
   try{
     if(!('speechSynthesis' in window)){ if(!speakWarn){ speakWarn=true; toast('当前浏览器不支持朗读'); } return; }
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang=lang||'en-US'; u.rate=.85;
-    window.speechSynthesis.speak(u);
+    var syn=window.speechSynthesis;
+    syn.cancel();
+    var runs=ttsSplitRuns(text);
+    if(!runs.length) return;
+    for(var i=0;i<runs.length;i++){
+      var r=runs[i];
+      var u=new SpeechSynthesisUtterance(r.t);
+      if(r.cjk){ u.lang='zh-CN'; var vc=ttsVoiceFor(true); if(vc) u.voice=vc; u.rate=.9; }
+      else{ u.lang=lang&&String(lang).indexOf('en')===0?lang:'en-US'; var ve=ttsVoiceFor(false); if(ve) u.voice=ve; u.rate=.85; }
+      syn.speak(u);
+    }
   }catch(e){}
 }
 function addExp(n){
@@ -941,7 +984,7 @@ function renderBattle(){
       +'<span class="q-tag">'+B.g+'年级 · '+B.s+' · 第 '+(B.qi+1)+'/'+B.order.length+' 题</span>'
       +'<div class="q-title">'+escapeHtml(q[0])+'</div>'
       +'<div class="opts">'+opts+'</div>'
-      +(B.s==='英语'?'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="speak-q">朗读题目</button></div>':'')
+      +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="speak-q">朗读题目</button></div>'
       +explain+'</div>';
   }
   var arena='<div class="battle-arena'+(B.picked===q[2]?' transforming':'')+'">'
@@ -1207,7 +1250,7 @@ function onClick(e){
   if(act==='speak-q'){
     var B=state.battle; if(!B) return;
     var q=unitsOf(B.g,B.s)[B.u].qs[B.order[B.qi]];
-    speak(q[0]+' ... '+q[1].join(' , '),'en-US'); return;
+    speak(q[0]+'。'+q[1].join('，')+'。'); return;
   }
   if(act==='code-save'){
     var inp=$('codeIn');
