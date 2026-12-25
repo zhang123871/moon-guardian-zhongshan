@@ -1,5 +1,3 @@
-desktop/dist/
-desktop/build/
-desktop/app_index.html
-*.spec
-data-chunks/*.js
+dist/
+build/
+app_index.html
