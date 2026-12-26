@@ -1622,7 +1622,15 @@ function bumpTask(id,n){
 }
 function goView(k){
   state.view=k;
-  renderNav(); renderStars(); applyView();
+  renderNav(); renderStars();
+  /* 切换视图时重新渲染目标视图，避免显示上一次的旧内容 */
+  if(k==='map') renderMap();
+  else if(k==='battle') renderBattle();
+  else if(k==='read') renderRead();
+  else if(k==='wrong') renderWrong();
+  else if(k==='grow') renderGrow();
+  else if(k==='sync') renderSync();
+  applyView();
   window.scrollTo(0,0);
 }
 function refreshAll(){
