@@ -333,6 +333,12 @@ img{max-width:100%;height:auto}
 .ar-ds{font-size:13px;color:#D8CFEF;line-height:1.6}
 .ar-best{font-size:13px;font-weight:800;color:#9FF3B0;margin-top:2px}
 .ar-fee{color:#B9A8E8;font-size:13px;text-align:center;line-height:1.8;margin-top:14px}
+/* 解锁大挑战 */
+.unlk-bar{width:min(96vw,680px);height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 0 14px}
+.unlk-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC93C,#FF9A2E);transition:width .3s}
+.unlk-q{font-size:20px;font-weight:900;line-height:1.6;margin-bottom:12px}
+.unlk-exp{font-size:14px;line-height:1.8;background:var(--mint-l);border:2px solid var(--mint);border-radius:14px;padding:10px 14px;margin-top:12px;color:#16794B}
+.unlk-end{font-size:20px;font-weight:900;line-height:1.8}
 @media(max-width:640px){
   .ar-sel{padding:18px 14px 14px}
   .ar-sel .card-h h3{font-size:19px}
@@ -1172,7 +1178,7 @@ function defaultState(){
     v:1, demo:false, code:makeCode(), grade:1, subject:'语文', view:'map',
     lv:1, exp:0, stars:0, hearts:0, cleared:{}, right:0, wrong:0, maxCombo:0, badges:{},
     wrongBook:[], wrongKilled:0, gameOffered:false, gameBest:0, chapDone:{},
-    arcadeBest:{}, arDur:15,
+    arcadeBest:{}, arDur:15, freePlay:false,
     readQuiz:null, readCards:null, ttsRate:0.9,
     daily:{date:'',tasks:[]}, lastDay:'', streak:0, battle:null,
     cloudRecordId:'', updatedAt:''
@@ -1657,7 +1663,12 @@ var AR_NAMES={a:'🌙 月光保卫战',b:'🔨 怪兽快打',c:'🌟 星星接�
 var AR=null;   /* 当前对局运行时 */
 function arOpen(){
   try{ $('arcade').classList.remove('show'); }catch(e){}
-  if(state.hearts<HEART_GOAL){ toast('爱心还不够 '+HEART_GOAL+' 颗，快去答题赢爱心吧！'); return; }
+  if(state.hearts<HEART_GOAL && !state.freePlay){
+    confirmBox('💖 爱心还差一点点！',
+      '进游乐园需要 '+HEART_GOAL+' 颗爱心（现在有 '+state.hearts+' 颗）。<br><br>两条路任你选：<br>💪 <b style="color:#E8547A">去答题赢爱心</b>——答对一题 +1💖<br>🌟 <b style="color:#5B78E8">接受「解锁大挑战」</b>——本年级语文 5 题 + 数学 5 题，<b>10 题全对</b>就能免费玩一局！',
+      function(){ startUnlock(); });
+    return;
+  }
   var durs='';
   for(var i=0;i<3;i++){
     var d=[15,30,45][i];
@@ -1680,18 +1691,106 @@ function arOpen(){
       +'<span class="ar-best">'+(best?'🏆 最高 '+best+' 分':'首次挑战')+'</span>'
       +'</button>';
   }
-  setHTML($('modalBox'),'<div class="ar-sel"><div class="card-h"><h3>🎡 月光游乐园</h3>'
+  setHTML($('modalBox'),'<div class="ar-sel"><div class="card-h"><h3>🎡 月光游乐园'+(state.freePlay?' <span style="font-size:13px;color:#9FF3B0">· 🌟 已解锁免费一局</span>':'')+'</h3>'
     +'<button class="btn ghost sm" data-act="modal-no">关闭</button></div>'
     +'<div class="ar-durs"><span class="ar-dur-lb">⏰ 本局时长：</span>'+durs+'</div>'
     +'<div class="ar-grid">'+cards+'</div>'
-    +'<div class="ar-fee">本局消耗 '+HEART_GOAL+'💖 · 玩多久自己选，中途还能点「⏸ 休息」暂停<br>结算奖励：每 30 分 +1★ · 每 2 分 +1 EXP · 坚持到终点 +3💖</div></div>');
+    +'<div class="ar-fee">'+(state.freePlay?'🌟 本局免费（解锁大挑战奖励） · ':'本局消耗 '+HEART_GOAL+'💖 · ')+'玩多久自己选，中途还能点「⏸ 休息」暂停<br>结算奖励：每 30 分 +1★ · 每 2 分 +1 EXP · 坚持到终点 +3💖</div></div>');
   $('modal').classList.add('show','wide');
 }
+/* ===== 解锁大挑战：爱心不够时，语文5题+数学5题全对可免费玩一局 ===== */
+var UQ=null;
+function startUnlock(){
+  var g=String(state.grade), list=[];
+  var subs=['语文','数学'];
+  for(var si=0;si<subs.length;si++){
+    var us=unitsOf(g,subs[si]);
+    if(!us.length) continue;
+    var pool=[];
+    for(var u=0;u<us.length;u++){
+      for(var qi=0;qi<us[u].qs.length;qi++) pool.push({s:subs[si],u:u,qi:qi,q:us[u].qs[qi]});
+    }
+    pool=shuffle(pool).slice(0,5);
+    for(var p=0;p<pool.length;p++) list.push(pool[p]);
+  }
+  if(list.length<10){ toast('本年级题库暂不足 10 题，去答题赢💖吧！'); return; }
+  UQ={list:list,idx:0,picked:-1,allRight:true};
+  closeModal();
+  $('arcade').classList.add('show');
+  renderUnlock();
+}
+function renderUnlock(){
+  var st=$('arStage'); if(!st||!UQ) return;
+  var it=UQ.list[UQ.idx];
+  var opts='';
+  for(var i=0;i<it.q[1].length;i++){
+    var cls='opt';
+    if(UQ.picked===i) cls+=' '+(i===it.q[2]?'right':'wrong');
+    else if(UQ.picked>=0&&i===it.q[2]) cls+=' right';
+    opts+='<button class="'+cls+'" data-act="unl-ans" data-i="'+i+'"><span style="font-weight:900;margin-right:8px;opacity:.6">'+['A','B','C','D'][i]+'</span>'+escapeHtml(it.q[1][i])+'</button>';
+  }
+  var body;
+  if(UQ.picked<0){
+    body='<div class="unlk-q">'+escapeHtml(it.q[0])+'</div><div class="opts">'+opts+'</div>'
+      +'<div class="btn-row" style="margin-top:14px"><button class="btn ghost sm" data-act="unl-speak">🔊 朗读题目</button></div>';
+  }else{
+    var okAns=(UQ.picked===it.q[2]);
+    body='<div class="unlk-q">'+escapeHtml(it.q[0])+'</div><div class="opts">'+opts+'</div>'
+      +'<div class="unlk-exp" style="'+(okAns?'':'border-color:#FFB3C8;background:#FFF0F5')+'"><b>'+(okAns?'✓ 答对啦！':'✗ 答错了')+'</b> '+escapeHtml(it.q[3])+'</div>'
+      +'<div class="btn-row" style="margin-top:14px"><button class="btn pink" data-act="unl-next">'+(UQ.idx+1>=UQ.list.length?'查看结果':'下一题')+'</button></div>';
+  }
+  setHTML(st,'<div class="ar-top">'
+    +'<span class="ar-gname">🌟 解锁大挑战</span>'
+    +'<span class="ar-sc">第 '+(UQ.idx+1)+' / '+UQ.list.length+' 题 · '+it.s+'</span>'
+    +'<span class="sp"></span>'
+    +'<button class="ar-btn" data-act="unl-close">✖ 放弃</button></div>'
+    +'<div class="unlk-bar"><span style="width:'+Math.round(UQ.idx/UQ.list.length*100)+'%"></span></div>'
+    +'<div class="card" style="width:min(96vw,680px)">'+body+'</div>'
+    +'<div class="ar-tip">10 题全部答对 → 免费玩一局游乐园 · 答错一题就要重新挑战哦</div>');
+}
+function unlockAnswer(i){
+  if(!UQ||UQ.picked>=0) return;
+  var it=UQ.list[UQ.idx], ok=(i===it.q[2]);
+  UQ.picked=i;
+  if(ok){ praise(); state.right++; addExp(5); state.stars+=1; addHearts(1); bumpTask('answer',1); }
+  else{ UQ.allRight=false; cheer(); state.wrong++; }
+  checkBadges(); saveState();
+  renderUnlock(); renderStars(); renderHearts();
+}
+function unlockNext(){
+  if(!UQ||UQ.picked<0) return;
+  UQ.idx++; UQ.picked=-1;
+  if(UQ.idx>=UQ.list.length){ unlockFinish(); return; }
+  renderUnlock();
+}
+function unlockFinish(){
+  var win=UQ.allRight;
+  if(win){
+    state.freePlay=true; state.stars+=5; addExp(10);
+    toast('🌟 挑战成功！免费游乐园一局已解锁 +5★');
+    speak('挑战成功！免费游乐园一局已经解锁，快去选一个游戏吧！');
+    saveState(); UQ=null;
+    arCloseAll();
+    arOpen();
+  }else{
+    var msg='<div class="unlk-end">💪 差一点点就成功了！<br><span class="hint">10 题要全部答对才能解锁，再来一次吧～</span></div>'
+      +'<div class="btn-row" style="justify-content:center;margin-top:16px">'
+      +'<button class="btn pink" data-act="unl-retry">🔄 再挑战一次</button>'
+      +'<button class="btn ghost" data-act="unl-close">先回去答题</button></div>';
+    cheer();
+    UQ=null;
+    setHTML($('arStage'),'<div class="ar-top"><span class="ar-gname">🌟 解锁大挑战</span><span class="sp"></span></div>'
+      +'<div class="card" style="width:min(96vw,560px);text-align:center;padding:26px">'+msg+'</div>');
+  }
+}
 function arPick(gid){
-  if(state.hearts<HEART_GOAL){ toast('爱心不够啦，答对课本题赢💖再来玩！'); return; }
+  var free=!!state.freePlay;
+  if(state.hearts<HEART_GOAL && !free){ toast('爱心不够啦，答题赢💖或试试「解锁大挑战」！'); return; }
   var d=Number(state.arDur)||15;
-  confirmBox(AR_NAMES[gid],'消耗 '+HEART_GOAL+'💖，畅玩一整局 '+d+' 分钟（中途可随时点「⏸ 休息」）。<br>得分结算换奖励，坚持到终点额外 +3💖！',function(){
-    state.hearts-=HEART_GOAL; renderHearts(); saveState();
+  var fee=free?'🌟 本局用「解锁大挑战」的胜利免费进入！':'消耗 '+HEART_GOAL+'💖，';
+  confirmBox(AR_NAMES[gid],fee+'畅玩一整局 '+d+' 分钟（中途可随时点「⏸ 休息」）。<br>得分结算换奖励，坚持到终点额外 +3💖！',function(){
+    if(free) state.freePlay=false; else state.hearts-=HEART_GOAL;
+    renderHearts(); saveState();
     arLaunch(gid,d);
   });
 }
@@ -2754,6 +2853,14 @@ function onClick(e){
   if(act==='ar-again'){ var ag=AR?AR.id:null; arCloseAll(); if(ag) arPick(ag); return; }
   if(act==='ar-menu'){ arCloseAll(); arOpen(); return; }
   if(act==='ar-close'){ arCloseAll(); refreshAll(); return; }
+  if(act==='unl-ans'){ unlockAnswer(Number(el.getAttribute('data-i'))); return; }
+  if(act==='unl-next'){ unlockNext(); return; }
+  if(act==='unl-retry'){ startUnlock(); return; }
+  if(act==='unl-close'){ UQ=null; arCloseAll(); refreshAll(); return; }
+  if(act==='unl-speak'){
+    if(UQ){ var uit=UQ.list[UQ.idx]; speak(uit.q[0]+'。'+uit.q[1].join('，')+'。', null, uit.s); }
+    return;
+  }
   if(act==='mg-flip'){ mgFlip(Number(el.getAttribute('data-i')),el); return; }
   if(act==='mg-quit'){ clearInterval(MG.timer); MG.over=true; closeModal(); return; }
   if(act==='bnext'){ battleNext(); return; }
