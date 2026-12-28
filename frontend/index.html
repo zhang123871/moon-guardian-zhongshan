@@ -288,6 +288,81 @@ img{max-width:100%;height:auto}
   .rd-cards{grid-template-columns:1fr}
   .toast{bottom:86px}
 }
+/* ===== 游乐园（全屏大界面）===== */
+.arcade{position:fixed;inset:0;z-index:80;display:none;background:linear-gradient(165deg,#221A46 0%,#3A2C6E 55%,#4A3478 100%);overflow:auto;-webkit-overflow-scrolling:touch}
+.arcade.show{display:flex;flex-direction:column}
+.ar-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:rgba(0,0,0,.28);position:sticky;top:0;z-index:5;width:100%;box-sizing:border-box}
+.ar-gname{color:#FFD76E;font-weight:900;font-size:20px}
+.ar-t{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font-weight:900;font-size:19px;padding:7px 16px;min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+.ar-t.hot{border-color:#FF5A7A;color:#FF9BB0;animation:arPulse 1s infinite}
+@keyframes arPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.ar-sc{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font-weight:800;font-size:15px;padding:7px 14px}
+.ar-sc b{color:#FFD76E;font-size:19px;margin-left:4px}
+.ar-top .sp{flex:1}
+.ar-btn{font-size:15px;font-weight:800;padding:9px 18px;border:none;border-radius:99px;background:linear-gradient(135deg,#FF8FB0,#E8547A);color:#fff;cursor:pointer}
+.ar-btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+.ar-stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px;width:100%;position:relative}
+.ar-tip{color:#CFC4F0;font-size:14px;text-align:center;line-height:1.9;margin-top:12px;max-width:820px}
+/* 选择界面 */
+.ar-sel{width:min(96vw,780px);max-height:86vh;overflow:auto}
+.ar-durs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.ar-dur-lb{color:#E7E1FA;font-weight:800;font-size:15px}
+.ar-dur{font-size:16px;font-weight:900;padding:10px 22px;border:2px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.1);color:#E7E1FA;cursor:pointer}
+.ar-dur.on{background:linear-gradient(135deg,#FFC93C,#FF9A2E);color:#4A2C00;border-color:#FFD76E;box-shadow:0 4px 14px rgba(255,180,60,.35)}
+.ar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ar-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px 16px;border-radius:22px;border:3px solid rgba(255,255,255,.22);cursor:pointer;color:#fff;transition:.15s;background:rgba(255,255,255,.08)}
+.ar-card:hover{transform:translateY(-4px);border-color:#FFD76E}
+.ar-card:active{transform:scale(.97)}
+.ar-card.ga{background:linear-gradient(160deg,rgba(62,155,95,.5),rgba(30,92,54,.55))}
+.ar-card.gb{background:linear-gradient(160deg,rgba(232,84,122,.42),rgba(120,40,80,.55))}
+.ar-card.gc{background:linear-gradient(160deg,rgba(75,120,232,.42),rgba(40,60,140,.55))}
+.ar-card.gd{background:linear-gradient(160deg,rgba(181,75,232,.42),rgba(90,40,140,.55))}
+.ar-face{font-size:52px;line-height:1.2;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.ar-nm{font-size:19px;font-weight:900;color:#FFD76E}
+.ar-tag{font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;color:#E7E1FA}
+.ar-ds{font-size:13px;color:#D8CFEF;line-height:1.6}
+.ar-best{font-size:13px;font-weight:800;color:#9FF3B0;margin-top:2px}
+.ar-fee{color:#B9A8E8;font-size:13px;text-align:center;line-height:1.8;margin-top:14px}
+/* 游戏 A 塔防 */
+.ar-fieldA{background:linear-gradient(180deg,#3E9B5F,#2C7A48);border:4px solid #1E5C36;border-radius:20px;padding:10px;width:min(96vw,900px)}
+.ar-lane{display:flex;gap:6px}
+.ar-cell{flex:1;height:min(11.5vw,96px);background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:min(7vw,44px);position:relative;cursor:pointer;transition:.12s}
+.ar-cell:hover{background:rgba(255,255,255,.24)}
+.ar-cell.home{background:#6FBF8E;border-style:solid;cursor:default;font-size:min(6vw,36px)}
+.ar-hh{position:absolute;top:4px;font-size:14px;letter-spacing:-2px}
+.ar-cell.pop{animation:popA .25s}
+.ar-cell.flash{animation:flashK .5s}
+.ar-cell.shoot{animation:shootP .35s}
+/* 游戏 B 打地鼠 */
+.ar-gridB{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(94vw,600px)}
+.ar-hole{background:#241B3E;border-radius:50% 50% 40% 40%/60% 60% 35% 35%;height:min(26vw,140px);display:flex;align-items:center;justify-content:center;font-size:min(11vw,62px);cursor:pointer;border:3px solid #171029;position:relative;overflow:hidden}
+.ar-hole::after{content:'';position:absolute;bottom:8px;left:15%;width:70%;height:12px;background:rgba(0,0,0,.35);border-radius:50%}
+.ar-hole.up{animation:upA .18s}
+.ar-hole.hit{animation:hitA .25s}
+/* 游戏 C 接东西 */
+.ar-fieldC{position:relative;width:min(96vw,760px);height:min(64vh,560px);background:linear-gradient(180deg,#16204A,#221A44);border:4px solid #3D3468;border-radius:22px;overflow:hidden;touch-action:none}
+.ar-item{position:absolute;font-size:38px;transition:none;will-change:transform}
+.ar-basket{position:absolute;bottom:6px;font-size:52px;transition:left .06s linear}
+.ar-ctrl{display:flex;gap:14px;margin-top:14px;width:min(94vw,760px)}
+.ar-ctrl button{flex:1;font-size:26px;font-weight:900;padding:16px;border:none;border-radius:18px;background:linear-gradient(135deg,#7B6CF0,#5A4BC8);color:#fff;cursor:pointer}
+.ar-ctrl button:active{transform:scale(.96)}
+.ar-fieldC.flashRed{animation:fr .4s}
+/* 游戏 D 弹珠 */
+.ar-cv{border:4px solid #3D3468;border-radius:18px;background:#171233;touch-action:none;width:min(96vw,860px);display:block}
+.ar-ctrl.pink button{background:linear-gradient(135deg,#F08BC0,#C85AE8)}
+/* 暂停层 */
+.ar-pause{position:absolute;inset:0;background:rgba(20,12,40,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;gap:14px}
+.ar-pause h2{color:#FFD76E;font-size:30px}
+.ar-pause .ar-btn{font-size:19px;padding:14px 40px}
+/* 结算 */
+.ar-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px 20px;width:100%;max-width:640px;margin:auto}
+.ar-big{font-size:74px;line-height:1.2;animation:popA .3s}
+.ar-end h2{color:#FFD76E;font-size:24px}
+.ar-score{font-size:44px;font-weight:900;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:20px;padding:10px 44px}
+.ar-reward{font-size:17px;font-weight:800;color:#9FF3B0;line-height:1.9}
+.ar-newrec{color:#FFD76E;font-weight:900}
+.ar-float{position:fixed;font-size:22px;font-weight:900;pointer-events:none;z-index:90;animation:floatA .8s forwards}
+.ar-combo{position:fixed;top:16%;left:50%;transform:translateX(-50%);color:#FFD76E;font-size:28px;font-weight:900;pointer-events:none;z-index:90;animation:floatA .8s forwards}
 .quiz-state{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .quiz-state .q-tag{margin-right:auto}
 .rd-finish{text-align:center;padding:20px 0}
@@ -337,6 +412,7 @@ img{max-width:100%;height:auto}
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="arcade" id="arcade"><div class="ar-stage" id="arStage"></div></div>
 
 <script>
 /* ============================================================
@@ -1056,6 +1132,7 @@ function defaultState(){
     v:1, demo:false, code:makeCode(), grade:1, subject:'语文', view:'map',
     lv:1, exp:0, stars:0, hearts:0, cleared:{}, right:0, wrong:0, maxCombo:0, badges:{},
     wrongBook:[], wrongKilled:0, gameOffered:false, gameBest:0, chapDone:{},
+    arcadeBest:{}, arDur:15,
     readQuiz:null, readCards:null, ttsRate:0.9,
     daily:{date:'',tasks:[]}, lastDay:'', streak:0, battle:null,
     cloudRecordId:'', updatedAt:''
@@ -1180,7 +1257,7 @@ function addHearts(n){
   if(state.hearts<HEART_GOAL) state.gameOffered=false;
   if(before<HEART_GOAL && state.hearts>=HEART_GOAL && !state.gameOffered){
     state.gameOffered=true;
-    confirmBox('游乐园开门啦！','💖 攒够 '+HEART_GOAL+' 颗爱心，可以免费玩一局「月光记忆翻牌」小游戏（限时 '+MG_TIME+' 秒）！<br>现在就去玩吗？',function(){ openMemoryGame(); });
+    confirmBox('游乐园开门啦！','💖 攒够 '+HEART_GOAL+' 颗爱心，可以进游乐园畅玩一局：月光保卫战、怪兽快打、星星接接乐、弹珠打怪兽 4 个大游戏任选，时长 15/30/45 分钟自选！现在就去玩吗？',function(){ arOpen(); });
   }
 }
 
@@ -1492,6 +1569,457 @@ function mgEnd(win){
     +'<div class="btn-row" style="justify-content:center">'
     +(state.hearts>=HEART_GOAL?'<button class="btn pink" data-act="open-game">再来一局（-10💖）</button>':'')
     +'<button class="btn ghost" data-act="modal-no">回去答题</button></div></div>');
+}
+/* ===== 游乐园 · 4 大游戏（全屏大界面 + 可选时长 15/30/45 分钟）===== */
+var AR_NAMES={a:'🌙 月光保卫战',b:'🔨 怪兽快打',c:'🌟 星星接接乐',d:'🔮 弹珠打怪兽'};
+var AR=null;   /* 当前对局运行时 */
+function arOpen(){
+  try{ $('arcade').classList.remove('show'); }catch(e){}
+  if(state.hearts<HEART_GOAL){ toast('爱心还不够 '+HEART_GOAL+' 颗，快去答题赢爱心吧！'); return; }
+  var durs='';
+  for(var i=0;i<3;i++){
+    var d=[15,30,45][i];
+    durs+='<button class="ar-dur'+((Number(state.arDur)||15)===d?' on':'')+'" data-act="ar-dur" data-d="'+d+'">'+d+' 分钟</button>';
+  }
+  var games=[
+    {id:'a',face:'🧚',name:'月光保卫战',desc:'植物大战僵尸式塔防：种下月光卫士，守住月亮小屋！',tag:'策略塔防',cls:'ga'},
+    {id:'b',face:'🔨',name:'怪兽快打',desc:'打地鼠式：怪兽冒头就敲！连击越高分越多，炸弹别碰！',tag:'手速反应',cls:'gb'},
+    {id:'c',face:'🌟',name:'星星接接乐',desc:'左右移动月亮篮，接住星星和宝物，躲开炸弹！',tag:'手眼协调',cls:'gc'},
+    {id:'d',face:'🔮',name:'弹珠打怪兽',desc:'经典打砖块：月光弹珠撞碎整面怪兽墙，一关关闯！',tag:'经典街机',cls:'gd'}
+  ];
+  var cards='';
+  for(var g=0;g<games.length;g++){
+    var it=games[g], best=(state.arcadeBest&&state.arcadeBest[it.id])||0;
+    cards+='<button class="ar-card '+it.cls+'" data-act="ar-pick" data-g="'+it.id+'">'
+      +'<span class="ar-face">'+it.face+'</span>'
+      +'<span class="ar-nm">'+it.name+'</span>'
+      +'<span class="ar-tag">'+it.tag+'</span>'
+      +'<span class="ar-ds">'+it.desc+'</span>'
+      +'<span class="ar-best">'+(best?'🏆 最高 '+best+' 分':'首次挑战')+'</span>'
+      +'</button>';
+  }
+  setHTML($('modalBox'),'<div class="ar-sel"><div class="card-h"><h3>🎡 月光游乐园</h3>'
+    +'<button class="btn ghost sm" data-act="modal-no">关闭</button></div>'
+    +'<div class="ar-durs"><span class="ar-dur-lb">⏰ 本局时长：</span>'+durs+'</div>'
+    +'<div class="ar-grid">'+cards+'</div>'
+    +'<div class="ar-fee">本局消耗 '+HEART_GOAL+'💖 · 玩多久自己选，中途还能点「⏸ 休息」暂停<br>结算奖励：每 30 分 +1★ · 每 2 分 +1 EXP · 坚持到终点 +3💖</div></div>');
+  $('modal').classList.add('show');
+}
+function arPick(gid){
+  if(state.hearts<HEART_GOAL){ toast('爱心不够啦，答对课本题赢💖再来玩！'); return; }
+  var d=Number(state.arDur)||15;
+  confirmBox(AR_NAMES[gid],'消耗 '+HEART_GOAL+'💖，畅玩一整局 '+d+' 分钟（中途可随时点「⏸ 休息」）。<br>得分结算换奖励，坚持到终点额外 +3💖！',function(){
+    state.hearts-=HEART_GOAL; renderHearts(); saveState();
+    arLaunch(gid,d);
+  });
+}
+function arLaunch(gid,durMin){
+  closeModal();
+  $('arcade').classList.add('show');
+  var G={id:gid,dur:durMin*60,left:durMin*60,score:0,paused:false,over:false,
+    grade:Number(state.grade)||1,timers:[],raf:null,keyFn:null,wave:0,slow:1};
+  if(G.grade<=2) G.slow=0.85; else if(G.grade>=5) G.slow=1.12;
+  AR=G;
+  setHTML($('arStage'),'<div class="ar-top">'
+    +'<span class="ar-gname">'+AR_NAMES[gid]+'</span>'
+    +'<span class="ar-t" id="arTime">'+durMin+':00</span>'
+    +'<span class="ar-sc">⭐ 得分<b id="arScore">0</b></span>'
+    +'<span class="sp"></span>'
+    +'<button class="ar-btn" data-act="ar-pause">⏸ 休息</button></div>'
+    +'<div id="arGame"></div>');
+  var stage=$('arGame');
+  stage.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;padding:14px 12px 26px;width:100%;position:relative';
+  ({a:arGameA,b:arGameB,c:arGameC,d:arGameD})[gid](G,stage);
+  G.timers.push(setInterval(function(){ if(!G.paused&&!G.over){ G.left--; arDrawTime(G); if(G.left<=0) arSettle(G,true,'坚持到终点'); } },1000));
+}
+function arDrawTime(G){
+  var el=$('arTime'); if(!el) return;
+  var m=Math.floor(Math.max(0,G.left)/60), s=Math.max(0,G.left)%60;
+  el.textContent=m+':'+(s<10?'0':'')+s;
+  if(G.left<=60) el.classList.add('hot');
+}
+function arAddScore(G,n){
+  G.score+=n;
+  var el=$('arScore'); if(el) el.textContent=G.score;
+}
+function arBeep(f,d,type){
+  try{
+    var ac=window._arc||(window._arc=new (window.AudioContext||window.webkitAudioContext)());
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.value=f; o.type=type||'sine'; g.gain.value=.07;
+    o.connect(g); g.connect(ac.destination); o.start();
+    setTimeout(function(){o.stop();},d||100);
+  }catch(e){}
+}
+function arFloat(x,y,txt,color){
+  var f=document.createElement('div'); f.className='ar-float'; f.textContent=txt; f.style.color=color||'#fff';
+  f.style.left=x+'px'; f.style.top=y+'px';
+  document.body.appendChild(f); setTimeout(function(){f.remove();},800);
+}
+function arComboTxt(txt){
+  var c=document.createElement('div'); c.className='ar-combo'; c.textContent=txt;
+  document.body.appendChild(c); setTimeout(function(){c.remove();},800);
+}
+function arPause(){
+  if(!AR||AR.over) return;
+  AR.paused=true;
+  var st=$('arGame'); if(!st) return;
+  var p=document.createElement('div'); p.className='ar-pause'; p.id='arPauseOv';
+  p.innerHTML='<h2>⏸ 休息一下</h2>'
+    +'<button class="ar-btn" data-act="ar-resume">▶ 继续游戏</button>'
+    +'<button class="ar-btn ghost" data-act="ar-quit">🏁 结束本局（按当前得分结算）</button>';
+  st.appendChild(p);
+}
+function arResume(){
+  if(!AR) return;
+  AR.paused=false;
+  var p=$('arPauseOv'); if(p) p.remove();
+}
+function arSettle(G,win,label){
+  if(G.over) return;
+  G.over=true; G.paused=false;
+  for(var i=0;i<G.timers.length;i++) clearInterval(G.timers[i]);
+  if(G.raf) cancelAnimationFrame(G.raf);
+  if(G.keyFn){ try{ document.removeEventListener('keydown',G.keyFn); }catch(e){} }
+  var sc=G.score;
+  var stars=Math.max(1,Math.min(20,Math.floor(sc/30)));
+  var exp=Math.floor(sc/2);
+  var hb=win?3:1;
+  state.stars+=stars; addExp(exp); state.hearts+=hb;
+  state.arcadeBest=state.arcadeBest||{};
+  var isRec=sc>(state.arcadeBest[G.id]||0);
+  if(isRec) state.arcadeBest[G.id]=sc;
+  state.gameOffered=false;
+  checkBadges(); saveState(); renderStars(); renderHearts();
+  setHTML($('arStage'),'<div class="ar-end">'
+    +'<div class="ar-big">'+(win?'🏆':'🌟')+'</div>'
+    +'<h2>'+AR_NAMES[G.id]+' · '+(label||'本局结束')+'</h2>'
+    +'<div class="ar-score">'+sc+' 分</div>'
+    +'<div class="ar-reward">奖励：+'+stars+'★　+'+exp+' EXP　+'+hb+'💖'
+    +(isRec?'　<span class="ar-newrec">🎊 新纪录！</span>':'')+'</div>'
+    +'<p class="hint" style="color:#CFC4F0;line-height:1.9">答对课本题赢爱心，就能再来一局哦～</p>'
+    +'<div class="btn-row" style="justify-content:center;flex-wrap:wrap">'
+    +(state.hearts>=HEART_GOAL?'<button class="btn pink" data-act="ar-again">再来一局（-'+HEART_GOAL+'💖）</button>':'')
+    +'<button class="btn gold" data-act="ar-menu">🎡 换个游戏</button>'
+    +'<button class="btn ghost" data-act="ar-close">回去学习</button></div></div>');
+}
+function arCloseAll(){
+  AR=null;
+  $('arcade').classList.remove('show');
+}
+
+/* —— 游戏 A：月光保卫战（塔防）—— */
+function arGameA(G,stage){
+  var N=9, energy=30, hp=5, monsters=[], defenders=[], cells=[];
+  stage.insertAdjacentHTML('beforeend','<div class="ar-fieldA"><div class="ar-lane" id="arLaneA"></div></div>'
+    +'<div class="ar-tip">☀️能量 <b id="arEnergy">30</b>　🏠月亮屋 <b id="arHomeHp">❤️❤️❤️❤️❤️</b><br>👉 点格子花 20 ☀️ 种下月光卫士 🧚（自动发射星光）· 👹小怪 👻快怪 🐲大怪 · 怪兽走到最左边就咬一口月亮屋！</div>');
+  var lane=$('arLaneA');
+  function build(){
+    lane.innerHTML=''; cells=[];
+    for(var i=0;i<N;i++){
+      var d=document.createElement('div');
+      if(i===0){ d.className='ar-cell home'; d.textContent='🌙';
+        var h=document.createElement('span'); h.className='ar-hh'; d.appendChild(h); }
+      else d.className='ar-cell';
+      (function(idx){ d.addEventListener('click',function(){ place(idx); }); })(i);
+      lane.appendChild(d); cells.push(d);
+    }
+  }
+  function render(){
+    for(var i=0;i<N;i++){
+      if(i===0){ cells[0].firstChild.textContent='❤️'.repeat(Math.max(0,hp)); continue; }
+      var s='';
+      for(var m=0;m<monsters.length;m++) if(monsters[m].pos===i&&monsters[m].hp>0) s+=monsters[m].face;
+      for(var d2=0;d2<defenders.length;d2++) if(defenders[d2].pos===i) s+='🧚';
+      cells[i].textContent=s||'';
+    }
+    var e=$('arEnergy'); if(e) e.textContent=energy;
+    var hh=$('arHomeHp'); if(hh) hh.textContent='❤️'.repeat(Math.max(0,hp))||'💔';
+  }
+  function spawn(){
+    if(G.over) return;
+    setTimeout(spawn,Math.max(430,(650+Math.random()*500-((G.dur-G.left)/G.dur)*320)*G.slow));
+    if(G.paused) return;
+    var p=(G.dur-G.left)/G.dur, r=Math.random(), boss=r<0.10+0.12*p;
+    monsters.push({pos:N-1,face:boss?'🐲':(r<0.42?'👻':'👹'),hp:boss?6+Math.floor(p*4):(r<0.42?1:2),speed:(boss?1400:(r<0.42?700:1000)),_t:0});
+  }
+  function place(i){
+    if(G.over||G.paused||i===0) return;
+    if(energy<20){ cells[i].classList.add('flash'); arBeep(220,150,'square'); setTimeout(function(){cells[i].classList.remove('flash');},500); return; }
+    for(var d=0;d<defenders.length;d++) if(defenders[d].pos===i) return;
+    energy-=20; defenders.push({pos:i,cd:0});
+    cells[i].classList.add('pop'); setTimeout(function(){cells[i].classList.remove('pop');},260);
+    arBeep(660,100); render();
+  }
+  G.timers.push(setInterval(function(){
+    if(G.over||G.paused) return;
+    for(var m=0;m<monsters.length;m++){
+      var mo=monsters[m]; if(mo.hp<=0) continue;
+      mo._t+=600;
+      if(mo._t>=mo.speed){ mo._t=0; mo.pos--; }
+      if(mo.pos<=0){ hp--; mo.hp=0; arBeep(180,220,'square'); if(hp<=0){ render(); arSettle(G,false,'月亮屋被闯入'); return; } }
+    }
+    for(var d=0;d<defenders.length;d++){
+      var df=defenders[d]; df.cd-=600;
+      if(df.cd>0) continue;
+      var best=null;
+      for(var m2=0;m2<monsters.length;m2++){
+        var t=monsters[m2]; if(t.hp>0&&t.pos>df.pos&&(!best||t.pos<best.pos)) best=t;
+      }
+      if(best){
+        df.cd=1200; best.hp--;
+        cells[df.pos].classList.remove('shoot'); void cells[df.pos].offsetWidth; cells[df.pos].classList.add('shoot');
+        arBeep(880,70);
+        if(best.hp<=0){ arAddScore(G,best.face==='🐲'?30:10); }
+      }
+    }
+    monsters=monsters.filter(function(x){return x.hp>0;});
+    render();
+  },600));
+  G.timers.push(setInterval(function(){
+    if(G.over||G.paused) return;
+    energy=Math.min(99,energy+8); render();
+    var p=(G.dur-G.left)/G.dur;
+    if(G.wave<3&&p>=[0.25,0.5,0.75][G.wave]){
+      G.wave++; energy=Math.min(99,energy+12);
+      toast('第'+(G.wave+1)+'波怪兽部队来了！奖励 ☀️+12');
+      arBeep(520,200,'triangle');
+    }
+  },3000));
+  build(); render(); spawn();
+}
+
+/* —— 游戏 B：怪兽快打（打地鼠）—— */
+function arGameB(G,stage){
+  var holes=[], combo=0;
+  stage.insertAdjacentHTML('beforeend','<div class="ar-gridB" id="arGridB"></div>'
+    +'<div class="ar-tip">👹👻🦇 冒出来就点：+1 分 · ⭐ 金星星 +3 · 💥 炸弹 −5 分<br>连击 3 次起分数翻倍涨，🔥 连击越高越猛！</div>');
+  var grid=$('arGridB');
+  for(var i=0;i<9;i++){
+    var h=document.createElement('div'); h.className='ar-hole';
+    (function(hd){ hd.addEventListener('click',function(){ whack(hd); }); })(h);
+    grid.appendChild(h); holes.push({el:h,occ:null});
+  }
+  function spawn(){
+    if(G.over) return;
+    var p=(G.dur-G.left)/G.dur;
+    setTimeout(spawn,Math.max(340,(620-p*240)*G.slow));
+    if(G.paused) return;
+    var free=holes.filter(function(h){return !h.occ;});
+    if(free.length){
+      var h=free[Math.floor(Math.random()*free.length)], r=Math.random();
+      var type=r<0.14?'boom':(r<0.30?'star':(r<0.62?'mon1':(r<0.85?'mon2':'bat')));
+      h.occ={type:type};
+      h.el.textContent=type==='boom'?'💥':(type==='star'?'⭐':(type==='mon1'?'👹':(type==='mon2'?'👻':'🦇')));
+      h.el.classList.remove('hit'); h.el.classList.add('up');
+      var life=Math.max(600,(type==='boom'?900:1350)-p*420)*G.slow;
+      setTimeout(function(){
+        if(h.occ&&h.occ.type===type){ h.occ=null; h.el.textContent=''; }
+      },life);
+    }
+  }
+  function whack(h){
+    if(G.over||G.paused||!h.occ) return;
+    var t=h.occ.type; h.occ=null;
+    if(t==='boom'){
+      G.score=Math.max(0,G.score-5); combo=0; arBeep(150,200,'square');
+      var r0=h.el.getBoundingClientRect(); arFloat(r0.left+r0.width/2-20,r0.top,'-5 😵','#FF8FB0');
+    }else{
+      combo++;
+      var gain=t==='star'?3:1+(combo>=5?2:(combo>=3?1:0));
+      arAddScore(G,gain);
+      var r1=h.el.getBoundingClientRect();
+      arFloat(r1.left+r1.width/2-20,r1.top,'+'+gain+(combo>=3?' 🔥x'+combo:''),t==='star'?'#FFD76E':'#9FF3B0');
+      if(combo>=5) arComboTxt(combo+' 连击！火力全开🔥');
+      arBeep(700+Math.min(600,combo*40),90,'square');
+    }
+    h.el.classList.add('hit');
+    setTimeout(function(){ h.el.textContent=''; h.el.classList.remove('hit'); },250);
+  }
+  G.timers.push(setInterval(function(){
+    if(G.over||G.paused) return;
+    var p=(G.dur-G.left)/G.dur;
+    if(G.wave<4&&p>=[0.25,0.5,0.75,0.9][G.wave]){
+      G.wave++; arAddScore(G,10); arComboTxt('🎉 第'+G.wave+'波完成 +10 分'); arBeep(660,150,'triangle');
+    }
+  },1000));
+  spawn();
+}
+
+/* —— 游戏 C：星星接接乐 —— */
+function arGameC(G,stage){
+  var lives=5, items=[], bx=300, dragging=false;
+  stage.insertAdjacentHTML('beforeend','<div class="ar-fieldC" id="arFieldC"><div class="ar-basket" id="arBasket">🌙</div></div>'
+    +'<div class="ar-ctrl"><button id="arCL">◀ 左</button><button id="arCR">右 ▶</button></div>'
+    +'<div class="ar-tip">💖<span id="arLives">❤️❤️❤️❤️❤️</span>　🌟⭐🌸 接住 +1~2 分（💖 +2 还回血）　💣 炸弹别接！<br>电脑按 ←→ 键 · 手机点按钮或直接拖着篮子走</div>');
+  var field=$('arFieldC'), bk=$('arBasket'), W=560, H=460;
+  function measure(){ var r=field.getBoundingClientRect(); W=r.width; H=r.height; }
+  measure();
+  bx=W/2-26;
+  function renderBk(){ bk.style.left=bx+'px'; }
+  renderBk();
+  function move(d){ bx=Math.max(0,Math.min(W-52,bx+d)); renderBk(); }
+  $('arCL').addEventListener('click',function(){ if(!G.paused&&!G.over) move(-46); });
+  $('arCR').addEventListener('click',function(){ if(!G.paused&&!G.over) move(46); });
+  G.keyFn=function(e){
+    if(G.over||G.paused) return;
+    if(e.key==='ArrowLeft'){ move(-46); e.preventDefault(); }
+    if(e.key==='ArrowRight'){ move(46); e.preventDefault(); }
+  };
+  document.addEventListener('keydown',G.keyFn);
+  field.addEventListener('pointerdown',function(e){ dragging=true; dragTo(e); });
+  field.addEventListener('pointermove',function(e){ if(dragging) dragTo(e); });
+  field.addEventListener('pointerup',function(){ dragging=false; });
+  function dragTo(e){
+    var r=field.getBoundingClientRect();
+    bx=Math.max(0,Math.min(W-52,e.clientX-r.left-26)); renderBk();
+  }
+  function spawn(){
+    if(G.over) return;
+    var p=(G.dur-G.left)/G.dur;
+    setTimeout(spawn,Math.max(320,(650-p*260)*G.slow));
+    if(G.paused) return;
+    var r=Math.random();
+    var type=r<0.10?'bomb':(r<0.38?'star':(r<0.55?'heart':(r<0.75?'moon':(r<0.9?'flower':'star2'))));
+    var el=document.createElement('div'); el.className='ar-item';
+    el.textContent=type==='bomb'?'💣':(type==='star'?'🌟':(type==='heart'?'💖':(type==='moon'?'🌙':(type==='flower'?'🌸':'⭐'))));
+    var x=10+Math.random()*(W-56);
+    el.style.left=x+'px'; el.style.top='-44px';
+    field.appendChild(el);
+    items.push({el:el,x:x,y:-44,v:(2.6+p*2.0+Math.random()*1.2)*G.slow,type:type});
+  }
+  function loop(){
+    if(G.over) return;
+    if(!G.paused){
+      for(var i=0;i<items.length;i++){
+        var it=items[i];
+        it.y+=it.v; it.el.style.transform='translateY('+it.y+'px)';
+        if(it.y+40>=H-60&&it.y+40<=H-6&&it.x+19>=bx-6&&it.x<=bx+58){
+          if(it.type==='bomb'){
+            lives--; arBeep(160,220,'square');
+            field.classList.add('flashRed');
+            setTimeout(function(){field.classList.remove('flashRed');},420);
+            $('arLives').textContent='❤️'.repeat(Math.max(0,lives))||'💔';
+            if(lives<=0){ it.el.remove(); items.splice(i,1); arSettle(G,false,'篮子被砸坏啦'); return; }
+          }else{
+            var g=it.type==='heart'?2:(it.type==='flower'?2:1);
+            arAddScore(G,g); arBeep(760+Math.random()*200,90);
+            if(it.type==='heart'&&lives<5){ lives++; $('arLives').textContent='❤️'.repeat(lives); }
+          }
+          it.el.remove(); items.splice(i,1); i--; continue;
+        }
+        if(it.y>H+44){ it.el.remove(); items.splice(i,1); i--; }
+      }
+    }
+    G.raf=requestAnimationFrame(loop);
+  }
+  spawn(); loop();
+}
+
+/* —— 游戏 D：弹珠打怪兽（打砖块）—— */
+function arGameD(G,stage){
+  var balls=3, level=1, bricks=[], bw=0, bh=30, cols=6, rows=3;
+  var W=560, H=420;
+  stage.insertAdjacentHTML('beforeend','<canvas class="ar-cv" id="arCv" width="560" height="420"></canvas>'
+    +'<div class="ar-ctrl pink"><button id="arDL">◀ 左移</button><button id="arDR">右移 ▶</button></div>'
+    +'<div class="ar-tip">🔮弹珠 <b id="arBalls">3</b>　👾正在撞 <b id="arWall">第 1 面墙</b>　整墙撞碎 +20 分并补 1 颗弹珠！<br>电脑按 ←→ 键 / 空格发射 / 鼠标滑动 · 手机拖动或点按钮</div>');
+  var cv=$('arCv'), ctx=cv.getContext('2d');
+  var paddle={w:96,h:14,x:W/2-48,y:H-26};
+  var ball={x:W/2,y:H-44,r:8,dx:3,dy:-4,stuck:true};
+  function buildWall(){
+    var p=(G.dur-G.left)/G.dur;
+    rows=3+Math.min(3,level-1);
+    bw=(W-40)/cols; bricks=[];
+    var faces=['👾','👻','👹','🦇'];
+    for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
+      bricks.push({x:20+c*bw,y:36+r*(bh+8),w:bw-8,h:bh,face:faces[r%4],alive:true});
+    var w=$('arWall'); if(w) w.textContent='第 '+level+' 面墙';
+  }
+  function resetBall(){
+    var p=(G.dur-G.left)/G.dur;
+    ball.stuck=true; ball.x=paddle.x+paddle.w/2; ball.y=paddle.y-14;
+    var sp=Math.min(5.6,3+p*1.6);
+    ball.dx=sp*(Math.random()<.5?-1:1); ball.dy=-(4+p*1.4);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.font='22px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(var i=0;i<bricks.length;i++){
+      var b=bricks[i]; if(!b.alive) continue;
+      ctx.fillStyle=['#4B78E8','#8E5AE8','#E85AB4','#5AB4E8'][i%4];
+      ctx.beginPath(); ctx.roundRect?ctx.roundRect(b.x,b.y,b.w,b.h,8):ctx.rect(b.x,b.y,b.w,b.h); ctx.fill();
+      ctx.fillText(b.face,b.x+b.w/2,b.y+b.h/2+1);
+    }
+    ctx.fillStyle='#FFD76E';
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,7); else ctx.rect(paddle.x,paddle.y,paddle.w,paddle.h);
+    ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fill();
+    if(ball.stuck){
+      ctx.fillStyle='#FFD76E'; ctx.font='bold 14px sans-serif';
+      ctx.fillText('点击 / 按空格 发射！',W/2,H-52);
+    }
+  }
+  function launch(){ if(!G.over&&!G.paused&&ball.stuck){ ball.stuck=false; arBeep(660,100); } }
+  function moveP(d){ paddle.x=Math.max(0,Math.min(W-paddle.w,paddle.x+d)); }
+  $('arDL').addEventListener('click',function(){ moveP(-40); });
+  $('arDR').addEventListener('click',function(){ moveP(40); });
+  G.keyFn=function(e){
+    if(G.over||G.paused) return;
+    if(e.key==='ArrowLeft'){ moveP(-40); e.preventDefault(); }
+    if(e.key==='ArrowRight'){ moveP(40); e.preventDefault(); }
+    if(e.key===' '){ e.preventDefault(); launch(); }
+  };
+  document.addEventListener('keydown',G.keyFn);
+  cv.addEventListener('pointerdown',function(e){ launch(); dragTo(e); });
+  cv.addEventListener('pointermove',function(e){ dragTo(e); });
+  function dragTo(e){
+    var r=cv.getBoundingClientRect();
+    var x=(e.clientX-r.left)*(W/r.width);
+    paddle.x=Math.max(0,Math.min(W-paddle.w,x-paddle.w/2));
+  }
+  function step(){
+    if(G.over) return;
+    if(!G.paused&&!ball.stuck){
+      ball.x+=ball.dx; ball.y+=ball.dy;
+      if(ball.x<ball.r){ ball.x=ball.r; ball.dx*=-1; arBeep(300,60); }
+      if(ball.x>W-ball.r){ ball.x=W-ball.r; ball.dx*=-1; arBeep(300,60); }
+      if(ball.y<ball.r){ ball.y=ball.r; ball.dy*=-1; arBeep(300,60); }
+      if(ball.dy>0&&ball.y+ball.r>=paddle.y&&ball.y+ball.r<=paddle.y+paddle.h+6&&ball.x>=paddle.x-6&&ball.x<=paddle.x+paddle.w+6){
+        ball.dy=-Math.abs(ball.dy);
+        var hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+        ball.dx=4.2*hit; arBeep(520,80);
+      }
+      if(ball.y>H+20){
+        balls--; var bEl=$('arBalls'); if(bEl) bEl.textContent=balls;
+        arBeep(160,240,'square');
+        if(balls<=0){ arSettle(G,false,'弹珠用完了'); return; }
+        resetBall();
+      }
+      for(var i=0;i<bricks.length;i++){
+        var b=bricks[i]; if(!b.alive) continue;
+        if(ball.x>b.x-ball.r&&ball.x<b.x+b.w+ball.r&&ball.y>b.y-ball.r&&ball.y<b.y+b.h+ball.r){
+          b.alive=false; arAddScore(G,10); arBeep(820,80);
+          var fromSide=Math.abs(ball.x-(b.x+b.w/2))>b.w/2;
+          if(fromSide) ball.dx*=-1; else ball.dy*=-1;
+          if(!bricks.some(function(x){return x.alive;})){
+            arAddScore(G,20); level++; balls=Math.min(5,balls+1);
+            var bEl2=$('arBalls'); if(bEl2) bEl2.textContent=balls;
+            arComboTxt('🎉 第'+(level-1)+'面墙碎啦！+20 分 补 1 弹珠');
+            arBeep(880,200,'triangle');
+            buildWall(); resetBall();
+          }
+          break;
+        }
+      }
+    }else if(ball.stuck&&!G.paused){
+      ball.x=paddle.x+paddle.w/2; ball.y=paddle.y-14;
+    }
+    draw();
+    G.raf=requestAnimationFrame(step);
+  }
+  buildWall(); resetBall(); step();
 }
 var speakWarn=false;
 var ttsVoices=[];
@@ -1903,9 +2431,10 @@ function renderGrow(){
     +'<div class="stat"><span>小星星</span><b style="color:#E39A00">'+state.stars+'</b></div>'
     +'<div class="stat"><span>爱心💖</span><b style="color:#E8547A">'+state.hearts+'</b></div>'
     +'</div></div></div>'
-    +'<div class="card"><div class="card-h"><h3>游乐园 · 月光记忆翻牌</h3><span class="hint">最佳纪录 '+state.gameBest+' 对</span></div>'
+    +'<div class="card"><div class="card-h"><h3>游乐园 · 4 大游戏任选</h3><span class="hint">时长 15/30/45 分钟自选</span></div>'
     +'<div style="text-align:center;padding:6px 0">'+(state.hearts>=HEART_GOAL?'':'<p class="hint" style="margin-bottom:8px">还差 '+(HEART_GOAL-state.hearts)+' 颗💖 开门，答对一题 +1💖、通关一关 +2💖</p>')
-    +'<button class="btn gold" data-act="open-game">🎮 进入游乐园（'+HEART_GOAL+'💖 一局 · '+MG_TIME+' 秒）</button></div></div>'
+    +'<div class="hint" style="margin-bottom:10px">🧚 月光保卫战 · 🔨 怪兽快打 · 🌟 星星接接乐 · 🔮 弹珠打怪兽<br>最高纪录：'+(function(){var ks=['a','b','c','d'],b=0;for(var i=0;i<4;i++){b=Math.max(b,(state.arcadeBest&&state.arcadeBest[ks[i]])||0);}return b;})()+' 分</div>'
+    +'<button class="btn gold" data-act="open-game">🎮 进入游乐园（'+HEART_GOAL+'💖 一局 · 时长自选）</button></div></div>'
     +'<div class="card"><div class="card-h"><h3>错题本</h3><span class="hint">像错题多练一样反复消灭</span></div>'
     +'<div class="btn-row"><button class="btn pink" data-act="nav" data-k="wrong">去错题本（'+(state.wrongBook?state.wrongBook.length:0)+' 题待消灭）</button></div></div>'
     +'<div class="card"><div class="card-h"><h3>成就徽章墙</h3><span class="hint">解锁徽章每枚 +5★</span></div><div class="badges">'+bg+'</div></div>'
@@ -2118,8 +2647,16 @@ function onClick(e){
   if(act==='locked'){ toast('先通过上一关，即可解锁这里哦'); return; }
   if(act==='answer'){ battleAnswer(Number(el.getAttribute('data-i'))); return; }
   if(act==='wrong-ans'){ wrongAnswer(el.getAttribute('data-k'),Number(el.getAttribute('data-i'))); return; }
-  if(act==='hearts'){ openMemoryGame(); return; }
-  if(act==='open-game'){ openMemoryGame(); return; }
+  if(act==='hearts'){ arOpen(); return; }
+  if(act==='open-game'){ arOpen(); return; }
+  if(act==='ar-dur'){ state.arDur=Number(el.getAttribute('data-d'))||15; saveLocal(); arOpen(); return; }
+  if(act==='ar-pick'){ arPick(el.getAttribute('data-g')); return; }
+  if(act==='ar-pause'){ arPause(); return; }
+  if(act==='ar-resume'){ arResume(); return; }
+  if(act==='ar-quit'){ arResume(); if(AR) arSettle(AR,false,'提前结束'); return; }
+  if(act==='ar-again'){ var ag=AR?AR.id:null; arCloseAll(); if(ag) arPick(ag); return; }
+  if(act==='ar-menu'){ arCloseAll(); arOpen(); return; }
+  if(act==='ar-close'){ arCloseAll(); refreshAll(); return; }
   if(act==='mg-flip'){ mgFlip(Number(el.getAttribute('data-i')),el); return; }
   if(act==='mg-quit'){ clearInterval(MG.timer); MG.over=true; closeModal(); return; }
   if(act==='bnext'){ battleNext(); return; }
