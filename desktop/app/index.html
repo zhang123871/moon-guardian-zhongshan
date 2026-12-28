@@ -222,6 +222,12 @@ img{max-width:100%;height:auto}
 @keyframes praisePop{0%{transform:scale(.25) rotate(-8deg);opacity:0}18%{transform:scale(1.18) rotate(3deg);opacity:1}30%{transform:scale(.98) rotate(-2deg)}42%{transform:scale(1.06)}72%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(.9) translateY(-46px);opacity:0}}
 .praise-fly{position:fixed;z-index:86;pointer-events:none;font-size:26px;animation:praiseFly 1s ease-out forwards}
 @keyframes praiseFly{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(var(--fx),var(--fy)) scale(1.25) rotate(var(--fr));opacity:0}}
+/* 答错安抚样式：柔和蓝紫，慢速缓落 */
+.cheer-box .pz-emoji{filter:drop-shadow(0 6px 14px rgba(122,146,255,.45))}
+.cheer-box .pz-txt{color:#5B78E8;background:rgba(255,255,255,.92);border-color:#B9C6FF}
+.cheer-box .pz-sub{color:#7A5BC7;background:#EDE9FF}
+.cheer-fly{position:fixed;top:-34px;z-index:86;pointer-events:none;font-size:22px;animation:cheerFall 1.6s ease-in forwards}
+@keyframes cheerFall{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.95}100%{transform:translateY(var(--fy)) rotate(var(--fr)) scale(1.05);opacity:0}}
 .chip.heart{color:#E8547A}
 .chip.heart.bump{animation:heartBump .45s}
 @keyframes heartBump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
@@ -1170,6 +1176,14 @@ var PRAISES = [
   ['🎉','完美命中！','怪兽被打疼啦！'],
   ['👏','漂亮！','学霸气质拉满！']
 ];
+/* 答错时的温柔鼓励语（与答对夸奖相反的安抚向） */
+var ENCOURAGES = [
+  ['🤗','没关系','再想想，你可以的！'],
+  ['💪','别灰心','错了才学得更牢，再来一次！'],
+  ['🌙','月光女神相信你','看看解析，下次一定对！'],
+  ['🌈','差一点点','读一读解析，马上就懂啦！'],
+  ['⭐','勇敢的尝试','继续加油，豆豆最棒！']
+];
 function freshTasks(){
   return [
     {id:'clear',title:'通关 1 个课本关卡',sub:'关卡地图 · 挑战单元小怪',need:1,got:0,done:false},
@@ -1243,6 +1257,8 @@ function praise(){
   box.innerHTML='<div class="praise-box"><span class="pz-emoji">'+p[0]+'</span>'
     +'<span class="pz-txt">'+p[1]+'</span><span class="pz-sub">'+p[2]+'</span></div>';
   document.body.appendChild(box);
+  /* 语音同步夸奖：与点赞动效同时开口 */
+  speak(p[1]+'！'+p[2]);
   /* 四散飞出的小爱心 */
   var flies=['💖','👍','⭐','✨','💖','🌟','👍','💖'];
   for(var f=0;f<flies.length;f++){
@@ -1262,6 +1278,38 @@ function praise(){
     var els=document.querySelectorAll('.praise,.praise-fly');
     for(var j=0;j<els.length;j++){ if(els[j].parentNode) els[j].parentNode.removeChild(els[j]); }
   },1300);
+}
+/* ===== 答错安抚动效：温柔的鼓励气泡 + 同步语音（与答对点赞相反的安抚向） ===== */
+function cheer(){
+  var p=ENCOURAGES[rnd(ENCOURAGES.length)];
+  var old=document.querySelectorAll('.praise,.praise-fly,.cheer');
+  for(var i=0;i<old.length;i++){ if(old[i].parentNode) old[i].parentNode.removeChild(old[i]); }
+  var box=document.createElement('div');
+  box.className='praise';
+  box.innerHTML='<div class="praise-box cheer-box"><span class="pz-emoji">'+p[0]+'</span>'
+    +'<span class="pz-txt">'+p[1]+'</span><span class="pz-sub">'+p[2]+'</span></div>';
+  document.body.appendChild(box);
+  /* 飘落的柔和小星星（不炸屏，安抚氛围） */
+  var flies=['💙','🌙','⭐','💙','🤗','⭐'];
+  for(var f=0;f<flies.length;f++){
+    var sp=document.createElement('span');
+    sp.className='cheer-fly'; sp.textContent=flies[f];
+    sp.style.left=(12+f*14+rnd(8))+'%';
+    sp.style.setProperty('--fy',(140+rnd(90))+'px');
+    sp.style.setProperty('--fr',(rnd(60)-30)+'deg');
+    sp.style.animationDelay=(f*0.06)+'s';
+    document.body.appendChild(sp);
+  }
+  /* 语音同步鼓励：语速放慢一点，更温柔 */
+  var savedRate=state.ttsRate;
+  state.ttsRate=Math.max(0.62,(Number(savedRate)||0.9)-0.18);
+  speak(p[1]+'，'+p[2]);
+  state.ttsRate=savedRate;
+  clearTimeout(praiseTimer);
+  praiseTimer=setTimeout(function(){
+    var els=document.querySelectorAll('.praise,.cheer-fly');
+    for(var j=0;j<els.length;j++){ if(els[j].parentNode) els[j].parentNode.removeChild(els[j]); }
+  },1600);
 }
 
 /* ===== 爱心奖励系统 ===== */
@@ -1332,8 +1380,8 @@ function wrongAnswer(k,idx){
       toast('答对了！再连对 1 次就能消灭这道错题');
     }
   }else{
-    item.wrong++; item.ok=0; state.wrong++; addExp(2);
-    toast('没关系，看看解析，学～术～朋～再试一次！');
+    item.wrong++; item.ok=0; state.wrong++; addExp(2); cheer();
+    toast('没关系，看看解析再试一次！');
   }
   checkBadges(); saveState(); renderWrong(); renderStars(); renderHearts();
 }
@@ -1484,7 +1532,7 @@ function readAnswer(idx){
     Q.right++; state.right++; addExp(5); state.stars+=1; addHearts(1);
     bumpTask('answer',1); praise();
   }else{
-    Q.wrongN++; state.wrong++; addExp(2);
+    Q.wrongN++; state.wrong++; addExp(2); cheer();
     recordWrongChap(g,s,Q.ci,Q.qi);
   }
   checkBadges(); saveState(); renderReadQuiz(); renderStars(); renderHearts();
@@ -2330,7 +2378,7 @@ function battleAnswer(idx){
     B.wrong++; B.combo=0;
     B.heroHP=Math.max(0,B.heroHP-25);
     B.msg=escapeHtml(unit.boss)+' 反击！豆豆战士 −25 HP，看看解析再接再厉～';
-    state.wrong++; addExp(2);
+    state.wrong++; addExp(2); cheer();
     recordWrong(B.g,B.s,B.u,B.order[B.qi]);   /* 答错自动收录进错题本 */
   }
   checkBadges();
