@@ -185,6 +185,8 @@ img{max-width:100%;height:auto}
 .modal{position:fixed;inset:0;background:rgba(47,36,80,.5);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
 .modal.show{display:flex}
 .modal-box{background:#fff;border-radius:24px;padding:20px;max-width:430px;width:100%;box-shadow:var(--shadow-lg);max-height:86vh;overflow:auto}
+/* 大屏模式（游乐园选择）：去掉白盒限制，面板自己铺开 */
+.modal.wide .modal-box{max-width:none;width:auto;background:transparent;box-shadow:none;padding:0;max-height:none;overflow:visible}
 .modal-box h3{font-size:18px;margin-bottom:10px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px}
@@ -310,13 +312,15 @@ img{max-width:100%;height:auto}
 .ar-stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px;width:100%;position:relative}
 .ar-tip{color:#CFC4F0;font-size:14px;text-align:center;line-height:1.9;margin-top:12px;max-width:820px}
 /* 选择界面 */
-.ar-sel{width:min(96vw,780px);max-height:86vh;overflow:auto}
+.ar-sel{width:min(96vw,960px);max-height:92vh;overflow:auto;background:linear-gradient(165deg,#4A2C86 0%,#2E1B5E 55%,#1E1042 100%);border:3px solid rgba(255,255,255,.16);border-radius:30px;padding:24px 26px 20px;box-shadow:0 24px 80px rgba(20,10,50,.55)}
+.ar-sel .card-h h3{font-size:24px;color:#FFD76E;margin:0}
+.ar-sel .card-h .btn{background:rgba(255,255,255,.14);color:#E7E1FA;border-color:rgba(255,255,255,.25)}
 .ar-durs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
 .ar-dur-lb{color:#E7E1FA;font-weight:800;font-size:15px}
 .ar-dur{font-size:16px;font-weight:900;padding:10px 22px;border:2px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.1);color:#E7E1FA;cursor:pointer}
 .ar-dur.on{background:linear-gradient(135deg,#FFC93C,#FF9A2E);color:#4A2C00;border-color:#FFD76E;box-shadow:0 4px 14px rgba(255,180,60,.35)}
-.ar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.ar-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px 16px;border-radius:22px;border:3px solid rgba(255,255,255,.22);cursor:pointer;color:#fff;transition:.15s;background:rgba(255,255,255,.08)}
+.ar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ar-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:24px 16px 18px;border-radius:24px;border:3px solid rgba(255,255,255,.22);cursor:pointer;color:#fff;transition:.15s;background:rgba(255,255,255,.08)}
 .ar-card:hover{transform:translateY(-4px);border-color:#FFD76E}
 .ar-card:active{transform:scale(.97)}
 .ar-card.ga{background:linear-gradient(160deg,rgba(62,155,95,.5),rgba(30,92,54,.55))}
@@ -329,6 +333,15 @@ img{max-width:100%;height:auto}
 .ar-ds{font-size:13px;color:#D8CFEF;line-height:1.6}
 .ar-best{font-size:13px;font-weight:800;color:#9FF3B0;margin-top:2px}
 .ar-fee{color:#B9A8E8;font-size:13px;text-align:center;line-height:1.8;margin-top:14px}
+@media(max-width:640px){
+  .ar-sel{padding:18px 14px 14px}
+  .ar-sel .card-h h3{font-size:19px}
+  .ar-grid{grid-template-columns:1fr;gap:10px}
+  .ar-card{flex-direction:row;padding:14px 12px;text-align:left;gap:12px}
+  .ar-face{font-size:36px}
+  .ar-nm{font-size:16px}
+  .ar-dur{font-size:14px;padding:8px 16px}
+}
 /* 游戏 A 塔防 */
 .ar-fieldA{background:linear-gradient(180deg,#3E9B5F,#2C7A48);border:4px solid #1E5C36;border-radius:20px;padding:10px;width:min(96vw,900px)}
 .ar-lane{display:flex;gap:6px}
@@ -1672,7 +1685,7 @@ function arOpen(){
     +'<div class="ar-durs"><span class="ar-dur-lb">⏰ 本局时长：</span>'+durs+'</div>'
     +'<div class="ar-grid">'+cards+'</div>'
     +'<div class="ar-fee">本局消耗 '+HEART_GOAL+'💖 · 玩多久自己选，中途还能点「⏸ 休息」暂停<br>结算奖励：每 30 分 +1★ · 每 2 分 +1 EXP · 坚持到终点 +3💖</div></div>');
-  $('modal').classList.add('show');
+  $('modal').classList.add('show','wide');
 }
 function arPick(gid){
   if(state.hearts<HEART_GOAL){ toast('爱心不够啦，答对课本题赢💖再来玩！'); return; }
@@ -2135,6 +2148,20 @@ function pyConvert(s){
   if(PY_LETTER[s[0]]&&PY_FINAL[fin]) return PY_LETTER[s[0]]+PY_FINAL[fin];
   return null;
 }
+/* 朗读前标点清洗：括号/引号/符号会被部分语音引擎直接读出（"括号""顿号"等，孩子会蒙圈），
+   统一处理：括号→变停顿、顿号→逗号、句末标点→逗号（停顿），其余符号→删除；
+   清洗后文本只保留 汉字/字母/数字/空格/逗号，任何引擎都不会再读出符号 */
+function ttsClean(text){
+  var s=String(text);
+  s=s.replace(/[（(【\[｛{〔［《〈「『]/g,'，');
+  s=s.replace(/[）)】\]｝}〕］》〉」』]/g,'');
+  s=s.replace(/[“”〝〞"'']+/g,'');
+  s=s.replace(/[、]/g,'，');
+  s=s.replace(/[。．，,；;：:！!？\?…‥·•◦◎○●◆◇★☆＆&@#￥¥$%^*+=\/\\|~～—–＿_-]/g,'，');
+  s=s.replace(/\s+/g,' ');
+  s=s.replace(/^[，,\s]+/,'').replace(/[，,\s]+$/,'');
+  return s;
+}
 function ttsRuns(text,subject){
   subject=subject||'语文';
   var s=String(text), runs=[], cur='', curKind=null;
@@ -2176,7 +2203,7 @@ function speak(text,lang,subject){
     var syn=window.speechSynthesis;
     try{ syn.cancel(); }catch(e){}
     if(!ttsVoices.length) ttsLoadVoices();
-    var runs=ttsRuns(text,subject);
+    var runs=ttsRuns(ttsClean(text),subject);
     if(!runs.length) return;
     var rate=Number(state.ttsRate)||0.9;
     var doSpeak=function(){
@@ -2665,13 +2692,14 @@ var Sync = {
 var modalYes=null;
 function confirmBox(title,msg,fn){
   modalYes=fn;
+  $('modal').classList.remove('wide');
   setHTML($('modalBox'), '<h3>'+escapeHtml(title)+'</h3><p style="font-size:14px;line-height:1.7;color:#7C7298">'+msg+'</p>'
     +'<div class="btn-row" style="margin-top:16px;justify-content:flex-end">'
     +'<button class="btn ghost sm" data-act="modal-no">取消</button>'
     +'<button class="btn pink sm" data-act="modal-yes">确定</button></div>');
   $('modal').classList.add('show');
 }
-function closeModal(){ $('modal').classList.remove('show'); modalYes=null; }
+function closeModal(){ $('modal').classList.remove('show','wide'); modalYes=null; }
 function exportJSON(){
   try{
     var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
