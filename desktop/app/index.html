@@ -83,6 +83,17 @@ img{max-width:100%;height:auto}
 .task-sub{font-size:12px;color:var(--ink2);display:block;margin-top:2px}
 .task-row.over .task-sub{color:var(--red);font-weight:800}
 .task-go{min-height:44px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:800;color:#fff;background:var(--pink);white-space:nowrap}
+/* 每日练习卡片 */
+.dq-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.dq-card{background:#fff;border:2px solid #EEE6FF;border-radius:16px;padding:14px}
+.dq-card.off{opacity:.62}
+.dq-card.done{border-color:#BFEFD2;background:#F4FBF7}
+.dq-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dq-nm{font-weight:900;font-size:16px}
+.dq-badge{background:#E3F8EC;color:#1E8A57;font-weight:900;font-size:12px;padding:3px 10px;border-radius:99px}
+.dq-bar{height:10px;border-radius:99px;background:#F0EAFF;overflow:hidden}
+.dq-bar span{display:block;height:100%;background:linear-gradient(90deg,#B28DFF,#7B4FD8);border-radius:99px;transition:width .3s}
+.dq-meta{font-size:12px;color:#8B80A8;margin:8px 0 10px}
 .task-done{min-height:44px;padding:0 13px;border-radius:14px;font-size:13px;font-weight:800;background:var(--mint-l);color:#1E8A57;white-space:nowrap}
 
 /* 通用卡片 */
@@ -438,6 +449,7 @@ img{max-width:100%;height:auto}
     <div class="content">
       <section class="today-card" id="todayCard"></section>
       <section class="view" id="view-map"></section>
+      <section class="view" id="view-today"></section>
       <section class="view" id="view-read"></section>
       <section class="view" id="view-wrong"></section>
       <section class="view" id="view-battle"></section>
@@ -1193,6 +1205,7 @@ function defaultState(){
     lv:1, exp:0, stars:0, hearts:0, cleared:{}, right:0, wrong:0, maxCombo:0, badges:{},
     wrongBook:[], wrongKilled:0, gameOffered:false, gameBest:0, chapDone:{},
     arcadeBest:{}, arDur:15, freePlay:false,
+    dailyP:{date:'',grade:0,sub:{}},
     readQuiz:null, readCards:null, ttsRate:0.9,
     daily:{date:'',tasks:[]}, lastDay:'', streak:0, battle:null,
     cloudRecordId:'', updatedAt:''
@@ -2586,6 +2599,7 @@ function goView(k){
   renderNav(); renderStars();
   /* 切换视图时重新渲染目标视图，避免显示上一次的旧内容 */
   if(k==='map') renderMap();
+  else if(k==='today') renderTodayP();
   else if(k==='battle') renderBattle();
   else if(k==='read') renderRead();
   else if(k==='wrong') renderWrong();
@@ -2597,7 +2611,7 @@ function goView(k){
 function refreshAll(){
   ensureDaily();
   renderNav(); renderStars(); renderHearts(); renderSyncChip();
-  renderToday(); renderMap(); renderRead(); renderWrong(); renderBattle(); renderGrow(); renderSync();
+  renderToday(); renderTodayP(); renderMap(); renderRead(); renderWrong(); renderBattle(); renderGrow(); renderSync();
   applyView();
 }
 function renderNav(){
@@ -2628,12 +2642,23 @@ function applyView(){
     var el=$('view-'+NAVS[i].k);
     if(el) el.className='view'+(state.view===NAVS[i].k?' on':'');
   }
-  /* 「今天要处理」只在关卡地图页显示，其他页让正文占满版面 */
+  /* 「今天要处理」在关卡地图页和今日页显示，其他页让正文占满版面 */
   var tc=$('todayCard');
-  if(tc) tc.style.display=(state.view==='map')?'':'none';
+  if(tc) tc.style.display=(state.view==='map'||state.view==='today')?'':'none';
 }
 function renderToday(){
   var ts=state.daily.tasks||[], rows='';
+  /* 每日练习进度行（置顶） */
+  var dp=ensureDailyP(), dT=0, dD=0, dAll=true;
+  for(var dk in dp.sub){ dT+=dp.sub[dk].list.length; dD+=dp.sub[dk].idx; if(!dp.sub[dk].done) dAll=false; }
+  if(dT>0){
+    rows+='<div class="task-row">'
+      +'<span class="task-ic" style="background:#7B4FD822">'
+      +'<svg width="20" height="20" viewBox="0 0 48 48"><path d="M8 40l3.2-10.4L33 7.8a3 3 0 0 1 4.2 0l3 3a3 3 0 0 1 0 4.2L18.4 36.8 8 40z" fill="#7B4FD8"/><path d="M29 11l8 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>'
+      +'<span class="task-main"><span class="task-title">每日练习 · 语数英每科随机 20 题</span>'
+      +'<span class="task-sub">'+(dAll?'今天全部完成，太棒啦！':'已完成 '+dD+' / '+dT+' 题 · 答错自动进错题本')+'</span></span>'
+      +'<button class="task-go" data-act="nav" data-k="today">'+(dAll?'再练一轮':'去练习')+'</button></div>';
+  }
   for(var i=0;i<ts.length;i++){
     var x=ts[i];
     var sub=x.done?'已完成':(x.over?x.sub:(x.sub+'（'+(x.got||0)+'/'+x.need+'）'));
@@ -2653,6 +2678,126 @@ function renderToday(){
     +'<div class="btn-row" style="margin-top:12px"><button class="btn ghost sm" data-act="export">导出 JSON 备份</button>'
     +'<button class="btn ghost sm" data-act="import">导入恢复</button>'
     +'<button class="btn ghost sm" data-act="nav" data-k="sync">存档同步</button></div>');
+}
+
+/* ===== 每日练习：语数英每科随机 20 题，答错附解析并自动进错题本 ===== */
+function dqPool(g,s){
+  var pool=[], us=unitsOf(g,s);
+  for(var u=0;u<us.length;u++) for(var qi=0;qi<us[u].qs.length;qi++) pool.push({src:'u',ui:u,qi:qi});
+  var carr=(window.CHAPTERS&&CHAPTERS[g]&&CHAPTERS[g][s])||[];
+  for(var c=0;c<carr.length;c++) for(var cq=0;cq<carr[c].qs.length;cq++) pool.push({src:'c',ci:c,qi:cq});
+  return pool;
+}
+function ensureDailyP(){
+  var t=todayStr();
+  if(state.dailyP && state.dailyP.date===t && state.dailyP.grade===Number(state.grade)) return state.dailyP;
+  var g=String(state.grade), sub={};
+  var names=['语文','数学','英语'];
+  for(var ni=0;ni<names.length;ni++){
+    var pool=dqPool(g,names[ni]);
+    if(pool.length<10) continue;   /* 题源不足的学科不设每日练习（如一二年级英语） */
+    sub[names[ni]]={list:shuffle(pool).slice(0,20),idx:0,picked:-1,perm:null,right:0,wrongN:0,done:false};
+  }
+  state.dailyP={date:t,grade:Number(state.grade),sub:sub};
+  saveLocal();
+  return state.dailyP;
+}
+function dqOf(s){ return ensureDailyP().sub[s]||null; }
+function dqQuestion(s){
+  var d=dqOf(s); if(!d||d.idx>=d.list.length) return null;
+  var it=d.list[d.idx], g=String(state.grade);
+  if(it.src==='u'){ var us=unitsOf(g,s); return (us[it.ui]&&us[it.ui].qs[it.qi])||null; }
+  var ch=chapUnit(g,s,it.ci); return (ch&&ch.qs[it.qi])||null;
+}
+function renderTodayP(){
+  var v=$('view-today'); if(!v) return;
+  var dp=ensureDailyP(), g=String(state.grade);
+  var head='<div class="card"><div class="card-h"><h3>📝 每日练习</h3><span class="hint">'+cnDate(todayStr())+' · '+g+'年级</span></div>'
+    +'<div class="note">每天语数英各随机 20 题（闯关 + 课本点读题库混合抽题），选项顺序每次都会变化；答错的题附讲解并自动收进错题本。换年级会重新出题。</div>';
+  var cards='';
+  var names=[['语文','c-sy'],['数学','c-sx'],['英语','c-yy']];
+  for(var i=0;i<names.length;i++){
+    var s=names[i][0], d=dp.sub[s];
+    if(!d){ cards+='<div class="dq-card off"><div class="dq-nm">'+s+'</div><div class="hint" style="margin-top:6px">这一册题源暂不足，先去闯关和点读吧～</div></div>'; continue; }
+    var pct=Math.round(d.idx/d.list.length*100);
+    cards+='<div class="dq-card'+(d.done?' done':'')+'">'
+      +'<div class="dq-top"><span class="dq-nm">'+s+'</span>'
+      +(d.done?'<span class="dq-badge">✓ 已完成</span>':'<span class="hint">'+d.idx+' / '+d.list.length+' 题</span>')+'</div>'
+      +'<div class="dq-bar"><span style="width:'+pct+'%"></span></div>'
+      +'<div class="dq-meta">答对 '+d.right+' · 答错 '+d.wrongN+'（错题已收进错题本）</div>'
+      +'<div class="btn-row"><button class="btn '+(d.done?'ghost':'pink')+' sm" data-act="dq-start" data-s="'+s+'">'+(d.done?'🔁 再刷一轮':(d.idx>0?'▶ 继续练习':'▶ 开始练习'))+'</button></div></div>';
+  }
+  setHTML(v, head+'<div class="dq-list">'+cards+'</div>');
+}
+var DQ_S=null;   /* 当前正在练习的科目（内存态） */
+function dqStart(s){
+  var d=dqOf(s); if(!d) return;
+  if(d.done){   /* 再刷一轮：重新随机抽 20 题 */
+    var pool=shuffle(dqPool(String(state.grade),s)).slice(0,20);
+    d.list=pool; d.idx=0; d.picked=-1; d.perm=null; d.right=0; d.wrongN=0; d.done=false;
+  }
+  DQ_S=s; d.picked=-1; saveLocal(); renderDQ();
+}
+function renderDQ(){
+  var v=$('view-today'); if(!v||!DQ_S) return;
+  var d=dqOf(DQ_S); if(!d){ DQ_S=null; renderTodayP(); return; }
+  if(d.idx>=d.list.length){ dqFinish(); return; }
+  var q=dqQuestion(DQ_S);
+  if(!q){ d.idx++; d.picked=-1; renderDQ(); return; }   /* 题源被数据更新跳过 */
+  if(!d.perm||d.perm.length!==q[1].length) d.perm=permOpts(q[1].length);
+  var head='<div class="card"><div class="card-h"><h3>📝 每日练习 · '+DQ_S+'</h3>'
+    +'<button class="btn ghost sm" data-act="dq-back">返回</button></div>'
+    +'<div class="quiz-state"><span class="q-tag">第 '+(d.idx+1)+' / '+d.list.length+' 题</span>'
+    +'<span class="hint">答对 +5 经验 +1★ +1💖</span></div>';
+  if(d.picked<0){
+    var opts='';
+    for(var i=0;i<d.perm.length;i++){
+      opts+='<button class="opt" data-act="dq-ans" data-i="'+i+'">'+escapeHtml(q[1][d.perm[i]])+'</button>';
+    }
+    setHTML(v, head
+      +'<div class="quiz-q"><div class="q-title">'+escapeHtml(q[0])+'</div>'
+      +'<div class="opts">'+opts+'</div>'
+      +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="dq-speak">🔊 朗读题目</button><button class="btn ghost sm" data-act="tts-speed">语速 '+ttsRateLabel()+'</button></div></div></div>');
+  }else{
+    var ok=(d.perm[d.picked]===q[2]);
+    setHTML(v, head
+      +'<div class="quiz-q"><div class="q-title">'+escapeHtml(q[0])+'</div>'
+      +'<div class="explain show"><b>'+(ok?'✓ 答对啦！':'✗ 正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>📖 <b>讲解：</b>'+escapeHtml(q[3])+'</div>'
+      +'<div class="btn-row" style="margin-top:14px;justify-content:flex-end"><button class="btn pink" data-act="dq-next">'+(d.idx+1>=d.list.length?'完成今日练习':'下一题')+'</button></div></div></div>');
+  }
+}
+function dqAnswer(idx){
+  var d=DQ_S&&dqOf(DQ_S); if(!d||d.picked>=0) return;
+  var q=dqQuestion(DQ_S); if(!q) return;
+  if(!d.perm||d.perm.length!==q[1].length) d.perm=permOpts(q[1].length);
+  var ok=(d.perm[idx]===q[2]);
+  d.picked=idx;
+  var it=d.list[d.idx], g=String(state.grade);
+  if(ok){
+    d.right++; state.right++; addExp(5); state.stars+=1; addHearts(1);
+    bumpTask('answer',1); praise();
+  }else{
+    d.wrongN++; state.wrong++; addExp(2); cheer();
+    if(it.src==='u') recordWrong(g,DQ_S,it.ui,it.qi); else recordWrongChap(g,DQ_S,it.ci,it.qi);
+  }
+  checkBadges(); saveState(); renderDQ(); renderStars(); renderHearts(); renderToday();
+}
+function dqNext(){
+  var d=DQ_S&&dqOf(DQ_S); if(!d||d.picked<0) return;
+  d.idx++; d.picked=-1;
+  if(d.idx>=d.list.length){ dqFinish(); return; }
+  saveLocal(); renderDQ();
+}
+function dqFinish(){
+  var d=DQ_S&&dqOf(DQ_S); if(!d) return;
+  d.done=true;
+  addExp(20); state.stars+=5; addHearts(3);
+  toast('🎉 今日'+DQ_S+'练习完成！+20 EXP +5★ +3💖');
+  speak('太棒了！今天的练习全部完成，奖励已经发放，休息一下吧！');
+  var doneS=DQ_S; DQ_S=null;
+  saveState();
+  renderTodayP(); renderStars(); renderHearts(); renderToday(); renderGrow();
+  checkBadges();
 }
 
 function renderMap(){
@@ -3093,6 +3238,14 @@ function onClick(e){
     return;
   }
   if(act==='read-answer'){ readAnswer(Number(el.getAttribute('data-i'))); return; }
+  if(act==='dq-start'){ dqStart(el.getAttribute('data-s')); return; }
+  if(act==='dq-ans'){ dqAnswer(Number(el.getAttribute('data-i'))); return; }
+  if(act==='dq-next'){ dqNext(); return; }
+  if(act==='dq-back'){ DQ_S=null; saveLocal(); renderTodayP(); return; }
+  if(act==='dq-speak'){
+    if(DQ_S){ var dqq=dqQuestion(DQ_S); if(dqq) speak(dqq[0]+'。'+dqq[1].join('，')+'。', null, DQ_S); }
+    return;
+  }
   if(act==='read-next'){ readNext(); return; }
   if(act==='read-list'){ state.readCards=null; state.readQuiz=null; saveLocal(); refreshAll(); goView('read'); return; }
   if(act==='wrong-speak'){
