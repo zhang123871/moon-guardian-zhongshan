@@ -1678,10 +1678,10 @@ function arOpen(){
     durs+='<button class="ar-dur'+((Number(state.arDur)||15)===d?' on':'')+'" data-act="ar-dur" data-d="'+d+'">'+d+' 分钟</button>';
   }
   var games=[
-    {id:'a',face:'🔫',name:'魔法射手',desc:'打枪射击：怪兽满天飞，点击瞄准开火！连击越高分越多，炸弹别打！',tag:'射击反应',cls:'ga'},
-    {id:'b',face:'👑',name:'月光公主换装',desc:'给月亮公主做造型：发型、裙子、配饰、场景随心搭，完成任务拿高分！',tag:'创意装扮',cls:'gb'},
-    {id:'c',face:'💎',name:'月光消消乐',desc:'经典三消：相邻宝石换位置，三个连成线就消除，连锁爆炸超爽！',tag:'益智消除',cls:'gc'},
-    {id:'d',face:'🔮',name:'弹珠打怪兽',desc:'经典打砖块：30 颗月光弹珠撞碎整面怪兽墙，一关关闯！',tag:'经典街机',cls:'gd'}
+    {id:'a',face:'🔫',name:'魔法射手',desc:'打枪闯关：大颗魔法星星弹丸点哪打哪！怪兽超大只，幽灵2血、巨龙Boss 6血，消灭够数就进下一关！',tag:'射击闯关',cls:'ga'},
+    {id:'b',face:'👑',name:'月光公主换装',desc:'按任务卡给公主做造型，完全一致就通关！任务越来越复杂，后面连发型也要对哦',tag:'创意闯关',cls:'gb'},
+    {id:'c',face:'💎',name:'月光消消乐',desc:'三消闯关：每关有分数目标+步数限制，达标就进下一关，连锁爆炸分数翻倍！',tag:'益智闯关',cls:'gc'},
+    {id:'d',face:'🔮',name:'弹珠打怪兽',desc:'30 颗月光弹珠撞碎整面怪兽墙就通关！下一关墙更厚、弹珠更快，一关更比一关难',tag:'街机闯关',cls:'gd'}
   ];
   var cards='';
   for(var g=0;g<games.length;g++){
@@ -1704,7 +1704,7 @@ function arOpen(){
 /* ===== 游乐园 · 全部免费畅玩（不消耗爱心，玩满所选时长）===== */
 function arPick(gid){
   var d=Number(state.arDur)||15;
-  confirmBox(AR_NAMES[gid],'免费畅玩一整局 '+d+' 分钟（中途可随时点「⏸ 休息」）。<br>得分结算换奖励，坚持到终点额外 +3💖！',function(){
+  confirmBox(AR_NAMES[gid],'免费畅玩一整局 '+d+' 分钟，一关一关往前闯！<br>达到目标就升级下一关，难度一点点增加（中途可点「⏸ 休息」）。<br>得分结算换奖励，坚持到终点额外 +3💖！',function(){
     arLaunch(gid,d);
   });
 }
@@ -1712,13 +1712,14 @@ function arLaunch(gid,durMin){
   closeModal();
   $('arcade').classList.add('show');
   var G={id:gid,dur:durMin*60,left:durMin*60,score:0,paused:false,over:false,
-    grade:Number(state.grade)||1,timers:[],raf:null,keyFn:null,wave:0,slow:1};
+    grade:Number(state.grade)||1,timers:[],raf:null,keyFn:null,wave:0,slow:1,level:1,lvPts:0,lvMoves:0};
   if(G.grade<=2) G.slow=0.85; else if(G.grade>=5) G.slow=1.12;
   AR=G;
   setHTML($('arStage'),'<div class="ar-top">'
     +'<span class="ar-gname">'+AR_NAMES[gid]+'</span>'
     +'<span class="ar-t" id="arTime">'+durMin+':00</span>'
     +'<span class="ar-sc">⭐ 得分<b id="arScore">0</b></span>'
+    +'<span class="ar-sc">🚩 第<b id="arLevel">1</b> 关</span>'
     +'<span class="sp"></span>'
     +'<button class="ar-btn" data-act="ar-pause">⏸ 休息</button></div>'
     +'<div id="arGame"></div>');
@@ -1732,6 +1733,34 @@ function arDrawTime(G){
   var m=Math.floor(Math.max(0,G.left)/60), s=Math.max(0,G.left)%60;
   el.textContent=m+':'+(s<10?'0':'')+s;
   if(G.left<=60) el.classList.add('hot');
+}
+function arSetLevel(G,n){
+  G.level=n;
+  var el=$('arLevel'); if(el) el.textContent=n;
+}
+/* 通关弹窗：本关完成 → 奖励分 → 点按钮进下一关（期间自动暂停） */
+function arLevelUp(G,lvDone,bonus,fn){
+  if(G.over) return;
+  G.paused=true;
+  var st=$('arGame'); if(!st) return;
+  var old=st.querySelector('.ar-pause'); if(old) old.remove();
+  var p=document.createElement('div'); p.className='ar-pause';
+  p.innerHTML='<h2>🎉 第 '+lvDone+' 关 完成！</h2>'
+    +(bonus>0?'<p style="color:#FFE28A;font-size:18px;font-weight:900;margin:8px 0 4px">奖励 +'+bonus+' 分</p>':'')
+    +'<p style="color:#CFC4F0;font-size:14px;margin:0 0 14px">下一关难度提升一点点，加油！</p>'
+    +'<button class="ar-btn" data-act="ar-lvnext">▶ 进入第 '+(lvDone+1)+' 关</button>';
+  st.appendChild(p);
+  G._lvFn=fn;
+  arBeep(880,160,'triangle');
+  setTimeout(function(){ arBeep(1174,220,'triangle'); },180);
+}
+function arLvNext(){
+  if(!AR||!AR._lvFn) return;
+  var f=AR._lvFn; AR._lvFn=null;
+  var st=$('arGame');
+  if(st){ var ov=st.querySelector('.ar-pause'); if(ov) ov.remove(); }
+  AR.paused=false;
+  f();
 }
 function arAddScore(G,n){
   G.score+=n;
@@ -1756,7 +1785,7 @@ function arComboTxt(txt){
   document.body.appendChild(c); setTimeout(function(){c.remove();},800);
 }
 function arPause(){
-  if(!AR||AR.over) return;
+  if(!AR||AR.over||AR.paused) return;
   AR.paused=true;
   var st=$('arGame'); if(!st) return;
   var p=document.createElement('div'); p.className='ar-pause'; p.id='arPauseOv';
@@ -1790,6 +1819,7 @@ function arSettle(G,win,label){
     +'<div class="ar-big">'+(win?'🏆':'🌟')+'</div>'
     +'<h2>'+AR_NAMES[G.id]+' · '+(label||'本局结束')+'</h2>'
     +'<div class="ar-score">'+sc+' 分</div>'
+    +(G.level>1?'<div class="ar-reward" style="background:none;border:none;margin-top:-6px">🚩 闯到第 '+G.level+' 关</div>':'')
     +'<div class="ar-reward">奖励：+'+stars+'★　+'+exp+' EXP　+'+hb+'💖'
     +(isRec?'　<span class="ar-newrec">🎊 新纪录！</span>':'')+'</div>'
     +'<p class="hint" style="color:#CFC4F0;line-height:1.9">答题赢爱心攒起来，游乐园随时免费畅玩哦～</p>'
@@ -1803,69 +1833,126 @@ function arCloseAll(){
   $('arcade').classList.remove('show');
 }
 
-/* —— 游戏 A：魔法射手（点击开火射击）—— */
+/* —— 游戏 A：魔法射手（大颗魔法弹丸 + 闯关制）—— */
 function arGameA(G,stage){
-  var mons=[], parts=[], tracers=[], W=560,H=420, combo=0, lastHit=0;
-  stage.insertAdjacentHTML('beforeend','<canvas class="ar-cv" id="arCv" width="560" height="420"></canvas>'
-    +'<div class="ar-tip">🔫 怪兽满天飞，点一下就开火！👹🦇小怪 +10 · 👻快怪 +15 · 🐲大怪 +50 · 💥炸弹别打 −20<br>连击 3 次起分数翻倍涨 · 电脑鼠标点击射击 · 手机直接点怪兽</div>');
+  var W=680,H=460;
+  var mons=[], bullets=[], parts=[], drops=[];
+  var kills=0, need=8, combo=0, lastHit=0;
+  var wand={x:W/2,y:H-16};
+  stage.insertAdjacentHTML('beforeend','<canvas class="ar-cv" id="arCv" width="680" height="460" style="width:min(96vw,680px)"></canvas>'
+    +'<div class="ar-tip">🔫 <b id="arGoal">消灭 0/8</b> 只怪兽就通关！ 👹🦇小怪 +10 · 👻幽灵要打 2 下 +20 · 🐲巨龙Boss要打 6 下 +60，还掉💎宝石 +15<br>弹丸是大颗魔法星星球，飞行有轨迹，炸开超华丽 · 点击哪里打哪里，连击分数翻倍！</div>');
   var cv=$('arCv'), ctx=cv.getContext('2d');
   var bgStars=[];
-  for(var s=0;s<40;s++) bgStars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+0.4,a:Math.random()*6.28});
+  for(var s=0;s<50;s++) bgStars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.5,a:Math.random()*6.28});
+  function goalTxt(){ var el=$('arGoal'); if(el) el.textContent='消灭 '+kills+'/'+need; }
+  /* —— 怪兽：又大又萌 —— */
   function spawn(){
     if(G.over) return;
-    var p=(G.dur-G.left)/G.dur;
-    setTimeout(spawn,Math.max(320,(950-p*480)*G.slow*(0.7+Math.random()*0.6)));
+    var lv=G.level, t=1+lv*0.13;
+    setTimeout(spawn,Math.max(420,(1150-lv*70)*G.slow*(0.75+Math.random()*0.5)));
     if(G.paused) return;
-    var r=Math.random(), boss=r<0.06+0.10*p, dir=Math.random()<.5?1:-1;
-    mons.push({type:boss?'boss':(r<0.34?'boom':(r<0.62?'fast':'small')),
-      face:boss?'🐲':(r<0.34?'💥':(r<0.62?'👻':(Math.random()<.5?'👹':'🦇'))),
-      x:dir>0?-44:W+44, y:46+Math.random()*(H-150),
-      v:dir*(1.2+p*1.6+Math.random()*0.9)*(boss?0.5:1)*G.slow,
-      r:boss?36:24, wob:Math.random()*6.28});
+    var r=Math.random(), bossP=Math.min(0.24,0.10+lv*0.03), dir=Math.random()<.5?1:-1;
+    var type=bossP>0&&r<bossP?'boss':(r<bossP+0.16?'boom':(r<bossP+0.42?'ghost':(r<bossP+0.72?'small':'bat')));
+    mons.push({
+      type:type,
+      face:type==='boss'?'🐲':(type==='boom'?'💥':(type==='ghost'?'👻':(type==='small'?'👹':'🦇'))),
+      x:dir>0?-60:W+60, y:60+Math.random()*(H-190),
+      v:dir*(1.5+lv*0.22+Math.random()*0.8)*(type==='boss'?0.55:(type==='ghost'?0.8:1))*G.slow,
+      r:type==='boss'?52:(type==='boom'?30:38),
+      hp:type==='boss'?6:(type==='ghost'?2:1),
+      maxhp:type==='boss'?6:(type==='ghost'?2:1),
+      wob:Math.random()*6.28, hurt:0});
   }
+  /* —— 开火：大颗魔法星星弹丸，飞向点击点，沿途命中即炸 —— */
   cv.addEventListener('pointerdown',function(e){
     if(G.over||G.paused) return;
     var rc=cv.getBoundingClientRect();
-    var x=(e.clientX-rc.left)*(W/rc.width), y=(e.clientY-rc.top)*(H/rc.height);
-    tracers.push({x2:x,y2:y,t:0});
-    arBeep(920,50,'square');
-    var hit=-1, hd=1e9;
-    for(var i=0;i<mons.length;i++){
-      var m=mons[i], d=(m.x-x)*(m.x-x)+(m.y-y)*(m.y-y);
-      if(d<m.r*m.r&&d<hd){ hd=d; hit=i; }
-    }
-    if(hit<0) return;
-    var mo=mons[hit];
-    mons.splice(hit,1);
-    for(var k=0;k<10;k++) parts.push({x:mo.x,y:mo.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,t:0,c:k%2?'#FFD76E':'#FF9EC0'});
-    var px=rc.left+(mo.x/W)*rc.width, py=rc.top+(mo.y/H)*rc.height;
-    if(mo.type==='boom'){
-      combo=0; G.score=Math.max(0,G.score-20);
-      var scEl=$('arScore'); if(scEl) scEl.textContent=G.score;
-      arFloat(px-30,py,'−20 😵','#FF8FB0');
-      arBeep(140,220,'square');
-    }else{
-      var now=performance.now();
-      combo=(now-lastHit<1600)?combo+1:1;
-      lastHit=now;
-      var mult=combo>=5?3:(combo>=3?2:1);
-      var gain=(mo.type==='boss'?50:(mo.type==='fast'?15:10))*mult;
-      arAddScore(G,gain);
-      arFloat(px-30,py,'+'+gain+(mult>1?' 🔥x'+mult:''),'#9FF3B0');
-      if(combo>=5) arComboTxt(combo+' 连击！神枪手🔥');
-      arBeep(760+Math.min(500,combo*40),80,'square');
-    }
+    var tx=(e.clientX-rc.left)*(W/rc.width), ty=(e.clientY-rc.top)*(H/rc.height);
+    var dx=tx-wand.x, dy=ty-wand.y, L=Math.sqrt(dx*dx+dy*dy)||1;
+    bullets.push({x:wand.x,y:wand.y,vx:dx/L*13,vy:dy/L*13,tx:tx,ty:ty,trail:[]});
+    arBeep(340,70,'square');
   });
+  function boom(x,y,big){
+    var n=big?18:12;
+    for(var k=0;k<n;k++) parts.push({x:x,y:y,vx:(Math.random()-.5)*(big?9:6),vy:(Math.random()-.5)*(big?9:6),t:0,c:k%3?'#FFD76E':(k%2?'#FF9EC0':'#9BD7FF')});
+    parts.push({x:x,y:y,vx:0,vy:0,t:0,c:'#FFFFFF',ring:big?46:28});
+  }
+  function killAt(mo,rc){
+    var px=rc.left+(mo.x/W)*rc.width, py=rc.top+(mo.y/H)*rc.height;
+    mo.hp--;
+    if(mo.hp<=0){
+      var idx=mons.indexOf(mo); if(idx>=0) mons.splice(idx,1);
+      boom(mo.x,mo.y,mo.type==='boss');
+      if(mo.type==='boom'){
+        combo=0; G.score=Math.max(0,G.score-20);
+        var scEl=$('arScore'); if(scEl) scEl.textContent=G.score;
+        arFloat(px-30,py,'−20 😵','#FF8FB0'); arBeep(140,220,'square');
+      }else{
+        kills++; goalTxt();
+        var now=performance.now();
+        combo=(now-lastHit<1800)?combo+1:1; lastHit=now;
+        var mult=combo>=5?3:(combo>=3?2:1);
+        var gain=(mo.type==='boss'?60:(mo.type==='ghost'?20:10))*mult;
+        arAddScore(G,gain);
+        arFloat(px-30,py,'+'+gain+(mult>1?' 🔥x'+mult:''),'#9FF3B0');
+        if(combo>=5) arComboTxt(combo+' 连击！神枪手🔥');
+        arBeep(760+Math.min(500,combo*40),90,'square');
+        if(mo.type==='boss'||Math.random()<0.14){
+          drops.push({x:mo.x,y:mo.y,face:mo.type==='boss'?'💎':'💖',v:1.6,t:0});
+        }
+        if(kills>=need){
+          var lv=G.level, bonus=30+lv*10;
+          arAddScore(G,bonus);
+          arSetLevel(G,lv+1);
+          kills=0; need=8+lv*2;
+          goalTxt();
+          arLevelUp(G,lv,bonus,function(){ mons=[]; bullets=[]; drops=[]; });
+        }
+      }
+    }else{
+      mo.hurt=1; arBeep(300,60,'square');
+      var ppx=rc.left+(mo.x/W)*rc.width;
+      arFloat(ppx-14,rc.top+(mo.y/H)*rc.height,'还剩 '+mo.hp+' 血','#FFD76E');
+    }
+  }
   function step(){
     if(G.over) return;
     if(!G.paused){
       for(var i=0;i<mons.length;i++){
-        var m=mons[i]; m.x+=m.v; m.wob+=0.08;
-        if(m.x<-60||m.x>W+60){ mons.splice(i,1); i--; }
+        var m=mons[i]; m.x+=m.v; m.wob+=0.09; if(m.hurt>0) m.hurt-=0.08;
+        if(m.x<-70||m.x>W+70){ mons.splice(i,1); i--; }
       }
-      for(var t=0;t<tracers.length;t++){ tracers[t].t+=0.09; if(tracers[t].t>=1){ tracers.splice(t,1); t--; } }
+      for(var b=0;b<bullets.length;b++){
+        var bl=bullets[b];
+        bl.trail.push({x:bl.x,y:bl.y});
+        if(bl.trail.length>7) bl.trail.shift();
+        bl.x+=bl.vx; bl.y+=bl.vy;
+        var hit=null,hd=1e9;
+        for(var j=0;j<mons.length;j++){
+          var mm=mons[j];
+          var d=(mm.x-bl.x)*(mm.x-bl.x)+(mm.y-bl.y)*(mm.y-bl.y);
+          if(d<(mm.r+10)*(mm.r+10)&&d<hd){ hd=d; hit=mm; }
+        }
+        if(hit){
+          var rc=cv.getBoundingClientRect();
+          boom(bl.x,bl.y,false);
+          bullets.splice(b,1); b--;
+          killAt(hit,rc);
+          continue;
+        }
+        if(bl.x<-20||bl.x>W+20||bl.y<-20||bl.y>H+20||(bl.x-bl.tx)*(bl.x-bl.tx)+(bl.y-bl.ty)*(bl.y-bl.ty)<200){
+          boom(bl.x,bl.y,false);
+          bullets.splice(b,1); b--;
+        }
+      }
+      for(var d2=0;d2<drops.length;d2++){
+        var dp=drops[d2]; dp.y+=dp.v; dp.t+=0.02;
+        if(dp.y>H+30){ drops.splice(d2,1); d2--; }
+      }
       for(var q=0;q<parts.length;q++){
-        var pt=parts[q]; pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=0.12; pt.t+=0.05;
+        var pt=parts[q];
+        if(pt.ring){ pt.t+=0.05; }
+        else{ pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=0.12; pt.t+=0.04; }
         if(pt.t>=1){ parts.splice(q,1); q--; }
       }
     }
@@ -1884,30 +1971,57 @@ function arGameA(G,stage){
     ctx.textAlign='center'; ctx.textBaseline='middle';
     for(var i=0;i<mons.length;i++){
       var m=mons[i];
-      ctx.font=(m.type==='boss'?40:30)+'px serif';
-      ctx.fillText(m.face,m.x,m.y+Math.sin(m.wob)*5);
+      var bob=Math.sin(m.wob)*6;
+      if(m.hurt>0) ctx.globalAlpha=0.5+0.5*Math.abs(Math.sin(m.hurt*20));
+      ctx.font=(m.type==='boss'?54:(m.type==='boom'?34:44))+'px serif';
+      ctx.fillText(m.face,m.x,m.y+bob);
+      ctx.globalAlpha=1;
+      if(m.maxhp>1){
+        var bw=m.type==='boss'?80:44;
+        ctx.fillStyle='rgba(0,0,0,.4)';
+        ctx.fillRect(m.x-bw/2,m.y+bob-m.r/2-10,bw,7);
+        ctx.fillStyle=m.hurt>0?'#FF8FB0':'#9FF3B0';
+        ctx.fillRect(m.x-bw/2,m.y+bob-m.r/2-10,bw*Math.max(0,m.hp/m.maxhp),7);
+      }
     }
-    for(var t=0;t<tracers.length;t++){
-      var tr=tracers[t];
-      ctx.strokeStyle='rgba(255,215,110,'+(1-tr.t)+')'; ctx.lineWidth=2.5;
-      ctx.beginPath(); ctx.moveTo(W/2,H-10); ctx.lineTo(tr.x2,tr.y2); ctx.stroke();
+    for(var d2=0;d2<drops.length;d2++){
+      var dp=drops[d2];
+      ctx.font='26px serif'; ctx.fillText(dp.face,dp.x,dp.y);
+    }
+    /* 大颗魔法星星弹丸 + 发光拖尾 */
+    for(var b=0;b<bullets.length;b++){
+      var bl=bullets[b];
+      for(var t=0;t<bl.trail.length;t++){
+        ctx.globalAlpha=(t+1)/bl.trail.length*0.5;
+        ctx.fillStyle='#B98BFF';
+        ctx.beginPath(); ctx.arc(bl.trail[t].x,bl.trail[t].y,6*(t+1)/bl.trail.length,0,6.28); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      ctx.fillStyle='#FFD76E';
+      ctx.beginPath(); ctx.arc(bl.x,bl.y,9,0,6.28); ctx.fill();
+      ctx.fillStyle='#FFF3B0';
+      ctx.beginPath(); ctx.arc(bl.x,bl.y,5,0,6.28); ctx.fill();
+      ctx.strokeStyle='rgba(255,215,110,.8)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(bl.x,bl.y,12+Math.sin(performance.now()/60)*2,0,6.28); ctx.stroke();
     }
     for(var q=0;q<parts.length;q++){
       var pt=parts[q];
-      ctx.globalAlpha=1-pt.t; ctx.fillStyle=pt.c;
-      ctx.beginPath(); ctx.arc(pt.x,pt.y,3.4,0,6.28); ctx.fill();
+      if(pt.ring){
+        ctx.globalAlpha=1-pt.t; ctx.strokeStyle=pt.c; ctx.lineWidth=3.5;
+        ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.ring*pt.t+6,0,6.28); ctx.stroke();
+      }else{
+        ctx.globalAlpha=1-pt.t; ctx.fillStyle=pt.c;
+        ctx.beginPath(); ctx.arc(pt.x,pt.y,4.2,0,6.28); ctx.fill();
+      }
     }
     ctx.globalAlpha=1;
-    ctx.font='28px serif';
-    ctx.fillText('🪄',W/2,H-12);
+    /* 魔法杖 + 底部光晕 */
+    var grd=ctx.createLinearGradient(0,H-40,0,H);
+    grd.addColorStop(0,'rgba(185,139,255,0)'); grd.addColorStop(1,'rgba(185,139,255,.35)');
+    ctx.fillStyle=grd; ctx.fillRect(0,H-40,W,40);
+    ctx.font='34px serif';
+    ctx.fillText('🪄',wand.x,wand.y);
   }
-  G.timers.push(setInterval(function(){
-    if(G.over||G.paused) return;
-    var p=(G.dur-G.left)/G.dur;
-    if(G.wave<4&&p>=[0.25,0.5,0.75,0.9][G.wave]){
-      G.wave++; arAddScore(G,20); arComboTxt('🎉 第'+G.wave+'波怪兽来了 +20 分'); arBeep(660,150,'triangle');
-    }
-  },1000));
   spawn(); step();
 }
 
@@ -1967,7 +2081,7 @@ function arGameB(G,stage){
     +'<div class="ar-dz-right"><div class="ar-dz-tabs" id="dzTabs"></div>'
     +'<div class="ar-dz-opts" id="dzOpts"></div>'
     +'<button class="btn pink" id="dzDone">✨ 完成造型</button>'
-    +'<div class="ar-tip">看任务卡片，给月亮公主换上指定的裙子和配饰，点「完成造型」拿高分！每轮都有新任务，语音还会夸你哦～</div></div></div>');
+    +'<div class="ar-tip">看任务卡片，把公主打扮成指定造型，点「完成造型」！<b>完全一致就通关</b>进入下一关，任务会越来越复杂（后面要连发型也要对哦）～</div></div></div>');
   var TABS=[{k:'hair',n:'💇 发型'},{k:'dress',n:'👗 裙子'},{k:'acc',n:'👑 配饰'},{k:'scene',n:'🏞 场景'}];
   function dataOf(t){ return t==='hair'?DZ_HAIR:(t==='dress'?DZ_DRESS:(t==='acc'?DZ_ACC:DZ_SCENE)); }
   function renderTabs(){
@@ -2007,18 +2121,33 @@ function arGameB(G,stage){
   }
   function newMission(){
     var d=Math.floor(Math.random()*DZ_DRESS.length), a=Math.floor(Math.random()*DZ_ACC.length);
-    mission={d:d,a:a};
-    $('dzMission').innerHTML='📜 本轮任务：穿「<b>'+DZ_DRESS[d].n+'</b>」+ 戴「<b>'+DZ_ACC[a].n+'</b>」';
+    mission={d:d,a:a,hair:G.level>=3?Math.floor(Math.random()*DZ_HAIR.length):-1};
+    var txt='📜 第 '+G.level+' 关任务：穿「<b>'+DZ_DRESS[d].n+'</b>」+ 戴「<b>'+DZ_ACC[a].n+'</b>」';
+    if(mission.hair>=0) txt+=' + 发型「<b>'+DZ_HAIR[mission.hair].n+'</b>」';
+    $('dzMission').innerHTML=txt;
   }
   $('dzDone').addEventListener('click',function(){
     if(G.over||G.paused||!mission) return;
     var hitD=(cur.dress===mission.d), hitA=(cur.acc===mission.a);
-    var gain=8+((hitD&&hitA)?30:((hitD||hitA)?12:0));
-    arAddScore(G,gain);
-    arComboTxt(hitD&&hitA?'🎉 任务完美达成 +'+gain+' 分！':((hitD||hitA)?'✨ 任务部分达成 +'+gain+' 分':'✨ 造型完成 +'+gain+' 分'));
-    arBeep(880,160,'triangle');
-    praise();
-    newMission();
+    var hitH=mission.hair<0?true:(cur.hair===mission.hair);
+    var parts=0; if(hitD) parts++; if(hitA) parts++;
+    var allRight=hitD&&hitA&&hitH;
+    if(allRight){
+      var lv=G.level, bonus=40+lv*10;
+      arAddScore(G,bonus);
+      arComboTxt('🎉 完美达成任务 +'+bonus+' 分！');
+      arBeep(880,160,'triangle');
+      praise();
+      arSetLevel(G,lv+1);
+      mission=null;
+      arLevelUp(G,lv,bonus,function(){ newMission(); });
+    }else{
+      var gain=6+parts*10;
+      arAddScore(G,gain);
+      arComboTxt('✨ 差一点点！有 '+parts+' 项对了 +'+gain+' 分，再看看任务卡～');
+      arBeep(520,120,'triangle');
+      cheer();
+    }
   });
   renderTabs(); renderOpts(); renderDoll(); newMission();
 }
@@ -2026,9 +2155,9 @@ function arGameB(G,stage){
 /* —— 游戏 C：月光消消乐（三消）—— */
 function arGameC(G,stage){
   var M=8, EMO=['🌟','🌙','💖','🦋','🍬','⭐'], NEMO=EMO.length;
-  var board=[], sel=null, busy=false;
+  var board=[], sel=null, busy=false, target=100, moves=24;
   stage.insertAdjacentHTML('beforeend','<div class="m3-wrap" id="m3Wrap"></div>'
-    +'<div class="ar-tip">💎 点一颗宝石，再点旁边的宝石交换位置；横着或竖着 3 个连成线就消除！<br>连锁反应分数翻倍：2 连锁 ×2 · 3 连锁 ×3 · 没路走会自动洗牌，放心玩～</div>');
+    +'<div class="ar-tip">💎 相邻宝石换位置，横竖 3 个连线就消除！<br><b id="arGoal">本关目标 100 分</b> · <b id="arMoves">步数 24</b> · 达标就通关进入下一关（目标更高但步数一样），步数用完本局结束<br>连锁反应分数翻倍：2 连锁 ×2 · 3 连锁 ×3 · 没路走自动洗牌～</div>');
   var wrap=$('m3Wrap');
   function rndEmo(){ return Math.floor(Math.random()*NEMO); }
   function matches(){
@@ -2090,6 +2219,10 @@ function arGameC(G,stage){
       (function(b){ b.addEventListener('click',function(){ tap(Number(b.getAttribute('data-r')),Number(b.getAttribute('data-c'))); }); })(btns[i]);
     }
   }
+  function goalHud(){
+    var g=$('arGoal'); if(g) g.textContent='本关 '+G.lvPts+'/'+target+' 分（第 '+G.level+' 关）';
+    var m=$('arMoves'); if(m) m.textContent='步数 '+moves;
+  }
   function tap(r,c){
     if(busy||G.over||G.paused) return;
     if(sel&&sel[0]===r&&sel[1]===c){ sel=null; render(); return; }
@@ -2098,7 +2231,7 @@ function arGameC(G,stage){
       if(dr+dc===1){
         var a=sel; sel=null;
         var t=board[a[0]][a[1]]; board[a[0]][a[1]]=board[r][c]; board[r][c]=t;
-        if(matches().length){ busy=true; render(); arBeep(700,80); resolve(1); }
+        if(matches().length){ busy=true; moves--; goalHud(); render(); arBeep(700,80); resolve(1); }
         else{
           var t2=board[a[0]][a[1]]; board[a[0]][a[1]]=board[r][c]; board[r][c]=t2;
           arBeep(180,140,'square'); render();
@@ -2112,12 +2245,24 @@ function arGameC(G,stage){
     var ms=matches();
     if(!ms.length){
       busy=false;
+      if(G.lvPts>=target){
+        var lv=G.level, bonus=25+lv*5;
+        arAddScore(G,bonus);
+        arSetLevel(G,lv+1);
+        target=100+(G.level-1)*60;
+        G.lvPts=0; moves=24;
+        goalHud();
+        arLevelUp(G,lv,bonus,function(){});
+        return;
+      }
+      if(moves<=0){ arSettle(G,false,'步数用完了'); return; }
       if(!hasMove()){ toast('没有能消除的组合啦，自动洗牌～'); shuffleBoard(0); }
       return;
     }
     var mult=chain>=3?3:(chain===2?2:1);
     var gain=ms.length*5*mult;
     arAddScore(G,gain);
+    G.lvPts+=gain; goalHud();
     if(chain>=2) arComboTxt('💥 连锁 x'+chain+'！+'+gain);
     arBeep(700+chain*120,90,'triangle');
     var btns=wrap.querySelectorAll('.m3c');
@@ -2146,33 +2291,30 @@ function arGameC(G,stage){
     if(matches().length||!hasMove()) shuffleBoard(guard+1);
     render();
   }
-  build();
+  build(); goalHud();
 }
 
-/* —— 游戏 D：弹珠打怪兽（打砖块）—— */
+/* —— 游戏 D：弹珠打怪兽（打砖块 · 闯关制）—— */
 function arGameD(G,stage){
-  var balls=30, level=1, bricks=[], bw=0, bh=30, cols=6, rows=3;
+  var balls=30, bricks=[], bw=0, bh=30, cols=6, rows=3;
   var W=560, H=420;
   stage.insertAdjacentHTML('beforeend','<canvas class="ar-cv" id="arCv" width="560" height="420"></canvas>'
     +'<div class="ar-ctrl pink"><button id="arDL">◀ 左移</button><button id="arDR">右移 ▶</button></div>'
-    +'<div class="ar-tip">🔮弹珠还有 <b id="arBalls">30</b> 颗　👾正在撞 <b id="arWall">第 1 面墙</b>　整墙撞碎 +20 分并补 5 颗弹珠！<br>电脑按 ←→ 键 / 空格发射 / 鼠标滑动 · 手机拖动或点按钮</div>');
+    +'<div class="ar-tip">🔮弹珠还有 <b id="arBalls">30</b> 颗　🚩 撞碎整面怪兽墙就<b>通关</b>：+奖励分 +5 颗弹珠，下一关墙更厚、弹珠更快！<br>电脑按 ←→ 键 / 空格发射 / 鼠标滑动 · 手机拖动或点按钮</div>');
   var cv=$('arCv'), ctx=cv.getContext('2d');
   var paddle={w:96,h:14,x:W/2-48,y:H-26};
   var ball={x:W/2,y:H-44,r:8,dx:3,dy:-4,stuck:true};
   function buildWall(){
-    var p=(G.dur-G.left)/G.dur;
-    rows=3+Math.min(3,level-1);
+    rows=3+Math.min(4,G.level-1);
     bw=(W-40)/cols; bricks=[];
     var faces=['👾','👻','👹','🦇'];
     for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
       bricks.push({x:20+c*bw,y:36+r*(bh+8),w:bw-8,h:bh,face:faces[r%4],alive:true});
-    var w=$('arWall'); if(w) w.textContent='第 '+level+' 面墙';
   }
   function resetBall(){
-    var p=(G.dur-G.left)/G.dur;
     ball.stuck=true; ball.x=paddle.x+paddle.w/2; ball.y=paddle.y-14;
-    var sp=Math.min(5.6,3+p*1.6);
-    ball.dx=sp*(Math.random()<.5?-1:1); ball.dy=-(4+p*1.4);
+    var sp=Math.min(6.4,3+(G.level-1)*0.3);
+    ball.dx=sp*(Math.random()<.5?-1:1); ball.dy=-(3.8+(G.level-1)*0.22);
   }
   function draw(){
     ctx.clearRect(0,0,W,H);
@@ -2237,11 +2379,12 @@ function arGameD(G,stage){
           var fromSide=Math.abs(ball.x-(b.x+b.w/2))>b.w/2;
           if(fromSide) ball.dx*=-1; else ball.dy*=-1;
           if(!bricks.some(function(x){return x.alive;})){
-            arAddScore(G,20); level++; balls=Math.min(80,balls+5);
+            var lv=G.level, bonus=20+lv*5;
+            arAddScore(G,bonus);
+            arSetLevel(G,lv+1);
+            balls=Math.min(80,balls+5);
             var bEl2=$('arBalls'); if(bEl2) bEl2.textContent=balls;
-            arComboTxt('🎉 第'+(level-1)+'面墙碎啦！+20 分 补 5 弹珠');
-            arBeep(880,200,'triangle');
-            buildWall(); resetBall();
+            arLevelUp(G,lv,bonus,function(){ buildWall(); resetBall(); });
           }
           break;
         }
@@ -2900,6 +3043,7 @@ function onClick(e){
   if(act==='ar-dur'){ state.arDur=Number(el.getAttribute('data-d'))||15; saveLocal(); arOpen(); return; }
   if(act==='ar-pick'){ arPick(el.getAttribute('data-g')); return; }
   if(act==='ar-pause'){ arPause(); return; }
+  if(act==='ar-lvnext'){ arLvNext(); return; }
   if(act==='ar-resume'){ arResume(); return; }
   if(act==='ar-quit'){ arResume(); if(AR) arSettle(AR,false,'提前结束'); return; }
   if(act==='ar-again'){ var ag=AR?AR.id:null; arCloseAll(); if(ag) arPick(ag); return; }
