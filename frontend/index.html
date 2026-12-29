@@ -1175,6 +1175,8 @@ function $(id){ return document.getElementById(id); }
 function escapeHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function rnd(n){ return Math.floor(Math.random()*n); }
 function shuffle(a){ var b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=rnd(i+1),t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+/* 选项随机排列：让同一道题每次出现时选项顺序都不一样 */
+function permOpts(n){ var p=[]; for(var i=0;i<n;i++) p.push(i); return shuffle(p); }
 function pad(n){ return n<10?'0'+n:''+n; }
 function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
@@ -1394,12 +1396,15 @@ function wrongQuestion(item){
 }
 /* 错题练习的答题展示状态（内存态，不进存档） */
 var wPick={};
+/* 错题选项随机排列：每题独立洗牌，本次打开页面内保持稳定 */
+var WPERM={};
 function wrongAnswer(k,idx){
   var wb=state.wrongBook, item=null;
   for(var i=0;i<wb.length;i++){ if(wb[i].k===k){ item=wb[i]; break; } }
   if(!item) return;
   var q=wrongQuestion(item); if(!q) return;
-  var ok=(idx===q[2]);
+  if(!WPERM[k]||WPERM[k].length!==q[1].length) WPERM[k]=permOpts(q[1].length);
+  var ok=(WPERM[k][idx]===q[2]);
   wPick[k]={picked:idx,ok:ok};
   if(ok){
     item.ok++; state.right++; addExp(5); state.stars+=1; addHearts(1);
@@ -1432,11 +1437,13 @@ function renderWrong(){
     var it=wb[i], q=wrongQuestion(it);
     if(!q){ continue; }
     var pk=wPick[it.k];
+    if(!WPERM[it.k]||WPERM[it.k].length!==q[1].length) WPERM[it.k]=permOpts(q[1].length);
+    var pm=WPERM[it.k];
     var opts='';
-    for(var j=0;j<q[1].length;j++){
-      var cls='';
-      if(pk){ if(j===q[2]) cls=' right'; else if(j===pk.picked) cls=' wrong'; }
-      opts+='<button class="opt'+cls+'" data-act="wrong-ans" data-k="'+escapeHtml(it.k)+'" data-i="'+j+'">'+escapeHtml(q[1][j])+'</button>';
+    for(var j=0;j<pm.length;j++){
+      var oi=pm[j], cls='';
+      if(pk){ if(oi===q[2]) cls=' right'; else if(oi===pk.picked) cls=' wrong'; }
+      opts+='<button class="opt'+cls+'" data-act="wrong-ans" data-k="'+escapeHtml(it.k)+'" data-i="'+j+'">'+escapeHtml(q[1][oi])+'</button>';
     }
     var expHtml=pk?'<div class="wi-exp"><b>'+(pk.ok?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>':'';
     items+='<div class="wrong-item"><div class="wi-head">'
@@ -1523,18 +1530,20 @@ function readStartQuiz(ci){
   var g=String(state.grade), s=state.subject;
   var ch=chapUnit(g,s,ci); if(!ch) return;
   state.readCards=null;
-  state.readQuiz={ci:ci,qi:0,picked:-1,right:0,wrongN:0};
+  state.readQuiz={ci:ci,order:shuffle(ch.qs.map(function(_,i){return i;})),
+    qi:0,picked:-1,perm:permOpts(ch.qs[0][1].length),right:0,wrongN:0};
   saveLocal(); goView('read');
 }
 function renderReadQuiz(){
   var v=$('view-read'), g=String(state.grade), s=state.subject, Q=state.readQuiz;
   var ch=chapUnit(g,s,Q.ci);
   if(!ch){ state.readQuiz=null; renderRead(); return; }
-  var q=ch.qs[Q.qi];
+  if(!Q.order||!Q.perm){ Q.order=shuffle(ch.qs.map(function(_,i){return i;})); Q.perm=permOpts(ch.qs[0][1].length); }
+  var q=ch.qs[Q.order[Q.qi]];
   if(Q.picked<0){
     var opts='';
-    for(var i=0;i<q[1].length;i++){
-      opts+='<button class="opt" data-act="read-answer" data-i="'+i+'">'+escapeHtml(q[1][i])+'</button>';
+    for(var i=0;i<Q.perm.length;i++){
+      opts+='<button class="opt" data-act="read-answer" data-i="'+i+'">'+escapeHtml(q[1][Q.perm[i]])+'</button>';
     }
     setHTML(v,'<div class="card"><div class="rd-head"><h3>'+escapeHtml(ch.n)+' · 练习</h3>'
       +'<button class="btn ghost sm" data-act="read-list">返回章节</button></div>'
@@ -1544,7 +1553,7 @@ function renderReadQuiz(){
       +'<div class="opts">'+opts+'</div>'
       +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="read-speak-q">🔊 朗读题目</button><button class="btn ghost sm" data-act="tts-speed">语速 '+ttsRateLabel()+'</button></div></div></div>');
   }else{
-    var ok=(Q.picked===q[2]);
+    var ok=(Q.perm[Q.picked]===q[2]);
     setHTML(v,'<div class="card"><div class="rd-head"><h3>'+escapeHtml(ch.n)+' · 练习</h3>'
       +'<button class="btn ghost sm" data-act="read-list">返回章节</button></div>'
       +'<div class="quiz-q"><div class="q-title">'+escapeHtml(q[0])+'</div>'
@@ -1556,15 +1565,15 @@ function renderReadQuiz(){
 function readAnswer(idx){
   var Q=state.readQuiz; if(!Q||Q.picked>=0) return;
   var g=String(state.grade), s=state.subject;
-  var q=chapUnit(g,s,Q.ci).qs[Q.qi];
-  var ok=(idx===q[2]);
+  var q=chapUnit(g,s,Q.ci).qs[Q.order[Q.qi]];
+  var ok=(Q.perm[idx]===q[2]);
   Q.picked=idx;
   if(ok){
     Q.right++; state.right++; addExp(5); state.stars+=1; addHearts(1);
     bumpTask('answer',1); praise();
   }else{
     Q.wrongN++; state.wrong++; addExp(2); cheer();
-    recordWrongChap(g,s,Q.ci,Q.qi);
+    recordWrongChap(g,s,Q.ci,Q.order[Q.qi]);
   }
   checkBadges(); saveState(); renderReadQuiz(); renderStars(); renderHearts();
 }
@@ -1589,7 +1598,9 @@ function readNext(){
     if(state.hearts>=HEART_GOAL && !state.gameOffered){ addHearts(0); }
     return;
   }
-  Q.qi++; Q.picked=-1; saveLocal(); renderReadQuiz();
+  Q.qi++; Q.picked=-1;
+  Q.perm=permOpts(ch.qs[Q.order[Q.qi]][1].length);
+  saveLocal(); renderReadQuiz();
 }
 
 /* ===== 月光记忆翻牌 · 游乐园小游戏 ===== */
@@ -2693,6 +2704,7 @@ function startBattle(g,s,u){
   if(!unit) return;
   state.battle={
     g:g,s:s,u:u,qi:0,order:shuffle(unit.qs.map(function(_,i){return i;})),
+    perm:permOpts(unit.qs[0][1].length),
     heroHP:100,monHP:100,right:0,wrong:0,combo:0,maxCombo:0,
     picked:-1,msg:'豆豆战士登场！答对课本知识即可释放月光必杀技～',end:false,win:false
   };
@@ -2702,7 +2714,8 @@ function startBattle(g,s,u){
 function battleAnswer(idx){
   var B=state.battle; if(!B||B.end||B.picked>=0) return;
   var unit=unitsOf(B.g,B.s)[B.u], q=unit.qs[B.order[B.qi]];
-  var ok=(idx===q[2]);
+  if(!B.perm||B.perm.length!==q[1].length) B.perm=permOpts(q[1].length);
+  var ok=(B.perm[idx]===q[2]);
   B.picked=idx;
   if(ok){
     B.right++; B.combo++; if(B.combo>B.maxCombo) B.maxCombo=B.combo;
@@ -2740,6 +2753,7 @@ function battleNext(){
     checkBadges();
   }else{
     B.qi++; B.picked=-1; B.msg='继续战斗！第 '+(B.qi+1)+' 题';
+    B.perm=permOpts(unit.qs[B.order[B.qi]][1].length);
   }
   saveState(); refreshAll();
 }
@@ -2755,17 +2769,18 @@ function renderBattle(){
   }
   var unit=unitsOf(B.g,B.s)[B.u];
   var q=unit.qs[B.order[B.qi]];
+  if(!B.perm||B.perm.length!==q[1].length) B.perm=permOpts(q[1].length);
   var opts='';
   if(!B.end){
-    for(var i=0;i<q[1].length;i++){
-      var cls='';
-      if(B.picked>=0){ if(i===q[2]) cls=' right'; else if(i===B.picked) cls=' wrong'; }
-      opts+='<button class="opt'+cls+'" data-act="answer" data-i="'+i+'">'+escapeHtml(q[1][i])+'</button>';
+    for(var i=0;i<B.perm.length;i++){
+      var oi=B.perm[i], cls='';
+      if(B.picked>=0){ if(oi===q[2]) cls=' right'; else if(oi===B.picked) cls=' wrong'; }
+      opts+='<button class="opt'+cls+'" data-act="answer" data-i="'+i+'">'+escapeHtml(q[1][oi])+'</button>';
     }
   }
   var explain='';
   if(B.picked>=0 && !B.end){
-    explain='<div class="explain show"><b>'+(B.picked===q[2]?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>'
+    explain='<div class="explain show"><b>'+(B.perm[B.picked]===q[2]?'答对啦！':'正确答案是：'+escapeHtml(q[1][q[2]]))+'</b><br>'+escapeHtml(q[3])+'</div>'
       +'<div class="btn-row" style="margin-top:14px;justify-content:flex-end"><button class="btn pink" data-act="bnext">'+(B.qi+1>=B.order.length||B.monHP<=0||B.heroHP<=0?'结算战斗':'下一题')+'</button></div>';
   }
   var endBox='';
@@ -2786,12 +2801,12 @@ function renderBattle(){
       +'<div class="btn-row" style="margin-top:10px"><button class="btn ghost sm" data-act="speak-q">🔊 朗读题目</button><button class="btn ghost sm" data-act="tts-speed">语速 '+ttsRateLabel()+'</button></div>'
       +explain+'</div>';
   }
-  var arena='<div class="battle-arena'+(B.picked===q[2]?' transforming':'')+'">'
+  var arena='<div class="battle-arena'+(B.perm[B.picked]===q[2]?' transforming':'')+'">'
     +'<div class="battle-row">'
     +'<div class="fighter">'+heroSVG(84)+'<div class="nm">豆豆战士 · Lv.'+state.lv+'</div>'
     +'<div class="hp-wrap"><div class="hp-fill hero" style="width:'+B.heroHP+'%"></div></div><div class="hp-txt">HP '+B.heroHP+'/100</div></div>'
     +'<div class="vs">VS</div>'
-    +'<div class="fighter'+(B.picked===q[2]?' hit-flash':'')+'" id="monsterBox">'+monsterSVG(84,B.u)+'<div class="nm">'+escapeHtml(unit.boss)+'</div>'
+    +'<div class="fighter'+(B.perm[B.picked]===q[2]?' hit-flash':'')+'" id="monsterBox">'+monsterSVG(84,B.u)+'<div class="nm">'+escapeHtml(unit.boss)+'</div>'
     +'<div class="hp-wrap"><div class="hp-fill monster" style="width:'+B.monHP+'%"></div></div><div class="hp-txt">HP '+B.monHP+'/100</div></div>'
     +'</div><div class="battle-msg">'+escapeHtml(B.msg)+'</div></div>';
   setHTML(v, '<div class="card"><div class="card-h"><h3>'+escapeHtml(unit.u)+'</h3>'
@@ -2856,11 +2871,11 @@ function renderSync(){
     +'<div class="note">进度保存在资料库数据表中并实时双向同步；断网时自动暂存本机，恢复后可点「立即从云端拉取」。档案码只是区分进度，不是密码，请勿写入真实姓名等隐私。</div></div>'
     +'<div class="card"><div class="card-h"><h3>数据备份与重置</h3></div>'
     +'<div class="btn-row"><button class="btn mint sm" data-act="export">导出 JSON 备份</button>'
-    +'<button class="btn blue sm" data-act="import">导入恢复</button>'
-    +'<button class="btn ghost sm" data-act="cleardemo">清空示例数据</button>'
-    +'<button class="btn ghost sm" data-act="reset">重置全部</button></div>'
+    +'<button class="btn blue sm" data-act="import">导入恢复</button></div>'
+    +'<div class="btn-row" style="margin-top:8px"><button class="btn ghost sm" data-act="reset">🔄 恢复到初始状态</button>'
+    +'<button class="btn pink sm" data-act="newprofile">👧 给新孩子开新档</button></div>'
     +'<input type="file" id="fileIn" accept="application/json,.json" style="display:none">'
-    +'<div class="note">数据积累较多时建议导出一份本地快照。导入支持任意条数，不设上限。</div></div>');
+    +'<div class="note">「恢复初始」把当前档案的等级/星星/通关记录/点读掌握/错题本全部清零；「开新档」生成全新档案码给另一个孩子用，旧进度只要记下档案码随时能切回来。</div></div>');
 }
 function renderSyncChip(){
   var s=Sync.status(), el=$('syncChip');
@@ -3074,7 +3089,7 @@ function onClick(e){
   if(act==='read-speak-q'){
     var Q=state.readQuiz; if(!Q) return;
     var q2=chapUnit(String(state.grade),state.subject,Q.ci);
-    if(q2){ var qq=q2.qs[Q.qi]; speak(qq[0]+'。'+qq[1].join('，')+'。', null, state.subject); }
+    if(q2){ var qq=q2.qs[Q.order ? Q.order[Q.qi] : Q.qi]; speak(qq[0]+'。'+qq[1].join('，')+'。', null, state.subject); }
     return;
   }
   if(act==='read-answer'){ readAnswer(Number(el.getAttribute('data-i'))); return; }
@@ -3124,11 +3139,20 @@ function onClick(e){
     return;
   }
   if(act==='reset'){
-    confirmBox('重置全部数据','所有等级、星星、徽章和通关记录都会消失，且无法恢复。建议先导出备份。确定重置吗？',function(){
+    confirmBox('恢复到初始状态','当前档案的等级、星星、爱心、通关记录、点读「已掌握」、错题本全部清零，从第 1 级重新开始（档案码不变）。确定吗？',function(){
       try{ localStorage.removeItem(LS_KEY); }catch(e){}
       var code=state.code;
       state=defaultState(); state.code=code; state.demo=false;
-      ensureDaily(); saveState(); refreshAll(); toast('已重置');
+      ensureDaily(); saveState(); refreshAll(); toast('已恢复到初始状态，重新出发！');
+    });
+    return;
+  }
+  if(act==='newprofile'){
+    confirmBox('给新孩子开新档','会生成一个全新的档案码，等级、星星、通关记录、错题本全部从零开始，和现在的进度互不影响。<br><br>💡 想找回现在的进度，只要在同步设置里把档案码改回原来的就能切回来。确定开新档吗？',function(){
+      try{ localStorage.removeItem(LS_KEY); }catch(e){}
+      state=defaultState(); state.demo=false;
+      ensureDaily(); saveState(); refreshAll(); goView('map');
+      toast('新档案已开启：'+state.code+'（记下这个码哦）');
     });
     return;
   }
