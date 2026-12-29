@@ -350,18 +350,18 @@ img{max-width:100%;height:auto}
 .ar-dz-mission{background:rgba(255,215,110,.14);border:2px dashed #FFD76E;border-radius:14px;padding:10px 14px;color:#FFE9A8;font-weight:800;font-size:15px;line-height:1.7}
 .ar-dz-doll{position:relative;border-radius:20px;padding:12px;height:min(54vh,470px);overflow:hidden;transition:background .4s}
 .ar-dz-doll svg{width:100%;height:100%;display:block}
-.sc-moon{background:linear-gradient(180deg,#101A3E,#2A2C6E)}
-.sc-moon::before{content:'🏰';position:absolute;top:10px;left:12px;font-size:46px}
-.sc-moon::after{content:'🌙✨';position:absolute;top:12px;right:14px;font-size:28px}
-.sc-stage{background:linear-gradient(180deg,#3A1560,#8A3E9E)}
-.sc-stage::before{content:'🎪';position:absolute;top:10px;left:12px;font-size:46px}
-.sc-stage::after{content:'✨⭐✨';position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:24px}
-.sc-garden{background:linear-gradient(180deg,#9BD8F0,#C4ECC9)}
-.sc-garden::before{content:'🌸🌷🌸';position:absolute;bottom:8px;left:12px;font-size:28px}
-.sc-garden::after{content:'🦋';position:absolute;top:14px;right:16px;font-size:34px}
-.sc-sky{background:linear-gradient(180deg,#8EC9FF,#EAF4FF)}
-.sc-sky::before{content:'☁️';position:absolute;top:12px;left:16px;font-size:40px}
-.sc-sky::after{content:'🌤️☁️';position:absolute;bottom:10px;right:14px;font-size:30px}
+.sc-moon{background:radial-gradient(circle at 78% 18%,rgba(255,244,180,.35),transparent 34%),linear-gradient(180deg,#131C46,#3A2C7E)}
+.sc-moon::before{content:'🏰';position:absolute;bottom:14px;left:10px;font-size:52px;opacity:.92}
+.sc-moon::after{content:'🌙';position:absolute;top:14px;right:16px;font-size:40px;filter:drop-shadow(0 0 12px #FFE9A8)}
+.sc-stage{background:radial-gradient(circle at 50% 30%,rgba(255,215,110,.28),transparent 42%),linear-gradient(180deg,#4A1670,#A34FB8)}
+.sc-stage::before{content:'🎪';position:absolute;bottom:12px;left:12px;font-size:52px;opacity:.92}
+.sc-stage::after{content:'⭐ ✨ ⭐';position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:22px;letter-spacing:6px}
+.sc-garden{background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.5),transparent 40%),linear-gradient(180deg,#A8DCF2,#C9ECC9)}
+.sc-garden::before{content:'🌸 🌷 🌼';position:absolute;bottom:12px;left:12px;font-size:30px}
+.sc-garden::after{content:'🦋';position:absolute;top:16px;right:18px;font-size:38px}
+.sc-sky{background:radial-gradient(circle at 80% 80%,rgba(255,230,150,.4),transparent 40%),linear-gradient(180deg,#7FB9F5,#E8F4FF)}
+.sc-sky::before{content:'☁️';position:absolute;top:12px;left:16px;font-size:44px;opacity:.95}
+.sc-sky::after{content:'🌤️';position:absolute;bottom:14px;right:16px;font-size:36px}
 .ar-dz-tabs{display:flex;gap:8px}
 .ar-dz-tabs button{flex:1;font-size:15px;font-weight:900;padding:10px 4px;border:none;border-radius:12px;background:#3A2F5E;color:#E8E0FF;cursor:pointer}
 .ar-dz-tabs button.on{background:linear-gradient(135deg,#F08BC0,#C85AE8);color:#fff}
@@ -2027,28 +2027,28 @@ function arGameA(G,stage){
 
 /* —— 游戏 B：月光公主换装（创意装扮）—— */
 var DZ_HAIR=[
- {n:'月光长直',c:'#6B4A2B',back:'<path d="M68 56 Q68 26 100 26 Q132 26 132 56 L134 158 Q100 172 66 158 Z" fill="#6B4A2B"/>',front:'<path d="M75 58 Q77 38 100 36 Q123 38 125 58 Q110 46 100 48 Q90 46 75 58 Z" fill="#7E5A38"/>'},
- {n:'金色双马尾',c:'#E8B84B',back:'<ellipse cx="60" cy="112" rx="14" ry="42" fill="#E8B84B"/><ellipse cx="140" cy="112" rx="14" ry="42" fill="#E8B84B"/><path d="M74 56 Q74 30 100 30 Q126 30 126 56 L126 84 Q100 96 74 84 Z" fill="#E8B84B"/>',front:'<path d="M76 58 Q78 40 100 38 Q122 40 124 58 Q108 46 100 48 Q92 46 76 58 Z" fill="#F5CE6B"/><circle cx="64" cy="74" r="6" fill="#FF6FAE"/><circle cx="136" cy="74" r="6" fill="#FF6FAE"/>'},
- {n:'元气丸子头',c:'#3C3040',back:'<circle cx="100" cy="20" r="15" fill="#3C3040"/><path d="M74 58 Q74 32 100 32 Q126 32 126 58 L126 80 Q100 90 74 80 Z" fill="#3C3040"/>',front:'<path d="M77 58 Q79 42 100 40 Q121 42 123 58 Q108 48 100 50 Q92 48 77 58 Z" fill="#4A3C50"/>'},
- {n:'甜心波波头',c:'#B4674E',back:'<path d="M70 60 Q70 28 100 28 Q130 28 130 60 L131 92 Q100 100 69 92 Z" fill="#B4674E"/>',front:'<path d="M76 58 Q78 38 100 36 Q122 38 124 58 Q106 46 100 48 Q94 46 76 58 Z" fill="#C97A5E"/>'},
- {n:'梦幻长卷发',c:'#8E5AE8',back:'<circle cx="70" cy="66" r="16" fill="#8E5AE8"/><circle cx="66" cy="92" r="15" fill="#9B6BF0"/><circle cx="68" cy="118" r="14" fill="#8E5AE8"/><circle cx="70" cy="142" r="13" fill="#9B6BF0"/><circle cx="130" cy="66" r="16" fill="#8E5AE8"/><circle cx="134" cy="92" r="15" fill="#9B6BF0"/><circle cx="132" cy="118" r="14" fill="#8E5AE8"/><circle cx="130" cy="142" r="13" fill="#9B6BF0"/><path d="M74 58 Q74 30 100 30 Q126 30 126 58 L126 84 Q100 94 74 84 Z" fill="#7B4FD8"/>',front:'<path d="M77 58 Q79 40 100 38 Q121 40 123 58 Q108 46 100 48 Q92 46 77 58 Z" fill="#A57CF2"/>'},
- {n:'海洋高马尾',c:'#4B78E8',back:'<path d="M112 44 Q148 54 138 122 Q136 152 120 162 Q128 130 120 104 Q114 84 104 72 Z" fill="#4B78E8"/><path d="M74 56 Q74 30 100 30 Q126 30 126 56 L126 82 Q100 92 74 82 Z" fill="#4B78E8"/>',front:'<path d="M76 58 Q78 40 100 38 Q122 40 124 58 Q108 46 100 48 Q92 46 76 58 Z" fill="#6B92F2"/>'}
+ {n:'星夜长直发',c:'#3A2E52',back:'<defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#463868"/><stop offset="1" stop-color="#2A2142"/></linearGradient></defs><path d="M72 76 Q68 22 110 20 Q152 22 148 76 L154 208 Q146 220 132 212 L136 112 L84 112 L88 212 Q74 220 66 208 Z" fill="url(#h1)"/><path d="M78 44 Q90 30 108 28" stroke="#6A5AA0" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>',front:'<path d="M78 64 Q79 33 110 31 Q141 33 142 64 Q131 45 110 47 Q89 45 78 64 Z" fill="#3A2E52"/><path d="M77 58 Q72 84 80 102 Q85 88 83 62 Z" fill="#423662"/><path d="M143 58 Q148 84 140 102 Q135 88 137 62 Z" fill="#423662"/>'},
+ {n:'樱花粉双马尾',c:'#FF9EC0',back:'<defs><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB7D2"/><stop offset="1" stop-color="#F77FB2"/></linearGradient></defs><path d="M72 76 Q68 22 110 20 Q152 22 148 76 L150 96 L70 96 Z" fill="url(#h2)"/><path d="M72 82 Q42 96 38 152 Q36 194 54 210 Q68 200 58 168 Q54 124 76 102 Z" fill="url(#h2)"/><path d="M148 82 Q178 96 182 152 Q184 194 166 210 Q152 200 162 168 Q166 124 144 102 Z" fill="url(#h2)"/><circle cx="64" cy="88" r="7" fill="#FF6FAE"/><circle cx="156" cy="88" r="7" fill="#FF6FAE"/>',front:'<path d="M78 64 Q79 33 110 31 Q141 33 142 64 Q128 44 110 47 Q92 44 78 64 Z" fill="#FFB7D2"/><path d="M100 34 Q110 30 120 34" stroke="#FFD3E4" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ {n:'金色大波浪',c:'#E8B84B',back:'<defs><linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5CE6B"/><stop offset="1" stop-color="#D89A2E"/></linearGradient></defs><path d="M72 76 Q68 22 110 20 Q152 22 148 76 L150 96 L70 96 Z" fill="url(#h3)"/><circle cx="72" cy="106" r="14" fill="url(#h3)"/><circle cx="68" cy="132" r="13" fill="url(#h3)"/><circle cx="72" cy="158" r="12" fill="url(#h3)"/><circle cx="76" cy="182" r="11" fill="url(#h3)"/><circle cx="148" cy="106" r="14" fill="url(#h3)"/><circle cx="152" cy="132" r="13" fill="url(#h3)"/><circle cx="148" cy="158" r="12" fill="url(#h3)"/><circle cx="144" cy="182" r="11" fill="url(#h3)"/><path d="M80 40 Q94 28 112 27" stroke="#FFE9A8" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round"/>',front:'<path d="M78 64 Q79 33 110 31 Q141 33 142 64 Q126 48 108 46 Q92 46 78 64 Z" fill="#F5CE6B"/>'},
+ {n:'月白丸子头',c:'#E8ECF4',back:'<defs><linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F8FC"/><stop offset="1" stop-color="#C9D2E4"/></linearGradient></defs><circle cx="110" cy="14" r="15" fill="url(#h4)"/><circle cx="110" cy="14" r="15" fill="none" stroke="#B98BFF" stroke-width="2" opacity=".7"/><path d="M72 76 Q68 22 110 20 Q152 22 148 76 L150 98 L70 98 Z" fill="url(#h4)"/><rect x="104" y="26" width="12" height="5" rx="2.5" fill="#B98BFF"/>',front:'<path d="M78 64 Q79 33 110 31 Q141 33 142 64 Q130 42 112 44 Q94 46 78 64 Z" fill="#F6F8FC"/><path d="M84 44 Q96 36 108 36" stroke="#DDE6F4" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+ {n:'蓝紫公主卷',c:'#8E5AE8',back:'<defs><linearGradient id="h5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A57CF2"/><stop offset="1" stop-color="#7B4FD8"/></linearGradient></defs><path d="M72 76 Q68 22 110 20 Q152 22 148 76 L150 96 L70 96 Z" fill="url(#h5)"/><circle cx="70" cy="110" r="15" fill="url(#h5)"/><circle cx="66" cy="140" r="14" fill="url(#h5)"/><circle cx="72" cy="168" r="12" fill="url(#h5)"/><circle cx="150" cy="110" r="15" fill="url(#h5)"/><circle cx="154" cy="140" r="14" fill="url(#h5)"/><circle cx="148" cy="168" r="12" fill="url(#h5)"/><path d="M80 40 Q94 28 112 27" stroke="#C9AFFF" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>',front:'<path d="M78 64 Q79 33 110 31 Q141 33 142 64 Q130 42 110 45 Q90 46 78 64 Z" fill="#A57CF2"/>'},
+ {n:'亚麻波波头',c:'#B4674E',back:'<defs><linearGradient id="h6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C97A5E"/><stop offset="1" stop-color="#A0543C"/></linearGradient></defs><path d="M72 78 Q68 22 110 20 Q152 22 148 78 Q148 92 138 98 L134 88 Q128 64 110 64 Q92 64 86 88 L82 98 Q72 92 72 78 Z" fill="url(#h6)"/>',front:'<path d="M78 64 Q79 33 110 31 Q141 33 142 64 Q128 46 110 47 Q92 46 78 64 Z" fill="#C97A5E"/><path d="M86 40 Q98 33 110 33" stroke="#E0A086" stroke-width="2.5" fill="none" stroke-linecap="round"/>'}
 ];
 var DZ_DRESS=[
- {n:'月光蓬蓬裙',c:'#FF9EC0',svg:'<path d="M84 92 L116 92 L134 132 Q144 186 100 202 Q56 186 66 132 Z" fill="#FF9EC0"/><path d="M88 96 L112 96 L122 118 L78 118 Z" fill="#FFB7D2"/><circle cx="100" cy="146" r="12" fill="#FFF3B0"/><circle cx="82" cy="170" r="4" fill="#FFD0E2"/><circle cx="118" cy="172" r="4" fill="#FFD0E2"/><circle cx="100" cy="188" r="4" fill="#FFD0E2"/><rect x="86" y="226" width="10" height="7" rx="3" fill="#E85AB4"/><rect x="104" y="226" width="10" height="7" rx="3" fill="#E85AB4"/>'},
- {n:'水手战士服',c:'#4B78E8',svg:'<path d="M84 92 L116 92 L118 130 L82 130 Z" fill="#4B78E8"/><path d="M84 92 L116 92 L110 104 L90 104 Z" fill="#2E5BC4"/><path d="M80 130 L120 130 L136 178 L100 190 L64 178 Z" fill="#4B78E8"/><path d="M80 138 L120 138 L124 150 L76 150 Z" fill="#3E68D0"/><path d="M80 150 L120 150 L126 166 L74 166 Z" fill="#3E68D0" opacity=".8"/><path d="M92 106 L100 114 L108 106 L100 98 Z" fill="#E8547A"/><circle cx="100" cy="118" r="6" fill="#FF6FAE"/><rect x="86" y="226" width="10" height="7" rx="3" fill="#E8547A"/><rect x="104" y="226" width="10" height="7" rx="3" fill="#E8547A"/>'},
- {n:'星空纱裙',c:'#7B4FD8',svg:'<path d="M86 92 L114 92 L130 150 Q134 200 100 212 Q66 200 70 150 Z" fill="#7B4FD8"/><path d="M86 92 L114 92 L120 114 L80 114 Z" fill="#9B6BF0"/><circle cx="96" cy="136" r="2.6" fill="#FFE28A"/><circle cx="110" cy="152" r="2.6" fill="#FFE28A"/><circle cx="90" cy="168" r="2.6" fill="#FFFFFF"/><circle cx="106" cy="186" r="2.6" fill="#FFE28A"/><circle cx="118" cy="168" r="2.2" fill="#FFFFFF"/><circle cx="84" cy="150" r="2.2" fill="#FFFFFF"/><path d="M92 196 a8 8 0 0 1 16 0" stroke="#B98BFF" stroke-width="3" fill="none"/><rect x="86" y="226" width="10" height="7" rx="3" fill="#5A3BB0"/><rect x="104" y="226" width="10" height="7" rx="3" fill="#5A3BB0"/>'},
- {n:'花园碎花裙',c:'#6FBF8E',svg:'<path d="M84 92 L116 92 L126 140 Q132 192 100 202 Q68 192 74 140 Z" fill="#6FBF8E"/><path d="M88 96 L112 96 L118 114 L82 114 Z" fill="#8AD4A2"/><circle cx="94" cy="132" r="5" fill="#FFFFFF"/><circle cx="94" cy="132" r="2" fill="#FFD76E"/><circle cx="112" cy="156" r="5" fill="#FF9EC0"/><circle cx="112" cy="156" r="2" fill="#FFFFFF"/><circle cx="88" cy="170" r="5" fill="#FFFFFF"/><circle cx="88" cy="170" r="2" fill="#FFD76E"/><circle cx="106" cy="186" r="4" fill="#FFB3C8"/><rect x="86" y="226" width="10" height="7" rx="3" fill="#3C8E62"/><rect x="104" y="226" width="10" height="7" rx="3" fill="#3C8E62"/>'},
- {n:'云朵舞裙',c:'#BFE3FF',svg:'<path d="M86 92 L114 92 L124 132 L76 132 Z" fill="#BFE3FF"/><path d="M70 132 Q84 122 96 132 Q108 122 122 132 Q130 124 132 132 L136 162 L64 162 Z" fill="#DFF1FF"/><path d="M62 162 Q78 152 92 162 Q106 152 120 162 Q130 154 138 162 L142 194 Q100 210 58 194 Z" fill="#F4FAFF"/><circle cx="92" cy="146" r="5" fill="#FFFFFF"/><circle cx="112" cy="150" r="4" fill="#FFFFFF"/><circle cx="100" cy="180" r="5" fill="#DFF1FF"/><rect x="86" y="226" width="10" height="7" rx="3" fill="#8EC9FF"/><rect x="104" y="226" width="10" height="7" rx="3" fill="#8EC9FF"/>'},
- {n:'樱花和服',c:'#E8547A',svg:'<path d="M84 94 L116 94 L124 120 L76 120 Z" fill="#E8547A"/><path d="M84 94 L100 112 L116 94 L116 128 L84 128 Z" fill="#F06E8C"/><rect x="80" y="128" width="40" height="10" rx="4" fill="#FFD76E"/><path d="M82 138 L118 138 L126 186 L100 196 L74 186 Z" fill="#E8547A"/><circle cx="92" cy="154" r="4" fill="#FFFFFF"/><circle cx="108" cy="166" r="4" fill="#FFB7D2"/><circle cx="98" cy="178" r="4" fill="#FFFFFF"/><rect x="86" y="226" width="10" height="7" rx="3" fill="#C43A5C"/><rect x="104" y="226" width="10" height="7" rx="3" fill="#C43A5C"/>'}
+ {n:'月光纱裙',c:'#B9D4FF',svg:'<defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0F5FF"/><stop offset="1" stop-color="#AECDF8"/></linearGradient></defs><path d="M88 100 Q110 93 132 100 L137 150 L83 150 Z" fill="url(#d1)"/><path d="M83 150 Q54 234 64 254 Q110 268 156 254 Q166 234 137 150 Z" fill="url(#d1)"/><path d="M83 150 L137 150 L133 164 L87 164 Z" fill="#8FB8F2"/><path d="M88 100 Q110 112 132 100" stroke="#FFFFFF" stroke-width="3" fill="none"/><path d="M64 254 Q87 244 110 254 Q133 244 156 254" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".9"/><circle cx="96" cy="186" r="2.4" fill="#FFFFFF"/><circle cx="120" cy="200" r="2.4" fill="#FFFFFF"/><circle cx="104" cy="222" r="2.4" fill="#FFFFFF"/><circle cx="132" cy="228" r="2" fill="#FFFFFF"/><circle cx="80" cy="230" r="2" fill="#FFFFFF"/><path d="M96 128 L99 134 L96 140 L93 134 Z" fill="#FFD76E"/>'},
+ {n:'樱花和服',c:'#E8547A',svg:'<path d="M86 100 L110 118 L134 100 L138 152 L82 152 Z" fill="#F06E8C"/><path d="M86 100 L110 118 L134 100 L130 95 L110 111 L90 95 Z" fill="#FFF3F0"/><path d="M82 152 L138 152 L144 240 L76 240 Z" fill="#E8547A"/><rect x="79" y="144" width="62" height="17" rx="5" fill="#FFD76E"/><rect x="105" y="152" width="10" height="30" rx="4" fill="#E8A800"/><circle cx="94" cy="176" r="5" fill="#FFB7D2"/><circle cx="94" cy="176" r="2" fill="#FFF3F0"/><circle cx="122" cy="192" r="5" fill="#FFB7D2"/><circle cx="122" cy="192" r="2" fill="#FFF3F0"/><circle cx="100" cy="212" r="4.5" fill="#FFF3F0"/><circle cx="100" cy="212" r="1.8" fill="#FFB7D2"/><circle cx="118" cy="228" r="4" fill="#FFB7D2"/>'},
+ {n:'星海人鱼裙',c:'#4B9FD8',svg:'<defs><linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BC4F0"/><stop offset="1" stop-color="#3E7BC8"/></linearGradient></defs><path d="M88 100 Q110 93 132 100 L136 152 L84 152 Z" fill="url(#d3)"/><path d="M84 152 Q100 196 96 222 Q100 244 116 252 Q128 246 126 224 Q120 196 136 152 Z" fill="url(#d3)"/><path d="M96 222 Q80 246 90 262 Q110 272 126 262 Q136 246 126 224 Q122 242 112 244 Q102 244 96 222 Z" fill="#5AB4E8"/><path d="M88 100 Q110 112 132 100" stroke="#BFE3FF" stroke-width="3" fill="none"/><circle cx="104" cy="180" r="2.2" fill="#BFE3FF"/><circle cx="118" cy="196" r="2.2" fill="#BFE3FF"/><circle cx="108" cy="210" r="2.2" fill="#BFE3FF"/><path d="M84 152 L136 152 L132 166 L88 166 Z" fill="#2E5B9E" opacity=".7"/>'},
+ {n:'糖果蓬蓬裙',c:'#FF9EC0',svg:'<defs><linearGradient id="d4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB7D2"/><stop offset="1" stop-color="#F77FB2"/></linearGradient></defs><path d="M88 100 Q110 93 132 100 L136 148 L84 148 Z" fill="url(#d4)"/><path d="M84 148 Q42 208 58 250 Q110 272 162 250 Q178 208 136 148 Z" fill="url(#d4)"/><circle cx="94" cy="180" r="4" fill="#FFF3B0"/><circle cx="122" cy="172" r="4" fill="#FFF3B0"/><circle cx="86" cy="214" r="4" fill="#FFF3B0"/><circle cx="134" cy="210" r="4" fill="#FFF3B0"/><circle cx="108" cy="238" r="4" fill="#FFF3B0"/><circle cx="150" cy="234" r="3.5" fill="#FFF3B0"/><circle cx="70" cy="234" r="3.5" fill="#FFF3B0"/><path d="M58 250 Q84 240 110 250 Q136 240 162 250" stroke="#FFDCE8" stroke-width="4" fill="none"/><rect x="84" y="94" width="10" height="12" rx="4" fill="#FF77B2"/><rect x="126" y="94" width="10" height="12" rx="4" fill="#FF77B2"/><circle cx="110" cy="122" r="5" fill="#FFF3B0"/>'},
+ {n:'紫晶晚礼服',c:'#7B4FD8',svg:'<defs><linearGradient id="d5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B6BF0"/><stop offset="1" stop-color="#5E3BB8"/></linearGradient></defs><path d="M90 100 L92 112 Q110 118 128 112 L136 152 L84 152 Z" fill="url(#d5)"/><path d="M90 100 Q110 96 130 100 L128 112 Q110 118 92 112 Z" fill="#9B6BF0"/><path d="M84 152 Q60 230 70 252 Q110 264 150 252 Q160 230 136 152 Z" fill="url(#d5)"/><path d="M84 152 L136 152 L133 166 L87 166 Z" fill="#FFD76E"/><path d="M100 166 Q94 210 100 250" stroke="#C9AFFF" stroke-width="2.5" fill="none" opacity=".8"/><path d="M120 166 Q126 210 120 250" stroke="#C9AFFF" stroke-width="2.5" fill="none" opacity=".8"/><circle cx="110" cy="128" r="4" fill="#E8DDFF"/><circle cx="110" cy="128" r="1.8" fill="#FFFFFF"/>'},
+ {n:'冰雪纱裙',c:'#8EC9FF',svg:'<defs><linearGradient id="d6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4E4FF"/><stop offset="1" stop-color="#7EB2E8"/></linearGradient></defs><path d="M86 100 Q110 94 134 100 L138 150 L82 150 Z" fill="url(#d6)"/><path d="M82 150 Q52 236 62 254 Q110 266 158 254 Q168 236 138 150 Z" fill="url(#d6)"/><path d="M82 108 Q110 122 138 108 L136 100 Q110 112 84 100 Z" fill="#FFFFFF"/><path d="M62 254 Q86 242 110 254 Q134 242 158 254 Q146 266 110 268 Q74 266 62 254 Z" fill="#FFFFFF"/><g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M100 186 l8 8 M108 186 l-8 8"/><path d="M124 212 l7 7 M131 212 l-7 7"/><path d="M92 224 l6 6 M98 224 l-6 6"/></g><circle cx="110" cy="160" r="3" fill="#FFFFFF"/>'}
 ];
 var DZ_ACC=[
- {n:'星星皇冠',ic:'👑',back:'',front:'<path d="M84 32 L88 20 L94 28 L100 14 L106 28 L112 20 L116 32 Z" fill="#FFD76E" stroke="#E8A800" stroke-width="1.5"/><circle cx="100" cy="24" r="3" fill="#FF6FAE"/>'},
- {n:'月光蝴蝶结',ic:'🎀',back:'',front:'<ellipse cx="128" cy="40" rx="9" ry="7" fill="#FF6FAE" transform="rotate(-20 128 40)"/><ellipse cx="140" cy="48" rx="9" ry="7" fill="#FF6FAE" transform="rotate(20 140 48)"/><circle cx="134" cy="44" r="4" fill="#E8547A"/>'},
- {n:'星月魔杖',ic:'🪄',back:'',front:'<rect x="124" y="122" width="5" height="44" rx="2.5" fill="#B98BFF" transform="rotate(16 126 144)"/><path d="M136 108 l3 7 7 1 -5 5 1 7 -6-4 -6 4 1-7 -5-5 7-1 Z" fill="#FFD76E"/>'},
- {n:'星星耳环',ic:'⭐',back:'',front:'<path d="M72 72 l2 4 4 .5 -3 3 .8 4 -3.8-2.2 -3.8 2.2 .8-4 -3-3 4-.5 Z" fill="#FFD76E"/><path d="M124 72 l2 4 4 .5 -3 3 .8 4 -3.8-2.2 -3.8 2.2 .8-4 -3-3 4-.5 Z" fill="#FFD76E"/>'},
- {n:'花环头饰',ic:'🌸',back:'',front:'<path d="M72 40 Q100 20 128 38" stroke="#7CC98F" stroke-width="3" fill="none"/><circle cx="78" cy="36" r="6" fill="#FFFFFF"/><circle cx="78" cy="36" r="2.5" fill="#FFD76E"/><circle cx="90" cy="29" r="6" fill="#FF9EC0"/><circle cx="90" cy="29" r="2.5" fill="#FFFFFF"/><circle cx="106" cy="27" r="6" fill="#FFFFFF"/><circle cx="106" cy="27" r="2.5" fill="#FF9EC0"/><circle cx="120" cy="33" r="6" fill="#FFD0E2"/><circle cx="120" cy="33" r="2.5" fill="#FFFFFF"/>'},
- {n:'星光披风',ic:'🧥',back:'<path d="M84 92 Q60 130 64 192 L100 178 L136 192 Q140 130 116 92 Z" fill="#B98BFF" opacity=".55"/>',front:'<path d="M84 92 L116 92 L118 100 L82 100 Z" fill="#9B6BF0"/>'}
+ {n:'星钻皇冠',ic:'👑',back:'',front:'<defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#E8A800"/></linearGradient></defs><path d="M86 28 L92 10 L100 20 L110 4 L120 20 L128 10 L134 28 Z" fill="url(#a1)" stroke="#C89000" stroke-width="1.5"/><circle cx="110" cy="16" r="3" fill="#FF6FAE"/><circle cx="94" cy="22" r="2.2" fill="#7EC8FF"/><circle cx="126" cy="22" r="2.2" fill="#7EC8FF"/><rect x="86" y="26" width="48" height="5" rx="2.5" fill="url(#a1)"/>'},
+ {n:'月光头纱',ic:'👰',back:'<path d="M110 22 Q162 58 152 158 Q132 132 110 136 Q88 132 68 158 Q58 58 110 22 Z" fill="#FFFFFF" opacity=".3"/>',front:'<path d="M94 30 Q110 22 126 30 L122 37 Q110 31 98 37 Z" fill="#FFD76E"/><circle cx="110" cy="27" r="2.5" fill="#FF6FAE"/>'},
+ {n:'星语魔杖',ic:'🪄',back:'',front:'<rect x="138" y="124" width="6" height="40" rx="3" fill="#B98BFF" transform="rotate(16 141 144)"/><circle cx="150" cy="112" r="10" fill="#FFF3B0" opacity=".45"/><path d="M150 102 l4 8 9 1 -6.5 6 1.5 9 -8-4.5 -8 4.5 1.5-9 -6.5-6 9-1 Z" fill="#FFD76E" stroke="#E8A800" stroke-width="1"/>'},
+ {n:'蝴蝶结发夹',ic:'🎀',back:'',front:'<ellipse cx="132" cy="36" rx="9" ry="6.5" fill="#FF6FAE" transform="rotate(-18 132 36)"/><ellipse cx="148" cy="42" rx="9" ry="6.5" fill="#FF6FAE" transform="rotate(18 148 42)"/><circle cx="140" cy="39" r="4" fill="#E8547A"/><path d="M140 44 q-3 8 1 14" stroke="#FF6FAE" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ {n:'珍珠项链',ic:'📿',back:'',front:'<circle cx="99" cy="96" r="2.6" fill="#FFFDF5"/><circle cx="103" cy="100" r="2.6" fill="#FFFDF5"/><circle cx="108" cy="102" r="2.6" fill="#FFFDF5"/><circle cx="113" cy="102" r="2.6" fill="#FFFDF5"/><circle cx="118" cy="100" r="2.6" fill="#FFFDF5"/><circle cx="122" cy="96" r="2.6" fill="#FFFDF5"/>'},
+ {n:'天使翅膀',ic:'🕊️',back:'<path d="M90 106 Q46 92 36 140 Q34 180 58 194 Q54 148 92 128 Z" fill="#FFFFFF" opacity=".92"/><path d="M130 106 Q174 92 184 140 Q186 180 162 194 Q166 148 128 128 Z" fill="#FFFFFF" opacity=".92"/><path d="M52 140 Q66 142 78 152" stroke="#E4ECF8" stroke-width="2.5" fill="none"/><path d="M168 140 Q154 142 142 152" stroke="#E4ECF8" stroke-width="2.5" fill="none"/>',front:''}
 ];
 var DZ_SCENE=[
  {n:'月夜城堡',ic:'🏰',cls:'sc-moon'},
@@ -2058,18 +2058,28 @@ var DZ_SCENE=[
 ];
 function dzDollSVG(hair,dress,acc){
   var H=DZ_HAIR[hair], D=DZ_DRESS[dress], A=DZ_ACC[acc];
-  return '<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid meet">'
+  return '<svg viewBox="0 0 220 320" preserveAspectRatio="xMidYMid meet">'
+    +'<defs><radialGradient id="eyeG" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#9B7CF2"/><stop offset="0.6" stop-color="#5B6BE8"/><stop offset="1" stop-color="#3A3E9E"/></radialGradient></defs>'
     +H.back+A.back
-    +'<rect x="89" y="196" width="9" height="34" rx="4" fill="#FFDFC9"/><rect x="102" y="196" width="9" height="34" rx="4" fill="#FFDFC9"/>'
-    +'<rect x="94" y="82" width="12" height="14" rx="5" fill="#F5C9A8"/>'
-    +'<rect x="72" y="96" width="10" height="36" rx="5" fill="#FFDFC9"/><rect x="118" y="96" width="10" height="36" rx="5" fill="#FFDFC9"/>'
-    +'<circle cx="100" cy="62" r="26" fill="#FFDFC9"/>'
-    +'<circle cx="91" cy="63" r="2.6" fill="#4A3B60"/><circle cx="109" cy="63" r="2.6" fill="#4A3B60"/>'
-    +'<circle cx="85" cy="70" r="4" fill="#FFB3C8" opacity=".75"/><circle cx="115" cy="70" r="4" fill="#FFB3C8" opacity=".75"/>'
-    +'<path d="M95 71 Q100 77 105 71" stroke="#C96A85" stroke-width="2" fill="none" stroke-linecap="round"/>'
-    +H.front
+    +'<rect x="99" y="246" width="9" height="44" rx="4.5" fill="#FFE3D0"/><rect x="112" y="246" width="9" height="44" rx="4.5" fill="#FFE3D0"/>'
+    +'<ellipse cx="103.5" cy="294" rx="9" ry="5" fill="#F06E8C"/><ellipse cx="116.5" cy="294" rx="9" ry="5" fill="#F06E8C"/>'
+    +'<path d="M88 110 Q64 132 70 158" stroke="#FFE3D0" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="70" cy="158" r="5.5" fill="#FFE3D0"/>'
+    +'<path d="M132 110 Q156 132 150 158" stroke="#FFE3D0" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="150" cy="158" r="5.5" fill="#FFE3D0"/>'
+    +'<rect x="104" y="86" width="12" height="16" rx="5" fill="#FFD9BF"/>'
     +D.svg
-    +A.front
+    +'<circle cx="110" cy="62" r="31" fill="#FFE3D0"/>'
+    +'<circle cx="79" cy="65" r="5.5" fill="#FFE3D0"/><circle cx="141" cy="65" r="5.5" fill="#FFE3D0"/>'
+    +'<path d="M91 53 Q98 49 105 52" stroke="#8A5A44" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M115 52 Q122 49 129 53" stroke="#8A5A44" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    +'<ellipse cx="98" cy="65" rx="7.5" ry="9" fill="#FFFFFF"/><ellipse cx="122" cy="65" rx="7.5" ry="9" fill="#FFFFFF"/>'
+    +'<circle cx="98" cy="66" r="5.8" fill="url(#eyeG)"/><circle cx="122" cy="66" r="5.8" fill="url(#eyeG)"/>'
+    +'<circle cx="98" cy="66.5" r="2.6" fill="#221A3E"/><circle cx="122" cy="66.5" r="2.6" fill="#221A3E"/>'
+    +'<circle cx="95.8" cy="62.5" r="2" fill="#FFFFFF"/><circle cx="119.8" cy="62.5" r="2" fill="#FFFFFF"/>'
+    +'<circle cx="100.5" cy="69.5" r="1" fill="#FFFFFF" opacity=".85"/><circle cx="124.5" cy="69.5" r="1" fill="#FFFFFF" opacity=".85"/>'
+    +'<path d="M90 60.5 Q98 55.5 106 60.5" stroke="#3A2C50" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M114 60.5 Q122 55.5 130 60.5" stroke="#3A2C50" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    +'<ellipse cx="85" cy="76" rx="6" ry="3" fill="#FFB3C8" opacity=".6"/><ellipse cx="135" cy="76" rx="6" ry="3" fill="#FFB3C8" opacity=".6"/>'
+    +'<circle cx="110" cy="72.5" r="1.3" fill="#E8A882"/>'
+    +'<path d="M104 78 Q110 84 116 78" stroke="#D96A85" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    +H.front+A.front
     +'</svg>';
 }
 function arGameB(G,stage){
@@ -2081,7 +2091,7 @@ function arGameB(G,stage){
     +'<div class="ar-dz-right"><div class="ar-dz-tabs" id="dzTabs"></div>'
     +'<div class="ar-dz-opts" id="dzOpts"></div>'
     +'<button class="btn pink" id="dzDone">✨ 完成造型</button>'
-    +'<div class="ar-tip">看任务卡片，把公主打扮成指定造型，点「完成造型」！<b>完全一致就通关</b>进入下一关，任务会越来越复杂（后面要连发型也要对哦）～</div></div></div>');
+    +'<div class="ar-tip">点一下喜欢的发型/裙子/配饰，<b>立刻穿到公主身上</b>！搭好后点「完成造型」，和任务卡完全一致就通关～</div></div></div>');
   var TABS=[{k:'hair',n:'💇 发型'},{k:'dress',n:'👗 裙子'},{k:'acc',n:'👑 配饰'},{k:'scene',n:'🏞 场景'}];
   function dataOf(t){ return t==='hair'?DZ_HAIR:(t==='dress'?DZ_DRESS:(t==='acc'?DZ_ACC:DZ_SCENE)); }
   function renderTabs(){
@@ -2109,7 +2119,7 @@ function arGameB(G,stage){
         b.addEventListener('click',function(){
           cur[tab]=Number(b.getAttribute('data-i'));
           arBeep(660,60);
-          if(tab==='scene') renderDoll();
+          renderDoll();
           renderOpts();
         });
       })(btns[j]);
