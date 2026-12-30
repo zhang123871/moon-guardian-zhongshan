@@ -438,8 +438,9 @@ img{max-width:100%;height:auto}
 .mk-cats{display:flex;gap:6px;flex-wrap:wrap}
 .mk-cats button{font-size:13px;font-weight:800;padding:7px 12px;border:1px solid #5A4A88;border-radius:99px;background:#2B2148;color:#E8E0FF;cursor:pointer}
 .mk-cats button.on{background:#FFD76E;color:#4A2C00;border-color:#FFD76E}
-.mk-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow-y:auto;min-height:170px;max-height:min(34vh,270px);align-content:start;padding-right:2px}
-.mk-opt{position:relative;border:2px solid #4A3F78;background:#2B2148;border-radius:12px;padding:8px 4px;color:#E8E0FF;font-size:12px;font-weight:800;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mk-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow-x:hidden;overflow-y:auto;min-height:170px;max-height:min(38vh,300px);align-content:start;padding:0 4px 4px 0}
+.mk-opt{position:relative;min-width:0;overflow:hidden;border:2px solid #4A3F78;background:#2B2148;border-radius:12px;padding:8px 3px;color:#E8E0FF;font-size:11px;font-weight:800;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mk-opt span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mk-opt .mk-sw{display:block;width:38px;height:38px;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .mk-opt .mk-sw.emoji{font-size:24px;line-height:38px;background:#F2EDFF;text-align:center}
 .mk-opt.on{border-color:#FFD76E;background:#3D2E63;box-shadow:0 0 0 2px rgba(255,215,110,.3)}
@@ -451,7 +452,7 @@ img{max-width:100%;height:auto}
 @media(max-width:760px){
   .mk-wrap{flex-direction:column}
   .mk-canvas{height:min(34vh,280px)}
-  .mk-opts{grid-template-columns:repeat(4,1fr);min-height:130px}
+  .mk-opts{grid-template-columns:repeat(4,minmax(0,1fr));min-height:130px}
 }
 /* ===== 游戏 F：月光花园保卫战（PvZ类） ===== */
 .pvz-cv{box-shadow:0 12px 36px rgba(10,5,30,.45)}
@@ -1938,49 +1939,97 @@ function arCloseAll(){
 }
 
 /* ================= 游戏 E：月光魔幻化妆间（化妆 + 美甲 + 美妆升级） ================= */
-var MK_TITLES=['见习彩妆师','甜心美妆师','星光造型师','月光彩妆大师','王牌美容师','传说美妆女神'];
-var MK_LVEXP=[80,180,320,500,720,9999]; /* 升到 Lv.2~Lv.6 累计所需美妆经验 */
+var MK_TITLES=['见习彩妆师','甜心美妆师','星光造型师','月光彩妆大师','王牌美容师','梦幻美妆师','公主造型大师','传说美妆女神'];
+var MK_LVEXP=[60,140,250,400,580,800,1100,9999]; /* 升到 Lv.2~Lv.8 累计所需美妆经验 */
 var MK_EYE=[
   {n:'蜜桃粉',c1:'#FFC2D4',c2:'#FF87B0',lv:1},
   {n:'樱花粉',c1:'#FFD3E6',c2:'#F58CC4',lv:1},
   {n:'月光紫',c1:'#D8B8FF',c2:'#9B6CF0',lv:1},
-  {n:'星空蓝',c1:'#A8D8FF',c2:'#5B89F0',lv:2},
+  {n:'奶油杏',c1:'#FFE5C4',c2:'#F6B882',lv:1},
+  {n:'草莓奶昔',c1:'#FFCAD8',c2:'#F27A9C',lv:1},
+  {n:'晴空蓝',c1:'#A8D8FF',c2:'#5B89F0',lv:2},
   {n:'薄荷绿',c1:'#B8F5D8',c2:'#5FD6A8',lv:2},
-  {n:'香槟金',c1:'#FFE9B0',c2:'#F0B84C',lv:3},
-  {n:'玫瑰棕',c1:'#E8B0B0',c2:'#A85C68',lv:4},
-  {n:'极光 rainbow',c1:'#FFB8EC',c2:'#7BE0FF',lv:5}
+  {n:'香槟金',c1:'#FFE9B0',c2:'#F0B84C',lv:2},
+  {n:'玫瑰金',c1:'#FFD7C9',c2:'#E39A8C',lv:2},
+  {n:'薰衣草',c1:'#E5D4FF',c2:'#B18AE8',lv:2},
+  {n:'湖水蓝',c1:'#C2F0F5',c2:'#57B9C9',lv:3},
+  {n:'珊瑚橘',c1:'#FFD3BA',c2:'#FF8B68',lv:3},
+  {n:'抹茶绿',c1:'#DDF0C4',c2:'#93C46E',lv:3},
+  {n:'玫瑰棕',c1:'#E8B0B0',c2:'#A85C68',lv:3},
+  {n:'钻石银',c1:'#F2F4FF',c2:'#BFC8E8',lv:4},
+  {n:'紫罗兰',c1:'#D9B5FF',c2:'#844FC8',lv:4},
+  {n:'蜜糖橘',c1:'#FFDFB0',c2:'#E8A64C',lv:5},
+  {n:'冰雪白',c1:'#FFFFFF',c2:'#D6E8FF',lv:5},
+  {n:'浆果酒红',c1:'#E5A8C0',c2:'#A83C68',lv:6},
+  {n:'极光幻彩',c1:'#FFB8EC',c2:'#7BE0FF',lv:7}
 ];
-MK_EYE[7].n='极光幻彩';
 var MK_LIP=[
   {n:'樱桃红',c:'#E5486C',lv:1},
   {n:'蜜桃粉',c:'#FF8FA8',lv:1},
   {n:'玫瑰豆沙',c:'#C96B7E',lv:1},
-  {n:'珊瑚橘',c:'#FF7F5C',lv:2},
+  {n:'珊瑚橘',c:'#FF7F5C',lv:1},
+  {n:'草莓果冻',c:'#F46B92',gloss:true,lv:1},
+  {n:'水蜜桃',c:'#FFA6B8',lv:1},
+  {n:'正红',c:'#D9264E',lv:2},
+  {n:'奶茶裸粉',c:'#D9A29C',lv:2},
+  {n:'西瓜红',c:'#FF6178',lv:2},
   {n:'莓果紫',c:'#B254B8',lv:3},
-  {n:'星光唇彩',c:'#F06292',gloss:true,lv:4}
+  {n:'葡萄紫',c:'#8E4B9E',lv:3},
+  {n:'糖果粉',c:'#FF9EC7',lv:3},
+  {n:'橘调砖红',c:'#D9644A',lv:4},
+  {n:'玫瑰金闪',c:'#E68FA0',gloss:true,lv:5},
+  {n:'星光唇彩',c:'#F06292',gloss:true,lv:5},
+  {n:'梦幻渐变',c:'#E96EA8',gloss:true,lv:7}
 ];
 var MK_BLUSH=[
   {n:'自然粉',c:'#FF9EB8',lv:1},
   {n:'蜜桃橘',c:'#FFAE8C',lv:1},
+  {n:'奶油杏',c:'#FFD09C',lv:1},
+  {n:'草莓粉',c:'#FF7FA8',lv:1},
   {n:'樱花紫',c:'#E6A3E8',lv:2},
-  {n:'奶油杏',c:'#FFD09C',lv:3}
+  {n:'晒伤橘',c:'#FF9270',lv:2},
+  {n:'玫瑰红',c:'#E97597',lv:2},
+  {n:'薰衣草',c:'#C9AEF2',lv:3},
+  {n:'爱心腮红',c:'#FF8AB8',ic:'heart',lv:3},
+  {n:'星星腮红',c:'#FFB0C8',ic:'star',lv:4},
+  {n:'金闪腮红',c:'#FFC28A',ic:'glitter',lv:5},
+  {n:'蜜糖棕',c:'#E6A882',lv:6}
 ];
 var MK_LENS=[
   {n:'芭比棕',c1:'#E8B57A',c2:'#8E5A38',lv:1},
   {n:'晴空蓝',c1:'#9AD8FF',c2:'#3E70D8',lv:1},
   {n:'翡翠绿',c1:'#9AF0C8',c2:'#2F9E78',lv:2},
-  {n:'琥珀金',c1:'#FFE0A0',c2:'#C8842C',lv:3}
+  {n:'樱花粉',c1:'#FFC6E0',c2:'#D46A9E',lv:2},
+  {n:'琥珀金',c1:'#FFE0A0',c2:'#C8842C',lv:3},
+  {n:'星夜紫',c1:'#C9AEFF',c2:'#6A4BC8',lv:3},
+  {n:'月光灰',c1:'#E0E6F5',c2:'#7C89A8',lv:3},
+  {n:'玫瑰红',c1:'#FFB4C8',c2:'#C05078',lv:4},
+  {n:'蜂蜜金',c1:'#FFE9A6',c2:'#D69A38',lv:4},
+  {n:'海洋蓝',c1:'#A8ECF5',c2:'#2D8FB8',lv:5},
+  {n:'极光幻彩',c1:'#FFC2EE',c2:'#6FE0E8',lv:6},
+  {n:'闪耀星金',c1:'#FFF0B8',c2:'#E0A23C',ic:'star',lv:7}
 ];
 var MK_LASH=[
-  {n:'自然卷翘',lv:1},{n:'星闪浓睫',lv:2},{n:'芭比大眼',lv:3}
+  {n:'自然卷翘',lv:1},{n:'星闪浓睫',lv:2},{n:'芭比大眼',lv:3},
+  {n:'甜心下睫',lv:4},{n:'仙女羽扇',lv:5},{n:'月光卧蚕',lv:6}
 ];
 var MK_DECO=[
-  {n:'不戴',ic:'',lv:1},
-  {n:'星钻皇冠',ic:'crown',lv:1},
-  {n:'粉色蝴蝶结',ic:'bow',lv:1},
-  {n:'樱花花环',ic:'flower',lv:2},
-  {n:'星月发饰',ic:'moon',lv:3},
-  {n:'珍珠发夹',ic:'pearl',lv:4}
+  {n:'不戴',ic:'',em:'✨',lv:1},
+  {n:'星钻皇冠',ic:'crown',em:'👑',lv:1},
+  {n:'粉色蝴蝶结',ic:'bow',em:'🎀',lv:1},
+  {n:'樱花花环',ic:'flower',em:'🌸',lv:1},
+  {n:'星月发饰',ic:'moon',em:'🌙',lv:2},
+  {n:'珍珠发夹',ic:'pearl',em:'💎',lv:2},
+  {n:'天使光环',ic:'halo',em:'😇',lv:2},
+  {n:'金色发箍',ic:'band',em:'🌟',lv:3},
+  {n:'水晶王冠',ic:'crystal',em:'👑',lv:3},
+  {n:'蝴蝶发夹',ic:'butterfly',em:'🦋',lv:3},
+  {n:'玫瑰花冠',ic:'rose',em:'🌹',lv:4},
+  {n:'兔耳发箍',ic:'bunny',em:'🐰',lv:4},
+  {n:'发带蝴蝶结',ic:'ribbon',em:'🎀',lv:5},
+  {n:'钻石发夹',ic:'diamond',em:'💠',lv:5},
+  {n:'月亮发卡',ic:'crescent',em:'🌛',lv:6},
+  {n:'花蝶发饰',ic:'floral',em:'🌺',lv:7}
 ];
 var MK_HAIR=[
   {n:'月亮双丸子',c1:'#FFE07A',c2:'#E8A830'},
@@ -1997,45 +2046,80 @@ var MK_NAILC=[
   {n:'樱花粉',c1:'#FFD0E4',c2:'#F58FC0',lv:1},
   {n:'月光白',c1:'#FFFFFF',c2:'#E8E4FF',lv:1},
   {n:'蜜桃橘',c1:'#FFD8BC',c2:'#FF9578',lv:1},
+  {n:'草莓奶昔',c1:'#FFD4E2',c2:'#F47AA3',lv:1},
+  {n:'奶油黄',c1:'#FFF2C4',c2:'#F2D06E',lv:1},
+  {n:'珊瑚粉',c1:'#FFD0C8',c2:'#F58380',lv:1},
   {n:'星空紫',c1:'#D6B6FF',c2:'#8B5CE8',lv:2},
   {n:'薄荷绿',c1:'#C4F8DE',c2:'#62D6A8',lv:2},
+  {n:'湖水蓝',c1:'#C6F0F5',c2:'#58B8CC',lv:2},
+  {n:'薰衣草',c1:'#E3D4FF',c2:'#AE8AE8',lv:2},
   {n:'宝石蓝',c1:'#B6DEFF',c2:'#4C8CE8',lv:3},
   {n:'玫瑰红',c1:'#FFB3C8',c2:'#E04872',lv:3},
-  {n:'香槟金',c1:'#FFF0BC',c2:'#E8B24A',lv:4}
+  {n:'抹茶绿',c1:'#DDF0C4',c2:'#93C46E',lv:3},
+  {n:'糖果粉',c1:'#FFDCEC',c2:'#FF8EC2',lv:3},
+  {n:'香槟金',c1:'#FFF0BC',c2:'#E8B24A',lv:4},
+  {n:'钻石银',c1:'#F4F6FF',c2:'#BFC8E8',lv:4},
+  {n:'浆果紫',c1:'#E2B4EA',c2:'#A84EC2',lv:5},
+  {n:'冰透蓝',c1:'#E0F6FF',c2:'#8CC8F0',lv:5},
+  {n:'金色星河',c1:'#FFE9A6',c2:'#E0A23C',lv:6},
+  {n:'极光渐变',c1:'#FFC2EE',c2:'#7BE0FF',lv:7}
 ];
 var MK_PAT=[
-  {n:'纯色',ic:'',lv:1},
-  {n:'小星星',ic:'star',lv:1},
-  {n:'爱心',ic:'heart',lv:1},
-  {n:'月牙',ic:'moon',lv:2},
-  {n:'小花',ic:'flower',lv:2},
-  {n:'法式边',ic:'french',lv:3},
-  {n:'亮片',ic:'glitter',lv:3},
-  {n:'蝴蝶结',ic:'bow',lv:4}
+  {n:'纯色',ic:'',em:'⬜',lv:1},
+  {n:'小星星',ic:'star',em:'⭐',lv:1},
+  {n:'爱心',ic:'heart',em:'💗',lv:1},
+  {n:'波点',ic:'dot',em:'🔘',lv:1},
+  {n:'月牙',ic:'moon',em:'🌙',lv:2},
+  {n:'小花',ic:'flower',em:'🌸',lv:2},
+  {n:'法式边',ic:'french',em:'💅',lv:2},
+  {n:'亮片',ic:'glitter',em:'✨',lv:3},
+  {n:'蝴蝶结',ic:'bow',em:'🎀',lv:3},
+  {n:'条纹',ic:'stripe',em:'≡',lv:4},
+  {n:'蝴蝶',ic:'butterfly',em:'🦋',lv:5},
+  {n:'雪花',ic:'snow',em:'❄️',lv:6}
 ];
 var MK_GEM=[
-  {n:'无',ic:'',lv:1},{n:'小珍珠',ic:'pearl',lv:1},{n:'水钻',ic:'diamond',lv:2},{n:'金箔',ic:'gold',lv:4}
+  {n:'无',ic:'',em:'—',lv:1},
+  {n:'小珍珠',ic:'pearl',em:'⚪',lv:1},
+  {n:'水钻',ic:'diamond',em:'💎',lv:2},
+  {n:'星星钻',ic:'star',em:'🌟',lv:2},
+  {n:'爱心钻',ic:'heart',em:'💖',lv:3},
+  {n:'金箔',ic:'gold',em:'✨',lv:4},
+  {n:'蝴蝶钻',ic:'butterfly',em:'🦋',lv:5},
+  {n:'彩虹钻',ic:'rainbow',em:'🌈',lv:6}
 ];
 var MK_SHAPE=[
-  {n:'圆润甲',k:'round',lv:1},{n:'方圆形',k:'squoval',lv:2},{n:'杏仁甲',k:'almond',lv:3}
+  {n:'圆润甲',k:'round',em:'💅',lv:1},
+  {n:'方圆形',k:'squoval',em:'💅',lv:2},
+  {n:'杏仁甲',k:'almond',em:'💅',lv:3},
+  {n:'尖形甲',k:'stiletto',em:'✨',lv:5},
+  {n:'心形甲',k:'heart',em:'💗',lv:7}
 ];
 var MK_THEMES=[
-  {n:'月夜公主妆',ic:'🌙',eye:2,lip:0,blush:0,nail:1,pat:1,lens:0},
-  {n:'樱花甜心妆',ic:'🌸',eye:1,lip:1,blush:0,nail:0,pat:2,lens:0},
-  {n:'蜜桃元气妆',ic:'🍑',eye:0,lip:3,blush:1,nail:2,pat:2,lens:1},
-  {n:'星光舞台妆',ic:'⭐',eye:5,lip:5,blush:2,nail:7,pat:6,lens:0},
-  {n:'薄荷精灵妆',ic:'🍀',eye:4,lip:1,blush:1,nail:4,pat:4,lens:2},
-  {n:'紫水晶晚宴',ic:'💜',eye:2,lip:4,blush:2,nail:3,pat:1,lens:0},
-  {n:'冰雪女王妆',ic:'❄️',eye:3,lip:2,blush:3,nail:1,pat:5,lens:1},
-  {n:'极光梦幻妆',ic:'🌈',eye:7,lip:5,blush:2,nail:5,pat:6,lens:3}
+  {n:'月夜公主妆',ic:'🌙',eye:2,lip:0,blush:0,nail:1,pat:1,lens:0,deco:1},
+  {n:'樱花甜心妆',ic:'🌸',eye:1,lip:1,blush:0,nail:0,pat:2,lens:0,deco:3},
+  {n:'蜜桃元气妆',ic:'🍑',eye:0,lip:3,blush:1,nail:2,pat:2,lens:1,deco:2},
+  {n:'草莓奶昔妆',ic:'🍓',eye:4,lip:4,blush:3,nail:3,pat:3,lens:0,deco:9},
+  {n:'奶油公主妆',ic:'🍮',eye:3,lip:5,blush:2,nail:4,pat:6,lens:0,deco:5},
+  {n:'晴空少女妆',ic:'☁️',eye:5,lip:8,blush:1,nail:8,pat:4,lens:1,deco:6},
+  {n:'薄荷精灵妆',ic:'🍀',eye:6,lip:2,blush:1,nail:7,pat:5,lens:2,deco:3},
+  {n:'香槟金晚宴',ic:'🥂',eye:7,lip:7,blush:2,nail:14,pat:7,lens:4,deco:8},
+  {n:'星光舞台妆',ic:'⭐',eye:14,lip:14,blush:9,nail:15,pat:7,lens:5,deco:1},
+  {n:'紫水晶梦幻',ic:'💜',eye:9,lip:9,blush:4,nail:6,pat:1,lens:6,deco:9},
+  {n:'冰雪女王妆',ic:'❄️',eye:17,lip:7,blush:2,nail:17,pat:11,lens:7,deco:13},
+  {n:'珊瑚海岸妆',ic:'🐚',eye:11,lip:11,blush:5,nail:5,pat:8,lens:9,deco:7},
+  {n:'玫瑰花漾妆',ic:'🌹',eye:13,lip:12,blush:6,nail:11,pat:5,lens:8,deco:10},
+  {n:'金色星河妆',ic:'✨',eye:18,lip:13,blush:10,nail:18,pat:7,lens:11,deco:14},
+  {n:'浆果酒红妆',ic:'🍇',eye:18,lip:9,blush:11,nail:16,pat:9,lens:5,deco:11},
+  {n:'极光梦幻妆',ic:'🌈',eye:19,lip:15,blush:9,nail:19,pat:7,lens:10,deco:15}
 ];
-function mkLv(){ return Math.max(1,Math.min(6,Number(state.makeupLv)||1)); }
+function mkLv(){ return Math.max(1,Math.min(8,Number(state.makeupLv)||1)); }
 function mkExp(){ return Math.max(0,Number(state.makeupExp)||0); }
 function mkNeedFor(lv){ return MK_LVEXP[Math.min(MK_LVEXP.length-1,Math.max(0,lv-2))]||999999; }
 function mkAddExp(n){
   state.makeupExp=mkExp()+n;
   var old=mkLv(), lv=old;
-  while(lv<6 && state.makeupExp>=mkNeedFor(lv+1)) lv++;
+  while(lv<8 && state.makeupExp>=mkNeedFor(lv+1)) lv++;
   state.makeupLv=lv;
   return lv>old?lv:0;
 }
@@ -2052,48 +2136,71 @@ function darken(hex){
 }
 function mkGoldDefs(){ return '<linearGradient id="ovGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C0"/><stop offset="0.5" stop-color="#FFD76E"/><stop offset="1" stop-color="#DFA030"/></linearGradient>'; }
 function mkDollSVG(c){
-  var eye=MK_EYE[c.eye], lip=MK_LIP[c.lip], bl=MK_BLUSH[c.blush];
-  var lens=MK_LENS[c.lens], deco=MK_DECO[c.deco], lash=(c.lash||0);
-  var eyeL='<radialGradient id="ovEye" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="'+eye.c1+'" stop-opacity=".85"/><stop offset="0.7" stop-color="'+eye.c2+'" stop-opacity=".48"/><stop offset="1" stop-color="'+eye.c2+'" stop-opacity="0"/></radialGradient>';
+  var eye=MK_EYE[c.eye]||MK_EYE[0], lip=MK_LIP[c.lip]||MK_LIP[0], bl=MK_BLUSH[c.blush]||MK_BLUSH[0];
+  var lens=MK_LENS[c.lens]||MK_LENS[0], deco=MK_DECO[c.deco]||MK_DECO[0], lash=(c.lash||0);
+  /* 坐标基于 1728x2368 底图逐像素校准：左眼(38,72) 右眼(62,72) 唇(50,88) 腮红(29.5/70.5,85) */
+  var eyeL='<radialGradient id="ovEye" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="'+eye.c1+'" stop-opacity=".82"/><stop offset="0.68" stop-color="'+eye.c2+'" stop-opacity=".46"/><stop offset="1" stop-color="'+eye.c2+'" stop-opacity="0"/></radialGradient>';
   var iris='<radialGradient id="ovIris" cx="0.42" cy="0.35" r="0.7"><stop offset="0" stop-color="'+lighten(lens.c1)+'"/><stop offset="0.55" stop-color="'+lens.c1+'"/><stop offset="1" stop-color="'+lens.c2+'"/></radialGradient>';
-  var blush='<radialGradient id="ovBlush" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="'+bl.c+'" stop-opacity=".58"/><stop offset="0.6" stop-color="'+bl.c+'" stop-opacity=".26"/><stop offset="1" stop-color="'+bl.c+'" stop-opacity="0"/></radialGradient>';
+  var blush='<radialGradient id="ovBlush" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="'+bl.c+'" stop-opacity=".52"/><stop offset="0.6" stop-color="'+bl.c+'" stop-opacity=".24"/><stop offset="1" stop-color="'+bl.c+'" stop-opacity="0"/></radialGradient>';
   var shine='<linearGradient id="ovLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lighten(lip.c)+'"/><stop offset="1" stop-color="'+lip.c+'"/></linearGradient>';
   var ov='<defs>'+eyeL+iris+blush+shine+mkGoldDefs()+'</defs>';
-  /* 眼影晕染 + 珠光 */
-  ov+='<ellipse cx="36.5" cy="66.8" rx="9.6" ry="4.8" fill="url(#ovEye)"/>'
-    +'<ellipse cx="63.3" cy="66.8" rx="9.6" ry="4.8" fill="url(#ovEye)"/>'
-    +'<circle cx="32" cy="65.5" r=".7" fill="#FFF9D8"/><circle cx="40.5" cy="65.2" r=".55" fill="#FFF9D8"/>'
-    +'<circle cx="59.5" cy="65.2" r=".55" fill="#FFF9D8"/><circle cx="68" cy="65.5" r=".7" fill="#FFF9D8"/>';
-  /* 美瞳叠加（保留底图睫毛与眼神） */
-  ov+='<circle cx="36.5" cy="71.4" r="4.6" fill="url(#ovIris)" opacity=".48"/>'
-    +'<circle cx="63.3" cy="71.4" r="4.6" fill="url(#ovIris)" opacity=".48"/>'
-    +'<circle cx="36.5" cy="71.4" r="3.5" fill="none" stroke="'+lighten(lens.c1)+'" stroke-width=".35" opacity=".65"/>'
-    +'<circle cx="63.3" cy="71.4" r="3.5" fill="none" stroke="'+lighten(lens.c1)+'" stroke-width=".35" opacity=".65"/>'
-    +'<circle cx="34.8" cy="69.6" r="1" fill="#FFFFFF" opacity=".9"/><circle cx="61.6" cy="69.6" r="1" fill="#FFFFFF" opacity=".9"/>';
-  /* 睫毛加强 */
-  if(lash===1) ov+='<path d="M30 68.5 Q27 65.5 26 64 M43 68.5 Q46 65.5 47 64 M57 68.5 Q54 65.5 53 64 M70 68.5 Q73 65.5 74 64" stroke="#3B2438" stroke-width=".55" fill="none" stroke-linecap="round" opacity=".8"/>';
-  if(lash===2) ov+='<path d="M30 69 Q26 65 25 63 M32 67.5 Q29 63 28 61 M35 66.8 Q33 62.5 32.5 60.5 M41 67 Q43 63 44 61.5 M43.5 68.5 Q46.5 64.5 47.5 63 M56.5 68.5 Q53.5 64.5 52.5 63 M59 67 Q57 63 56 61.5 M65 66.8 Q67 62.5 67.5 60.5 M68 67.5 Q71 63 72 61 M70 69 Q74 65 75 63" stroke="#3B2438" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".85"/>'+
-    '<path d="M32 75.5 L31 77 M36 76 L36 77.5 M64 76 L64 77.5 M68 75.5 L69 77" stroke="#6E4A54" stroke-width=".4" fill="none" opacity=".6"/>';
-  /* 腮红 */
-  ov+='<ellipse cx="29" cy="83.5" rx="8.4" ry="5.2" fill="url(#ovBlush)"/>'
-    +'<ellipse cx="71" cy="83.5" rx="8.4" ry="5.2" fill="url(#ovBlush)"/>'
-    +'<circle cx="27.5" cy="82.4" r=".65" fill="#FFFFFF" opacity=".78"/><circle cx="72.5" cy="82.4" r=".65" fill="#FFFFFF" opacity=".78"/>';
-  /* 口红（贴合底图唇形） */
-  ov+='<path d="M44.5 91.5 Q47 89.4 50 91 Q53 89.4 55.5 91.5 Q54 95.4 50 96.2 Q46 95.4 44.5 91.5 Z" fill="url(#ovLip)" opacity=".86"/>'
-    +'<path d="M44.5 91.5 Q50 93 55.5 91.5" stroke="rgba(110,25,50,.3)" stroke-width=".35" fill="none"/>'
-    +(lip.gloss?'<ellipse cx="50" cy="94" rx="2.2" ry=".75" fill="#FFFFFF" opacity=".75"/>':'<ellipse cx="50" cy="94" rx="1.4" ry=".5" fill="#FFFFFF" opacity=".5"/>');
-  /* 发饰 + 皇冠 + 项链 + 耳环 */
+  /* 眼影：贴合上眼睑与眉骨 */
+  ov+='<ellipse cx="38" cy="68" rx="8.6" ry="4.0" fill="url(#ovEye)"/>'
+    +'<ellipse cx="62" cy="68" rx="8.6" ry="4.0" fill="url(#ovEye)"/>'
+    +'<circle cx="33.5" cy="66.8" r=".65" fill="#FFF9D8"/><circle cx="42" cy="66.4" r=".5" fill="#FFF9D8"/>'
+    +'<circle cx="58" cy="66.4" r=".5" fill="#FFF9D8"/><circle cx="66.5" cy="66.8" r=".65" fill="#FFF9D8"/>';
+  /* 美瞳：覆盖虹膜并保留底图高光 */
+  ov+='<circle cx="38" cy="72" r="4.0" fill="url(#ovIris)" opacity=".5"/>'
+    +'<circle cx="62" cy="72" r="4.0" fill="url(#ovIris)" opacity=".5"/>'
+    +'<circle cx="38" cy="72" r="3.3" fill="none" stroke="'+lighten(lens.c1)+'" stroke-width=".35" opacity=".6"/>'
+    +'<circle cx="62" cy="72" r="3.3" fill="none" stroke="'+lighten(lens.c1)+'" stroke-width=".35" opacity=".6"/>'
+    +'<circle cx="36.4" cy="70.3" r=".95" fill="#FFFFFF" opacity=".9"/><circle cx="60.4" cy="70.3" r=".95" fill="#FFFFFF" opacity=".9"/>'
+    +(lens.ic==='star'?'<circle cx="39.5" cy="73.6" r=".55" fill="#FFF7B8"/><circle cx="63.5" cy="73.6" r=".55" fill="#FFF7B8"/>':'');
+  /* 睫毛：6 种风格，全部贴合底图眼线 */
+  var L1='M32 69 Q30.5 67 30 65.8 M43.5 69 Q44.5 67 45 65.8 M56.5 69 Q55.5 67 55 65.8 M68 69 Q69.5 67 70 65.8';
+  var L2='M31.8 69 Q29.8 66.8 29 65.5 M34 68 Q32.8 65.2 32.4 64.2 M36.5 67.6 Q35.8 64.6 35.6 63.8 M42 67.6 Q42.8 64.6 43 63.8 M44.2 68.2 Q45.5 65.5 46 64.5 M55.8 68.2 Q54.5 65.5 54 64.5 M58 67.6 Q57.2 64.6 57 63.8 M63.5 67.6 Q64.2 64.6 64.4 63.8 M66 68 Q67.2 65.2 67.6 64.2 M68.2 69 Q70.2 66.8 71 65.5';
+  var L3='M31.5 68.6 Q38 66.6 44.5 68.6 M55.5 68.6 Q62 66.6 68.5 68.6';
+  if(lash===1) ov+='<path d="'+L1+'" stroke="#4A2E42" stroke-width=".42" fill="none" stroke-linecap="round" opacity=".55"/>';
+  if(lash===2) ov+='<path d="'+L2+'" stroke="#4A2E42" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".65"/>'+'<circle cx="30" cy="64" r=".45" fill="#FFF6C8"/><circle cx="70" cy="64" r=".45" fill="#FFF6C8"/>';
+  if(lash===3) ov+='<path d="'+L3+'" stroke="#4A2E42" stroke-width=".55" fill="none" stroke-linecap="round" opacity=".55"/>'+'<path d="'+L2+'" stroke="#4A2E42" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".7"/>';
+  if(lash===4) ov+='<path d="'+L2+'" stroke="#4A2E42" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".65"/>'+'<path d="M34.5 76.5 L34.2 77.6 M37 77 L36.9 78 M40 77 L40.1 78 M60 77 L59.9 78 M63 77 L63.1 78 M65.5 76.5 L65.8 77.6" stroke="#6A4554" stroke-width=".35" fill="none" stroke-linecap="round" opacity=".55"/>';
+  if(lash===5) ov+='<path d="'+L3+'" stroke="#4A2E42" stroke-width=".55" fill="none" stroke-linecap="round" opacity=".55"/>'+'<path d="'+L2+'" stroke="#4A2E42" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".7"/>'+'<path d="M30 69.5 Q28.4 66.5 28 65 M70 69.5 Q71.6 66.5 72 65" stroke="#4A2E42" stroke-width=".4" fill="none" stroke-linecap="round" opacity=".6"/>'+'<path d="M33 76 Q38 78 43 76 M57 76 Q62 78 67 76" stroke="#FFD8E8" stroke-width=".7" fill="none" opacity=".7"/>';
+  if(lash===6) ov+='<path d="'+L2+'" stroke="#4A2E42" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".65"/>'+'<path d="M33 76.5 Q38 78.6 43 76.5 M57 76.5 Q62 78.6 67 76.5" stroke="#F8C8D8" stroke-width=".9" fill="none" opacity=".62"/>'+'<circle cx="38" cy="77.3" r=".4" fill="#FFF9D8"/><circle cx="62" cy="77.3" r=".4" fill="#FFF9D8"/>';
+  /* 腮红：贴合脸颊，支持图案款 */
+  ov+='<ellipse cx="29.5" cy="85" rx="7.6" ry="4.4" fill="url(#ovBlush)"/>'
+    +'<ellipse cx="70.5" cy="85" rx="7.6" ry="4.4" fill="url(#ovBlush)"/>'
+    +'<circle cx="28" cy="84" r=".55" fill="#FFFFFF" opacity=".7"/><circle cx="72" cy="84" r=".55" fill="#FFFFFF" opacity=".7"/>';
+  if(bl.ic==='heart') ov+='<path d="M29.5 86.5 C27.5 84.8 28 83 29.5 84.2 C31 83 31.5 84.8 29.5 86.5 Z M70.5 86.5 C68.5 84.8 69 83 70.5 84.2 C72 83 72.5 84.8 70.5 86.5 Z" fill="#FFF2F8" opacity=".9"/>';
+  if(bl.ic==='star') ov+='<path d="M29.5 83 l.6 1.3 1.4 .2 -1 1 .25 1.4 -1.25-.7 -1.25.7 .25-1.4 -1-1 1.4-.2z M70.5 83 l.6 1.3 1.4 .2 -1 1 .25 1.4 -1.25-.7 -1.25.7 .25-1.4 -1-1 1.4-.2z" fill="#FFF7D8" opacity=".92"/>';
+  if(bl.ic==='glitter') ov+='<circle cx="27.5" cy="84" r=".5" fill="#FFE9A8"/><circle cx="31.5" cy="86" r=".45" fill="#FFF"/><circle cx="68.5" cy="84" r=".5" fill="#FFE9A8"/><circle cx="72.5" cy="86" r=".45" fill="#FFF"/>';
+  /* 口红：先用肤色遮住底图原有唇色，再精确贴合唇形上色，彻底避免双唇错位 */
+  var LIP_PATH='M45.2 87.6 Q47.2 85.8 48.8 86.6 Q50 87.5 51.2 86.6 Q52.8 85.8 54.8 87.6 Q53 91.2 50 91.4 Q47 91.2 45.2 87.6 Z';
+  ov+='<path d="'+LIP_PATH+'" fill="#FBE0D3" opacity=".96" stroke="#FBE0D3" stroke-width=".7" stroke-linejoin="round"/>'
+    +'<path d="'+LIP_PATH+'" fill="url(#ovLip)" opacity=".94"/>'
+    +'<path d="M45.4 87.6 Q47.5 87.1 50 87.9 Q52.5 87.1 54.6 87.6" stroke="rgba(110,25,50,.28)" stroke-width=".3" fill="none"/>'
+    +(lip.gloss?'<ellipse cx="50" cy="89.6" rx="2.1" ry=".65" fill="#FFFFFF" opacity=".8"/><circle cx="47.6" cy="89.9" r=".35" fill="#FFF7D8"/>':'<ellipse cx="50" cy="89.7" rx="1.4" ry=".45" fill="#FFFFFF" opacity=".55"/>');
+  /* 发饰 + 项链 + 耳环：全部按底图头顶/锁骨/耳朵位置校准 */
   var decoSVG='';
-  if(deco.ic==='crown') decoSVG='<path d="M34 26 L37 12 L44 20 L50 7 L56 20 L63 12 L66 26 Z" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".6" stroke-linejoin="round"/><rect x="34" y="24" width="32" height="3.2" rx="1.6" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".4"/><circle cx="50" cy="16" r="2" fill="#FF77B4" stroke="#FFF3C4" stroke-width=".4"/><circle cx="41" cy="20" r="1.3" fill="#8AD6FF"/><circle cx="59" cy="20" r="1.3" fill="#8AD6FF"/><circle cx="37" cy="11" r="1" fill="#FFF3C4"/><circle cx="63" cy="11" r="1" fill="#FFF3C4"/><circle cx="50" cy="6" r="1.2" fill="#FFF3C4"/>';
+  if(deco.ic==='crown') decoSVG='<path d="M34 25 L37 12 L44 20 L50 7 L56 20 L63 12 L66 25 Z" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".6" stroke-linejoin="round"/><rect x="34" y="23" width="32" height="3" rx="1.5" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".4"/><circle cx="50" cy="16" r="2" fill="#FF77B4" stroke="#FFF3C4" stroke-width=".4"/><circle cx="41" cy="20" r="1.3" fill="#8AD6FF"/><circle cx="59" cy="20" r="1.3" fill="#8AD6FF"/><circle cx="37" cy="11" r="1" fill="#FFF3C4"/><circle cx="63" cy="11" r="1" fill="#FFF3C4"/><circle cx="50" cy="6" r="1.2" fill="#FFF3C4"/>';
   if(deco.ic==='bow') decoSVG='<g transform="translate(76,53)"><path d="M0 0 Q-9 -8 -13 -1 Q-9 6 0 2 Z M0 0 Q9 -8 13 -1 Q9 6 0 2 Z" fill="#FF7FB4" stroke="#E4528C" stroke-width=".5"/><path d="M-1 2 Q-4 10 -6 13 M1 2 Q4 10 6 13" stroke="#FF7FB4" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle r="2.8" fill="#FFD76E" stroke="#E4A830" stroke-width=".4"/></g>';
   if(deco.ic==='flower') decoSVG='<g transform="translate(75,55)"><circle cx="0" cy="-4.5" r="3.6" fill="#FFB2D0"/><circle cx="4.3" cy="-1.4" r="3.6" fill="#FFB2D0"/><circle cx="2.7" cy="3.6" r="3.6" fill="#FFB2D0"/><circle cx="-2.7" cy="3.6" r="3.6" fill="#FFB2D0"/><circle cx="-4.3" cy="-1.4" r="3.6" fill="#FFB2D0"/><circle r="2.4" fill="#FFE08A"/></g><g transform="translate(25,56) scale(.8)"><circle cx="0" cy="-4.5" r="3.6" fill="#FFC7DE"/><circle cx="4.3" cy="-1.4" r="3.6" fill="#FFC7DE"/><circle cx="2.7" cy="3.6" r="3.6" fill="#FFC7DE"/><circle cx="-2.7" cy="3.6" r="3.6" fill="#FFC7DE"/><circle cx="-4.3" cy="-1.4" r="3.6" fill="#FFC7DE"/><circle r="2.4" fill="#FFE08A"/></g>';
   if(deco.ic==='moon') decoSVG='<path d="M73 47 A6 6 0 1 0 79 57 A5 5 0 1 1 73 47 Z" fill="#FFE08A" stroke="#E4A830" stroke-width=".4"/><path d="M25 52 l1 2.2 2.3 .3 -1.7 1.6 .4 2.3 -2-1.1 -2 1.1 .4-2.3 -1.7-1.6 2.3-.3z" fill="#FFF3B0"/>';
-  if(deco.ic==='pearl') decoSVG='<circle cx="75" cy="52" r="2.2" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/><circle cx="78" cy="57" r="1.9" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/><circle cx="80" cy="62" r="1.6" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/>';
-  ov+='<path d="M41 114 Q50 121 59 114" stroke="url(#ovGold)" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-    +'<path d="M43 116.5 Q50 122 57 116.5" stroke="#FFE08A" stroke-width=".8" fill="none"/>'
-    +'<g transform="translate(50,120)"><circle cx="0" cy="-2" r="1.8" fill="#FFE08A"/><circle cx="2" cy="0" r="1.8" fill="#FFE08A"/><circle cx="0" cy="2" r="1.8" fill="#FFE08A"/><circle cx="-2" cy="0" r="1.8" fill="#FFE08A"/><circle r="1.6" fill="#69C8F0" stroke="#FFF7D0" stroke-width=".4"/></g>'
-    +'<circle cx="22.5" cy="80" r="1" fill="url(#ovGold)"/><path d="M22.5 81 Q20.5 85 22.5 88 Q24.5 85 22.5 81 Z" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".3"/>'
-    +'<circle cx="77.5" cy="80" r="1" fill="url(#ovGold)"/><path d="M77.5 81 Q75.5 85 77.5 88 Q79.5 85 77.5 81 Z" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".3"/>'
+  if(deco.ic==='pearl') decoSVG='<circle cx="75" cy="52" r="2.2" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/><circle cx="78" cy="57" r="1.9" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/><circle cx="80" cy="62" r="1.6" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/><circle cx="25" cy="53" r="2" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/><circle cx="23" cy="58" r="1.6" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/>';
+  if(deco.ic==='halo') decoSVG='<ellipse cx="50" cy="14" rx="19" ry="4.5" fill="none" stroke="#FFE9A8" stroke-width="2.2" opacity=".95"/><ellipse cx="50" cy="14" rx="19" ry="4.5" fill="none" stroke="#FFFDF0" stroke-width=".8" opacity=".9"/>';
+  if(deco.ic==='band') decoSVG='<path d="M32 34 Q50 20 68 34" stroke="url(#ovGold)" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="50" cy="26" r="2.6" fill="#FF77B4" stroke="#FFF3C4" stroke-width=".6"/><circle cx="41" cy="28" r="1.4" fill="#8AD6FF"/><circle cx="59" cy="28" r="1.4" fill="#8AD6FF"/>';
+  if(deco.ic==='crystal') decoSVG='<path d="M33 25 L37 10 L44 19 L50 5 L56 19 L63 10 L67 25 Z" fill="#E8F7FF" stroke="#A8D8FF" stroke-width=".7" stroke-linejoin="round"/><rect x="33" y="23" width="34" height="3" rx="1.5" fill="#FFFDF8" stroke="#BCE4FF" stroke-width=".4"/><path d="M50 8 l2 4 -2 5 -2-5z" fill="#7BE0FF"/><circle cx="41" cy="20" r="1.6" fill="#FFF"/><circle cx="59" cy="20" r="1.6" fill="#FFF"/>';
+  if(deco.ic==='butterfly') decoSVG='<g transform="translate(75,52)"><path d="M0 0 Q-8 -8 -10 -1 Q-8 5 0 2 Z M0 0 Q8 -8 10 -1 Q8 5 0 2 Z" fill="#C8A8FF" stroke="#9A6CE8" stroke-width=".4"/><path d="M0 2 Q-6 5 -7 9 Q-2 8 0 4 Z M0 2 Q6 5 7 9 Q2 8 0 4 Z" fill="#E4D0FF" stroke="#9A6CE8" stroke-width=".4"/><ellipse cy="2" rx=".8" ry="4" fill="#FFD76E"/></g>';
+  if(deco.ic==='rose') decoSVG='<g transform="translate(76,54)"><circle cx="0" cy="-4" r="3.4" fill="#FF8FB4"/><circle cx="4" cy="-1" r="3.4" fill="#FF6F9E"/><circle cx="2.5" cy="3.4" r="3.4" fill="#FF8FB4"/><circle cx="-2.5" cy="3.4" r="3.4" fill="#FF6F9E"/><circle cx="-4" cy="-1" r="3.4" fill="#FF8FB4"/><circle r="2.4" fill="#FFD1E2"/></g><g transform="translate(24,55) scale(.85)"><circle cx="0" cy="-4" r="3.4" fill="#FFA8C8"/><circle cx="4" cy="-1" r="3.4" fill="#FF8FB4"/><circle cx="2.5" cy="3.4" r="3.4" fill="#FFA8C8"/><circle cx="-2.5" cy="3.4" r="3.4" fill="#FF8FB4"/><circle cx="-4" cy="-1" r="3.4" fill="#FFA8C8"/><circle r="2.4" fill="#FFE08A"/></g>';
+  if(deco.ic==='bunny') decoSVG='<g transform="translate(39,24) rotate(-12)"><ellipse cx="0" cy="-10" rx="3.4" ry="11" fill="#FFFDF8" stroke="#E8D8EE" stroke-width=".5"/><ellipse cx="0" cy="-10" rx="1.8" ry="8" fill="#FFC8DC"/></g><g transform="translate(61,24) rotate(12)"><ellipse cx="0" cy="-10" rx="3.4" ry="11" fill="#FFFDF8" stroke="#E8D8EE" stroke-width=".5"/><ellipse cx="0" cy="-10" rx="1.8" ry="8" fill="#FFC8DC"/></g>';
+  if(deco.ic==='ribbon') decoSVG='<path d="M30 34 Q50 22 70 34" stroke="#FF8FB8" stroke-width="2.4" fill="none"/><g transform="translate(70,34)"><path d="M0 0 Q-8 -6 -11 0 Q-8 5 0 1 Z M0 0 Q8 -6 11 0 Q8 5 0 1 Z" fill="#FF7FB4" stroke="#E4528C" stroke-width=".4"/><circle r="2" fill="#FFE08A"/></g>';
+  if(deco.ic==='diamond') decoSVG='<path d="M73 48 l3 3 -3 3 -3 -3z" fill="#E8F7FF" stroke="#9AD8FF" stroke-width=".5"/><circle cx="77" cy="56" r="1.6" fill="#E8F7FF" stroke="#9AD8FF" stroke-width=".4"/><path d="M25 50 l2.4 2.4 -2.4 2.4 -2.4 -2.4z" fill="#FFFDF5" stroke="#E5D8F0" stroke-width=".4"/>';
+  if(deco.ic==='crescent') decoSVG='<path d="M71 46 A7 7 0 1 0 81 58 A5.6 5.6 0 1 1 71 46 Z" fill="#FFE9A8" stroke="#E0A83C" stroke-width=".4"/><circle cx="26" cy="53" r="1.5" fill="#FFF7C8"/>';
+  if(deco.ic==='floral') decoSVG='<g transform="translate(74,53)"><circle cx="0" cy="-4.5" r="3.6" fill="#FFB2D0"/><circle cx="4.3" cy="-1.4" r="3.6" fill="#FFC7DE"/><circle cx="2.7" cy="3.6" r="3.6" fill="#FFB2D0"/><circle cx="-2.7" cy="3.6" r="3.6" fill="#FFC7DE"/><circle cx="-4.3" cy="-1.4" r="3.6" fill="#FFB2D0"/><circle r="2.4" fill="#FFE08A"/></g><g transform="translate(77,61) scale(.65)"><path d="M0 0 Q-7 -7 -9 -1 Q-7 4 0 1 Z M0 0 Q7 -7 9 -1 Q7 4 0 1 Z" fill="#C8A8FF"/><ellipse cy="1" rx=".8" ry="3.5" fill="#FFD76E"/></g>';
+  ov+='<path d="M40 116 Q50 122 60 116" stroke="url(#ovGold)" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    +'<path d="M42 118 Q50 123 58 118" stroke="#FFE08A" stroke-width=".7" fill="none"/>'
+    +'<g transform="translate(50,121)"><circle cx="0" cy="-1.8" r="1.6" fill="#FFE08A"/><circle cx="1.8" cy="0" r="1.6" fill="#FFE08A"/><circle cx="0" cy="1.8" r="1.6" fill="#FFE08A"/><circle cx="-1.8" cy="0" r="1.6" fill="#FFE08A"/><circle r="1.5" fill="#69C8F0" stroke="#FFF7D0" stroke-width=".4"/></g>'
+    +'<circle cx="23" cy="79" r=".9" fill="url(#ovGold)"/><path d="M23 80 Q21.2 83.5 23 86 Q24.8 83.5 23 80 Z" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".3"/>'
+    +'<circle cx="77" cy="79" r=".9" fill="url(#ovGold)"/><path d="M77 80 Q75.2 83.5 77 86 Q78.8 83.5 77 80 Z" fill="url(#ovGold)" stroke="#D99E2B" stroke-width=".3"/>'
     +decoSVG;
   return '<div class="mk-photo"><img src="'+ART.mk+'" alt="公主彩妆"><svg viewBox="0 0 100 137" preserveAspectRatio="none">'+ov+'</svg></div>';
 }
@@ -2109,6 +2216,8 @@ function mkNailPath(f,shape){
   var x=f.x,y=f.y,rx=f.rx,ry=f.ry;
   if(shape==='squoval') return 'M'+(x-rx)+' '+(y-ry*.4)+' Q'+(x-rx)+' '+(y-ry)+' '+x+' '+(y-ry)+' Q'+(x+rx)+' '+(y-ry)+' '+(x+rx)+' '+(y-ry*.4)+' L'+(x+rx)+' '+(y+ry*.75)+' Q'+x+' '+(y+ry*1.05)+' '+(x-rx)+' '+(y+ry*.75)+' Z';
   if(shape==='almond') return 'M'+x+' '+(y-ry*1.15)+' Q'+(x+rx)+' '+(y-ry*.3)+' '+(x+rx*.8)+' '+(y+ry*.55)+' Q'+x+' '+(y+ry*1.15)+' '+(x-rx*.8)+' '+(y+ry*.55)+' Q'+(x-rx)+' '+(y-ry*.3)+' '+x+' '+(y-ry*1.15)+' Z';
+  if(shape==='stiletto') return 'M'+x+' '+(y-ry*1.45)+' Q'+(x+rx*.95)+' '+(y-ry*.2)+' '+(x+rx*.72)+' '+(y+ry*.6)+' Q'+x+' '+(y+ry*1.05)+' '+(x-rx*.72)+' '+(y+ry*.6)+' Q'+(x-rx*.95)+' '+(y-ry*.2)+' '+x+' '+(y-ry*1.45)+' Z';
+  if(shape==='heart') return 'M'+x+' '+(y+ry*.95)+' C'+(x-rx*1.55)+' '+(y-ry*.15)+' '+(x-rx*1.1)+' '+(y-ry*1.25)+' '+x+' '+(y-ry*.45)+' C'+(x+rx*1.1)+' '+(y-ry*1.25)+' '+(x+rx*1.55)+' '+(y-ry*.15)+' '+x+' '+(y+ry*.95)+' Z';
   return 'M'+x+' '+(y-ry)+' A'+rx+' '+ry+' 0 1 1 '+(x-.01)+' '+(y-ry)+' Z';
 }
 function mkNailSVG(nails,shape){
@@ -2127,10 +2236,18 @@ function mkNailSVG(nails,shape){
     if(pt.ic==='bow') deco='<g transform="translate('+cx+','+cy+')"><ellipse cx="-1" cy="0" rx="1" ry=".7" fill="#FFF6FA"/><ellipse cx="1" cy="0" rx="1" ry=".7" fill="#FFF6FA"/><circle r=".5" fill="#FFE08A"/></g>';
     if(pt.ic==='french') deco='<path d="M'+(cx-rx*.8)+' '+(cy+ry*.45)+' Q'+cx+' '+(cy+ry*.15)+' '+(cx+rx*.8)+' '+(cy+ry*.45)+'" stroke="#FFFDF8" stroke-width="1.2" fill="none" opacity=".95"/>';
     if(pt.ic==='glitter') deco='<circle cx="'+(cx-1)+'" cy="'+(cy-1.4)+'" r=".55" fill="#FFFFFF"/><circle cx="'+(cx+1.1)+'" cy="'+(cy+.4)+'" r=".45" fill="#FFF8C0"/><circle cx="'+(cx-.3)+'" cy="'+(cy+1.8)+'" r=".45" fill="#FFFFFF"/>';
+    if(pt.ic==='dot') deco='<circle cx="'+(cx-1)+'" cy="'+(cy-1.5)+'" r=".55" fill="#FFFDF8" opacity=".9"/><circle cx="'+(cx+1)+'" cy="'+(cy+.8)+'" r=".55" fill="#FFFDF8" opacity=".9"/><circle cx="'+(cx-.6)+'" cy="'+(cy+2.2)+'" r=".45" fill="#FFFDF8" opacity=".9"/>';
+    if(pt.ic==='stripe') deco='<path d="M'+(cx-rx*.75)+' '+(cy-1.4)+' L'+(cx+rx*.75)+' '+(cy-1.4)+' M'+(cx-rx*.75)+' '+(cy+.4)+' L'+(cx+rx*.75)+' '+(cy+.4)+' M'+(cx-rx*.7)+' '+(cy+2.1)+' L'+(cx+rx*.7)+' '+(cy+2.1)+'" stroke="#FFFDF8" stroke-width=".55" opacity=".9"/>';
+    if(pt.ic==='butterfly') deco='<g transform="translate('+cx+','+cy+')"><ellipse cx="-.9" cy="-.5" rx=".9" ry=".6" fill="#FFF6FA"/><ellipse cx=".9" cy="-.5" rx=".9" ry=".6" fill="#FFF6FA"/><ellipse cx="-.6" cy=".8" rx=".6" ry=".45" fill="#FFE9F4"/><ellipse cx=".6" cy=".8" rx=".6" ry=".45" fill="#FFE9F4"/><ellipse cy=".1" rx=".22" ry="1" fill="#FFE08A"/></g>';
+    if(pt.ic==='snow') deco='<g transform="translate('+cx+','+cy+')" stroke="#FFFDF8" stroke-width=".4" opacity=".95"><path d="M0 -2 L0 2 M-1.7 -1 L1.7 1 M-1.7 1 L1.7 -1"/></g>';
     var gem='';
     if(gm.ic==='pearl') gem='<circle cx="'+cx+'" cy="'+(cy-2.4)+'" r=".9" fill="#FFFDF5" stroke="#D8CCE8" stroke-width=".25"/>';
     if(gm.ic==='diamond') gem='<path d="M'+cx+' '+(cy-3.2)+' l1.1 1.1 -1.1 1.1 -1.1 -1.1z" fill="#E8F7FF" stroke="#9AD8FF" stroke-width=".25"/>';
+    if(gm.ic==='star') gem='<path d="M'+cx+' '+(cy-3.4)+' l.4 .9 1 .1 -.75 .65 .22 1 -.87-.5 -.87 .5 .22-1 -.75-.65 1-.1z" fill="#FFF3B0" stroke="#E8B84B" stroke-width=".2"/>';
+    if(gm.ic==='heart') gem='<path d="M'+cx+' '+(cy-1.9)+' C'+(cx-.9)+' '+(cy-2.8)+' '+(cx-.5)+' '+(cy-3.6)+' '+cx+' '+(cy-3.1)+' C'+(cx+.5)+' '+(cy-3.6)+' '+(cx+.9)+' '+(cy-2.8)+' '+cx+' '+(cy-1.9)+' Z" fill="#FF9EC7" stroke="#FFF" stroke-width=".2"/>';
     if(gm.ic==='gold') gem='<path d="M'+(cx-1.4)+' '+(cy-2.6)+' l1.8 .8 -1.5 1.1z" fill="#FFD76E"/>';
+    if(gm.ic==='butterfly') gem='<g transform="translate('+cx+','+(cy-2.5)+')"><ellipse cx="-.6" cy="0" rx=".6" ry=".45" fill="#E8F7FF"/><ellipse cx=".6" cy="0" rx=".6" ry=".45" fill="#E8F7FF"/><circle r=".2" fill="#FFD76E"/></g>';
+    if(gm.ic==='rainbow') gem='<path d="M'+(cx-1.1)+' '+(cy-2.1)+' A1.1 1.1 0 0 1 '+(cx+1.1)+' '+(cy-2.1)+'" stroke="#FF9EC7" stroke-width=".4" fill="none"/><path d="M'+(cx-.75)+' '+(cy-2.1)+' A.75 .75 0 0 1 '+(cx+.75)+' '+(cy-2.1)+'" stroke="#A8E6FF" stroke-width=".4" fill="none"/>';
     s+='<g transform="rotate('+f.r+' '+cx+' '+cy+')"><g class="mk-nail" data-f="'+k+'" style="cursor:pointer">'
       +'<path d="'+pth+'" fill="url(#nk'+(n.c||0)+')" stroke="rgba(255,255,255,.9)" stroke-width=".35"/>'
       +'<path d="M'+(cx-rx*.45)+' '+(cy-ry*.45)+' Q'+cx+' '+(cy-ry*.85)+' '+(cx+rx*.45)+' '+(cy-ry*.5)+'" stroke="#FFFFFF" stroke-width=".5" opacity=".7" fill="none" stroke-linecap="round"/>'
@@ -2148,8 +2265,8 @@ function arGameE(G,stage){
     '<div class="mk-wrap">'
     +'<div class="mk-left">'
     +'<div class="mk-lvbar"><span class="mk-badge">💄 Lv.'+lv+' '+MK_TITLES[lv-1]+'</span>'
-    +'<span class="mk-exp" id="mkExp">美妆经验 '+mkExp()+(lv<6?' / '+mkNeedFor(lv+1):' · 已满级')+'</span></div>'
-    +'<div class="mk-bar"><span id="mkBarFill" style="width:'+(lv>=6?100:Math.min(100,Math.round(mkExp()/mkNeedFor(lv+1)*100)))+'%"></span></div>'
+    +'<span class="mk-exp" id="mkExp">美妆经验 '+mkExp()+(lv<8?' / '+mkNeedFor(lv+1):' · 已满级')+'</span></div>'
+    +'<div class="mk-bar"><span id="mkBarFill" style="width:'+(lv>=8?100:Math.min(100,Math.round(mkExp()/mkNeedFor(lv+1)*100)))+'%"></span></div>'
     +'<div class="mk-mission" id="mkMission"></div>'
     +'<div class="mk-canvas'+(mkTab==='face'?'':' nails')+'" id="mkCanvas"></div>'
     +'</div>'
@@ -2158,7 +2275,7 @@ function arGameE(G,stage){
     +'<div class="mk-cats" id="mkCats"></div>'
     +'<div class="mk-opts" id="mkOpts"></div>'
     +'<div class="mk-actions"><button class="btn pink" id="mkDone">✨ 完成主题妆</button><button class="btn ghost sm" id="mkHint">💡 提示</button></div>'
-    +'<div class="ar-tip" id="mkTip">点一下颜色就立刻化上妆！美甲可以点单根指甲单独涂，或一键全涂。完成主题妆赢美妆经验，<b>升级解锁更多漂亮款式</b>～</div>'
+    +'<div class="ar-tip" id="mkTip">共 <b>82 款面部彩妆 + 45 款美甲设计</b>！点一下就立刻上妆，美甲可单指涂或一键全涂；完成主题妆赢美妆经验，<b>升到 Lv.8 解锁全套公主款式</b>～</div>'
     +'</div></div>');
   var CATS_FACE=[
     {k:'eye',n:'眼影',arr:MK_EYE,type:'c1'},
@@ -2182,6 +2299,7 @@ function arGameE(G,stage){
     if(G.level>=3) req.push({k:'nc',v:theme.nail,n:'甲色 '+MK_NAILC[theme.nail].n});
     if(G.level>=4) req.push({k:'np',v:theme.pat,n:'甲纹 '+MK_PAT[theme.pat].n});
     if(G.level>=6) req.push({k:'lens',v:theme.lens,n:'美瞳 '+MK_LENS[theme.lens].n});
+    if(G.level>=8) req.push({k:'deco',v:theme.deco||0,n:'发饰 '+MK_DECO[theme.deco||0].n});
     return req;
   }
   function checkReq(r){
@@ -2231,8 +2349,8 @@ function arGameE(G,stage){
       var sw='';
       if(cat.type==='c1') sw='<span class="mk-sw" style="background:linear-gradient(135deg,'+it.c1+','+it.c2+')"></span>';
       else if(cat.type==='c') sw='<span class="mk-sw" style="background:'+it.c+'"></span>';
-      else if(cat.type==='ic') sw='<span class="mk-sw emoji">'+(it.ic||(optCat==='np'?'⬜':(optCat==='ng'?'—':'✨')))+'</span>';
-      else sw='<span class="mk-sw emoji">'+(optCat==='lash'?'👁️':(optCat==='shape'?'💅':'😊'))+'</span>';
+      else if(cat.type==='ic') sw='<span class="mk-sw emoji">'+(it.em||(optCat==='np'?'⬜':(optCat==='ng'?'—':'✨')))+'</span>';
+      else sw='<span class="mk-sw emoji">'+(it.em||(optCat==='lash'?'👁️':'💅'))+'</span>';
       var nowSel=(optCat==='nc')?(pick.c===i):(optCat==='np')?(pick.p===i):(optCat==='ng')?(pick.g===i):(cur[optCat]===i);
       html+='<button class="mk-opt'+(nowSel?' on':'')+(isNeed?' hint':'')+(locked?' lock':'')+'" data-i="'+i+'"'+(locked?' disabled':'')+'>'+sw+'<span>'+escapeHtml(it.n)+'</span>'+(locked?'<em>Lv.'+it.lv+'</em>':'')+'</button>';
     }
@@ -2278,8 +2396,8 @@ function arGameE(G,stage){
     var gain=all?(45+G.level*8):(12+ok*8);
     arAddScore(G,gain);
     var up=mkAddExp(all?(45+G.level*8):(10+ok*4));
-    $('mkExp').textContent='美妆经验 '+mkExp()+(mkLv()<6?' / '+mkNeedFor(mkLv()+1):' · 已满级');
-    $('mkBarFill').style.width=(mkLv()>=6?100:Math.min(100,Math.round(mkExp()/mkNeedFor(mkLv()+1)*100)))+'%';
+    $('mkExp').textContent='美妆经验 '+mkExp()+(mkLv()<8?' / '+mkNeedFor(mkLv()+1):' · 已满级');
+    $('mkBarFill').style.width=(mkLv()>=8?100:Math.min(100,Math.round(mkExp()/mkNeedFor(mkLv()+1)*100)))+'%';
     if(up){
       var bd=$('mkCanvas').parentNode.querySelector('.mk-badge');
       if(bd) bd.textContent='💄 Lv.'+up+' '+MK_TITLES[up-1];
