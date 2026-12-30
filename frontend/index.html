@@ -2062,7 +2062,15 @@ var MK_NAILC=[
   {n:'浆果紫',c1:'#E2B4EA',c2:'#A84EC2',lv:5},
   {n:'冰透蓝',c1:'#E0F6FF',c2:'#8CC8F0',lv:5},
   {n:'金色星河',c1:'#FFE9A6',c2:'#E0A23C',lv:6},
-  {n:'极光渐变',c1:'#FFC2EE',c2:'#7BE0FF',lv:7}
+  {n:'极光渐变',c1:'#FFC2EE',c2:'#7BE0FF',lv:7},
+  {n:'奶茶裸',c1:'#F2E3D5',c2:'#C9A88C',lv:2},
+  {n:'冰川蓝',c1:'#D2EEFA',c2:'#84C8EC',lv:3},
+  {n:'香芋紫',c1:'#E9D9F4',c2:'#B48CDB',lv:3},
+  {n:'勃艮第红',c1:'#E09AA8',c2:'#A83858',lv:4},
+  {n:'雾霾蓝',c1:'#CFDCEB',c2:'#8AA6C6',lv:4},
+  {n:'青苹果',c1:'#DDF2C8',c2:'#9CCB6E',lv:5},
+  {n:'蓝莓冰沙',c1:'#D4DCFA',c2:'#8C9AE8',lv:5},
+  {n:'水晶粉紫',c1:'#F6D8F2',c2:'#C28BE0',lv:6}
 ];
 var MK_PAT=[
   {n:'纯色',ic:'',em:'⬜',lv:1},
@@ -2076,7 +2084,13 @@ var MK_PAT=[
   {n:'蝴蝶结',ic:'bow',em:'🎀',lv:3},
   {n:'条纹',ic:'stripe',em:'≡',lv:4},
   {n:'蝴蝶',ic:'butterfly',em:'🦋',lv:5},
-  {n:'雪花',ic:'snow',em:'❄️',lv:6}
+  {n:'雪花',ic:'snow',em:'❄️',lv:6},
+  {n:'格子',ic:'check',em:'🔺',lv:4},
+  {n:'彩虹',ic:'rainbow',em:'🌈',lv:5},
+  {n:'菱格钻',ic:'lattice',em:'💠',lv:6},
+  {n:'小皇冠',ic:'crown',em:'👑',lv:6},
+  {n:'云朵',ic:'cloud',em:'☁️',lv:4},
+  {n:'波浪',ic:'wave',em:'🌊',lv:5}
 ];
 var MK_GEM=[
   {n:'无',ic:'',em:'—',lv:1},
@@ -2086,14 +2100,32 @@ var MK_GEM=[
   {n:'爱心钻',ic:'heart',em:'💖',lv:3},
   {n:'金箔',ic:'gold',em:'✨',lv:4},
   {n:'蝴蝶钻',ic:'butterfly',em:'🦋',lv:5},
-  {n:'彩虹钻',ic:'rainbow',em:'🌈',lv:6}
+  {n:'彩虹钻',ic:'rainbow',em:'🌈',lv:6},
+  {n:'月亮钻',ic:'moon',em:'🌙',lv:4},
+  {n:'花朵钻',ic:'flower',em:'🌸',lv:5},
+  {n:'皇冠钻',ic:'crown',em:'👑',lv:6},
+  {n:'星链钻',ic:'chain',em:'✨',lv:7}
 ];
 var MK_SHAPE=[
   {n:'圆润甲',k:'round',em:'💅',lv:1},
-  {n:'方圆形',k:'squoval',em:'💅',lv:2},
-  {n:'杏仁甲',k:'almond',em:'💅',lv:3},
-  {n:'尖形甲',k:'stiletto',em:'✨',lv:5},
+  {n:'椭圆甲',k:'oval',em:'💅',lv:2},
+  {n:'方圆形',k:'squoval',em:'💅',lv:3},
+  {n:'杏仁甲',k:'almond',em:'💅',lv:4},
+  {n:'梯形甲',k:'coffin',em:'💅',lv:5},
+  {n:'尖形甲',k:'stiletto',em:'✨',lv:6},
   {n:'心形甲',k:'heart',em:'💗',lv:7}
+];
+/* 一键套装搭配：整体甲型 + 五指配色/花纹/贴钻 */
+var MK_SETS=[
+  {n:'独角兽之梦',ic:'🦄',shape:1,lv:3,per:[{c:21,p:13,g:7},{c:22,p:1,g:2},{c:21,p:13,g:7},{c:22,p:1,g:2},{c:21,p:13,g:7}]},
+  {n:'草莓甜心',ic:'🍓',shape:0,lv:1,per:[{c:3,p:2,g:4},{c:3,p:2,g:4},{c:3,p:2,g:4},{c:3,p:2,g:4},{c:3,p:2,g:4}]},
+  {n:'樱花之约',ic:'🌸',shape:0,lv:1,per:[{c:0,p:5,g:1},{c:0,p:5,g:1},{c:0,p:5,g:1},{c:0,p:5,g:1},{c:0,p:5,g:1}]},
+  {n:'冰雪奇缘',ic:'❄️',shape:2,lv:3,per:[{c:1,p:11,g:2},{c:1,p:11,g:2},{c:1,p:11,g:2},{c:1,p:11,g:2},{c:1,p:11,g:2}]},
+  {n:'海洋微风',ic:'🌊',shape:3,lv:4,per:[{c:8,p:9,g:1},{c:8,p:17,g:1},{c:8,p:9,g:1},{c:8,p:17,g:1},{c:8,p:9,g:1}]},
+  {n:'金色晚宴',ic:'✨',shape:3,lv:4,per:[{c:14,p:6,g:5},{c:14,p:6,g:5},{c:14,p:6,g:5},{c:14,p:6,g:5},{c:14,p:6,g:5}]},
+  {n:'甜蜜爱心',ic:'💝',shape:6,lv:7,per:[{c:5,p:2,g:4},{c:5,p:2,g:4},{c:5,p:2,g:4},{c:5,p:2,g:4},{c:5,p:2,g:4}]},
+  {n:'星光舞台',ic:'🌟',shape:5,lv:6,per:[{c:18,p:7,g:3},{c:18,p:7,g:3},{c:18,p:7,g:3},{c:18,p:7,g:3},{c:18,p:7,g:3}]},
+  {n:'彩虹跳色',ic:'🌈',shape:1,lv:2,per:[{c:0,p:0,g:1},{c:1,p:0,g:1},{c:3,p:0,g:1},{c:7,p:0,g:1},{c:8,p:0,g:1}]}
 ];
 var MK_THEMES=[
   {n:'月夜公主妆',ic:'🌙',eye:2,lip:0,blush:0,nail:1,pat:1,lens:0,deco:1},
@@ -2219,12 +2251,13 @@ function mkDollSVG(c){
   return '<div class="mk-photo"><img src="'+ART.mk+'" alt="公主彩妆"><svg viewBox="0 0 100 137" preserveAspectRatio="none">'+ov+'</svg></div>';
 }
 /* 美甲：高清少女手部底图 + 5 指精确对齐的可涂色叠加层 */
+/* 坐标由 OpenCV 对底图逐甲实测（指甲低饱和分割 + 网格放大人工精测） */
 var MK_FINGERS=[
-  {x:22.9,y:59.3,r:-25,rx:2.6,ry:4.2},
-  {x:39.1,y:30.7,r:-8,rx:2.6,ry:4.4},
-  {x:57.8,y:26.0,r:1,rx:2.7,ry:4.5},
-  {x:70.6,y:33.3,r:9,rx:2.5,ry:4.2},
-  {x:81.5,y:54.1,r:22,rx:2.3,ry:3.8}
+  {x:21.7,y:56.6,r:-38,rx:2.35,ry:4.9},
+  {x:36.3,y:27.2,r:-1,rx:2.9,ry:3.9},
+  {x:55.9,y:23.0,r:0,rx:3.3,ry:3.9},
+  {x:68.9,y:31.2,r:2,rx:2.7,ry:3.2},
+  {x:81.3,y:48.6,r:-4,rx:2.6,ry:3.1}
 ];
 function mkNailPath(f,shape){
   var x=f.x,y=f.y,rx=f.rx,ry=f.ry;
@@ -2232,6 +2265,8 @@ function mkNailPath(f,shape){
   if(shape==='almond') return 'M'+x+' '+(y-ry*1.15)+' Q'+(x+rx)+' '+(y-ry*.3)+' '+(x+rx*.8)+' '+(y+ry*.55)+' Q'+x+' '+(y+ry*1.15)+' '+(x-rx*.8)+' '+(y+ry*.55)+' Q'+(x-rx)+' '+(y-ry*.3)+' '+x+' '+(y-ry*1.15)+' Z';
   if(shape==='stiletto') return 'M'+x+' '+(y-ry*1.45)+' Q'+(x+rx*.95)+' '+(y-ry*.2)+' '+(x+rx*.72)+' '+(y+ry*.6)+' Q'+x+' '+(y+ry*1.05)+' '+(x-rx*.72)+' '+(y+ry*.6)+' Q'+(x-rx*.95)+' '+(y-ry*.2)+' '+x+' '+(y-ry*1.45)+' Z';
   if(shape==='heart') return 'M'+x+' '+(y+ry*.95)+' C'+(x-rx*1.55)+' '+(y-ry*.15)+' '+(x-rx*1.1)+' '+(y-ry*1.25)+' '+x+' '+(y-ry*.45)+' C'+(x+rx*1.1)+' '+(y-ry*1.25)+' '+(x+rx*1.55)+' '+(y-ry*.15)+' '+x+' '+(y+ry*.95)+' Z';
+  if(shape==='oval') return 'M'+x+' '+(y-ry*1.05)+' Q'+(x+rx*1.05)+' '+(y-ry*.5)+' '+(x+rx*.92)+' '+(y+ry*.6)+' Q'+x+' '+(y+ry*1.1)+' '+(x-rx*.92)+' '+(y+ry*.6)+' Q'+(x-rx*1.05)+' '+(y-ry*.5)+' '+x+' '+(y-ry*1.05)+' Z';
+  if(shape==='coffin') return 'M'+(x-rx*.62)+' '+(y-ry)+' L'+(x+rx*.62)+' '+(y-ry)+' L'+(x+rx)+' '+(y+ry*.35)+' L'+(x+rx*.55)+' '+(y+ry*.85)+' Q'+x+' '+(y+ry*1.05)+' '+(x-rx*.55)+' '+(y+ry*.85)+' L'+(x-rx)+' '+(y+ry*.35)+' Z';
   return 'M'+x+' '+(y-ry)+' A'+rx+' '+ry+' 0 1 1 '+(x-.01)+' '+(y-ry)+' Z';
 }
 function mkNailSVG(nails,shape){
@@ -2242,26 +2277,37 @@ function mkNailSVG(nails,shape){
   for(var k=0;k<5;k++){
     var n=nails[k]||{c:0,p:0,g:0}, pt=MK_PAT[n.p]||MK_PAT[0], gm=MK_GEM[n.g]||MK_GEM[0];
     var f=MK_FINGERS[k], pth=mkNailPath(f,shape||'round'), deco='';
-    var cx=f.x, cy=f.y, rx=f.rx, ry=f.ry;
-    if(pt.ic==='star') deco='<path d="M'+cx+' '+(cy-2.2)+' l.6 1.3 1.4 .2 -1 1 .25 1.4 -1.25-.7 -1.25.7 .25-1.4 -1-1 1.4-.2z" fill="#FFFDF0" opacity=".92"/>';
-    if(pt.ic==='heart') deco='<path d="M'+cx+' '+(cy+1.6)+' C'+(cx-2.3)+' '+(cy-.3)+' '+(cx-1.2)+' '+(cy-2.1)+' '+cx+' '+(cy-.8)+' C'+(cx+1.2)+' '+(cy-2.1)+' '+(cx+2.3)+' '+(cy-.3)+' '+cx+' '+(cy+1.6)+' Z" fill="#FFF4F8" opacity=".95"/>';
-    if(pt.ic==='moon') deco='<path d="M'+(cx-.6)+' '+(cy-1.8)+' A1.8 1.8 0 1 0 '+(cx+1.5)+' '+(cy+1.2)+' A1.4 1.4 0 1 1 '+(cx-.6)+' '+(cy-1.8)+' Z" fill="#FFF7D0" opacity=".95"/>';
-    if(pt.ic==='flower') deco='<g transform="translate('+cx+','+cy+')"><circle cx="0" cy="-1.2" r=".9" fill="#FFF6FA"/><circle cx="1.2" cy="0" r=".9" fill="#FFF6FA"/><circle cx="0" cy="1.2" r=".9" fill="#FFF6FA"/><circle cx="-1.2" cy="0" r=".9" fill="#FFF6FA"/><circle r=".6" fill="#FFE08A"/></g>';
-    if(pt.ic==='bow') deco='<g transform="translate('+cx+','+cy+')"><ellipse cx="-1" cy="0" rx="1" ry=".7" fill="#FFF6FA"/><ellipse cx="1" cy="0" rx="1" ry=".7" fill="#FFF6FA"/><circle r=".5" fill="#FFE08A"/></g>';
-    if(pt.ic==='french') deco='<path d="M'+(cx-rx*.8)+' '+(cy+ry*.45)+' Q'+cx+' '+(cy+ry*.15)+' '+(cx+rx*.8)+' '+(cy+ry*.45)+'" stroke="#FFFDF8" stroke-width="1.2" fill="none" opacity=".95"/>';
-    if(pt.ic==='glitter') deco='<circle cx="'+(cx-1)+'" cy="'+(cy-1.4)+'" r=".55" fill="#FFFFFF"/><circle cx="'+(cx+1.1)+'" cy="'+(cy+.4)+'" r=".45" fill="#FFF8C0"/><circle cx="'+(cx-.3)+'" cy="'+(cy+1.8)+'" r=".45" fill="#FFFFFF"/>';
-    if(pt.ic==='dot') deco='<circle cx="'+(cx-1)+'" cy="'+(cy-1.5)+'" r=".55" fill="#FFFDF8" opacity=".9"/><circle cx="'+(cx+1)+'" cy="'+(cy+.8)+'" r=".55" fill="#FFFDF8" opacity=".9"/><circle cx="'+(cx-.6)+'" cy="'+(cy+2.2)+'" r=".45" fill="#FFFDF8" opacity=".9"/>';
-    if(pt.ic==='stripe') deco='<path d="M'+(cx-rx*.75)+' '+(cy-1.4)+' L'+(cx+rx*.75)+' '+(cy-1.4)+' M'+(cx-rx*.75)+' '+(cy+.4)+' L'+(cx+rx*.75)+' '+(cy+.4)+' M'+(cx-rx*.7)+' '+(cy+2.1)+' L'+(cx+rx*.7)+' '+(cy+2.1)+'" stroke="#FFFDF8" stroke-width=".55" opacity=".9"/>';
-    if(pt.ic==='butterfly') deco='<g transform="translate('+cx+','+cy+')"><ellipse cx="-.9" cy="-.5" rx=".9" ry=".6" fill="#FFF6FA"/><ellipse cx=".9" cy="-.5" rx=".9" ry=".6" fill="#FFF6FA"/><ellipse cx="-.6" cy=".8" rx=".6" ry=".45" fill="#FFE9F4"/><ellipse cx=".6" cy=".8" rx=".6" ry=".45" fill="#FFE9F4"/><ellipse cy=".1" rx=".22" ry="1" fill="#FFE08A"/></g>';
-    if(pt.ic==='snow') deco='<g transform="translate('+cx+','+cy+')" stroke="#FFFDF8" stroke-width=".4" opacity=".95"><path d="M0 -2 L0 2 M-1.7 -1 L1.7 1 M-1.7 1 L1.7 -1"/></g>';
+    var cx=f.x, cy=f.y, rx=f.rx, ry=f.ry, gs=Math.min(rx/2.6,ry/3.8);
+    var ty=cy-ry*.7, tx=cx, rr=rx*.62, lr=rx*.72;
+    if(pt.ic==='star') deco='<path d="M'+tx+' '+(cy-ry*.62)+' l'+(.6*gs)+' '+(1.3*gs)+' '+(1.4*gs)+' '+(.2*gs)+' '+(-1*gs)+' '+(1*gs)+' '+(.25*gs)+' '+(1.4*gs)+' '+(-1.25*gs)+' '+(-.7*gs)+' '+(-1.25*gs)+' '+(.7*gs)+' '+(.25*gs)+' '+(-1.4*gs)+' '+(-1*gs)+' '+(-1*gs)+' '+(1.4*gs)+' '+(-.2*gs)+'z" fill="#FFFDF0" opacity=".92"/>';
+    if(pt.ic==='heart') deco='<path d="M'+tx+' '+(cy+ry*.48)+' C'+(cx-2.3*gs)+' '+(cy-ry*.05)+' '+(cx-1.2*gs)+' '+(cy-ry*.5)+' '+tx+' '+(cy-ry*.18)+' C'+(cx+1.2*gs)+' '+(cy-ry*.5)+' '+(cx+2.3*gs)+' '+(cy-ry*.05)+' '+tx+' '+(cy+ry*.48)+' Z" fill="#FFF4F8" opacity=".95"/>';
+    if(pt.ic==='moon') deco='<path d="M'+(tx-.6*gs)+' '+(cy-ry*.62)+' A'+(1.8*gs)+' '+(1.8*gs)+' 0 1 0 '+(tx+1.5*gs)+' '+(cy-ry*.1)+' A'+(1.4*gs)+' '+(1.4*gs)+' 0 1 1 '+(tx-.6*gs)+' '+(cy-ry*.62)+' Z" fill="#FFF7D0" opacity=".95"/>';
+    if(pt.ic==='flower') deco='<g transform="translate('+tx+','+cy+')" fill="#FFF6FA"><circle cy="'+(-1.2*gs)+'" r="'+(.9*gs)+'"/><circle cx="'+(1.2*gs)+'" r="'+(.9*gs)+'"/><circle cy="'+(1.2*gs)+'" r="'+(.9*gs)+'"/><circle cx="'+(-1.2*gs)+'" r="'+(.9*gs)+'"/><circle r="'+(.6*gs)+'" fill="#FFE08A"/></g>';
+    if(pt.ic==='bow') deco='<g transform="translate('+tx+','+cy+')"><ellipse cx="'+(-1*gs)+'" rx="'+(1*gs)+'" ry="'+(.7*gs)+'" fill="#FFF6FA"/><ellipse cx="'+(1*gs)+'" rx="'+(1*gs)+'" ry="'+(.7*gs)+'" fill="#FFF6FA"/><circle r="'+(.5*gs)+'" fill="#FFE08A"/></g>';
+    if(pt.ic==='french') deco='<path d="M'+(cx-rx*.8)+' '+(cy+ry*.45)+' Q'+cx+' '+(cy+ry*.15)+' '+(cx+rx*.8)+' '+(cy+ry*.45)+'" stroke="#FFFDF8" stroke-width="'+(1.2*gs+.4)+'" fill="none" opacity=".95"/>';
+    if(pt.ic==='glitter') deco='<circle cx="'+(cx-1*gs)+'" cy="'+(cy-1.4*gs)+'" r="'+(.55*gs+.08)+'" fill="#FFFFFF"/><circle cx="'+(cx+1.1*gs)+'" cy="'+(cy+.4*gs)+'" r="'+(.45*gs+.08)+'" fill="#FFF8C0"/><circle cx="'+(cx-.3*gs)+'" cy="'+(cy+1.8*gs)+'" r="'+(.45*gs+.08)+'" fill="#FFFFFF"/>';
+    if(pt.ic==='dot') deco='<circle cx="'+(cx-1*gs)+'" cy="'+(cy-1.5*gs)+'" r="'+(.55*gs+.06)+'" fill="#FFFDF8" opacity=".9"/><circle cx="'+(cx+1*gs)+'" cy="'+(cy+.8*gs)+'" r="'+(.55*gs+.06)+'" fill="#FFFDF8" opacity=".9"/><circle cx="'+(cx-.6*gs)+'" cy="'+(cy+2.2*gs)+'" r="'+(.45*gs+.06)+'" fill="#FFFDF8" opacity=".9"/>';
+    if(pt.ic==='stripe') deco='<path d="M'+(cx-rx*.75)+' '+(cy-1.4*gs)+' L'+(cx+rx*.75)+' '+(cy-1.4*gs)+' M'+(cx-rx*.75)+' '+(cy+.4*gs)+' L'+(cx+rx*.75)+' '+(cy+.4*gs)+' M'+(cx-rx*.7)+' '+(cy+2.1*gs)+' L'+(cx+rx*.7)+' '+(cy+2.1*gs)+'" stroke="#FFFDF8" stroke-width=".55" opacity=".9"/>';
+    if(pt.ic==='butterfly') deco='<g transform="translate('+tx+','+cy+')"><ellipse cx="'+(-.9*gs)+'" cy="'+(-.5*gs)+'" rx="'+(.9*gs)+'" ry="'+(.6*gs)+'" fill="#FFF6FA"/><ellipse cx="'+(.9*gs)+'" cy="'+(-.5*gs)+'" rx="'+(.9*gs)+'" ry="'+(.6*gs)+'" fill="#FFF6FA"/><ellipse cx="'+(-.6*gs)+'" cy="'+(.8*gs)+'" rx="'+(.6*gs)+'" ry="'+(.45*gs)+'" fill="#FFE9F4"/><ellipse cx="'+(.6*gs)+'" cy="'+(.8*gs)+'" rx="'+(.6*gs)+'" ry="'+(.45*gs)+'" fill="#FFE9F4"/><ellipse cy="'+(.1*gs)+'" rx="'+(.22*gs)+'" ry="'+(1*gs)+'" fill="#FFE08A"/></g>';
+    if(pt.ic==='snow') deco='<g transform="translate('+tx+','+cy+')" stroke="#FFFDF8" stroke-width="'+(.4*gs+.15)+'" opacity=".95"><path d="M0 '+(-2*gs)+' L0 '+(2*gs)+' M'+(-1.7*gs)+' '+(-1*gs)+' L'+(1.7*gs)+' '+(1*gs)+' M'+(-1.7*gs)+' '+(1*gs)+' L'+(1.7*gs)+' '+(-1*gs)+'"/></g>';
+    if(pt.ic==='check') deco='<g stroke="#FFFDF8" stroke-width="'+(.4*gs+.12)+'" opacity=".9"><path d="M'+(cx-rr)+' '+(cy-ry*.55)+' L'+(cx-rr)+' '+(cy+ry*.6)+' M'+(cx+rr)+' '+(cy-ry*.55)+' L'+(cx+rr)+' '+(cy+ry*.6)+' M'+(cx-rr)+' '+(cy-ry*.1)+' L'+(cx+rr)+' '+(cy-ry*.1)+' M'+(cx-rr)+' '+(cy+ry*.35)+' L'+(cx+rr)+' '+(cy+ry*.35)+'"/></g>';
+    if(pt.ic==='rainbow') deco='<path d="M'+(cx-rr)+' '+(cy+ry*.5)+' A'+rr+' '+rr+' 0 0 1 '+(cx+rr)+' '+(cy+ry*.5)+'" stroke="#FF9EC7" stroke-width="'+(.5*gs+.15)+'" fill="none"/><path d="M'+(cx-rr*.6)+' '+(cy+ry*.5)+' A'+(rr*.6)+' '+(rr*.6)+' 0 0 1 '+(cx+rr*.6)+' '+(cy+ry*.5)+'" stroke="#A8E6FF" stroke-width="'+(.5*gs+.15)+'" fill="none"/><path d="M'+(cx-rr*.25)+' '+(cy+ry*.5)+' A'+(rr*.25)+' '+(rr*.25)+' 0 0 1 '+(cx+rr*.25)+' '+(cy+ry*.5)+'" stroke="#FFF3B0" stroke-width="'+(.5*gs+.15)+'" fill="none"/>';
+    if(pt.ic==='lattice') deco='<g transform="translate('+tx+','+cy+')" stroke="#FFFDF8" stroke-width="'+(.35*gs+.12)+'" opacity=".92"><path d="M'+(-rr)+' '+(-ry*.5)+' L'+rr+' '+(ry*.55)+' M'+rr+' '+(-ry*.5)+' L'+(-rr)+' '+(ry*.55)+'"/><path d="M0 '+(-ry*.42)+' l'+(.45*gs)+' '+(.45*gs)+' '+(-.45*gs)+' '+(.45*gs)+' '+(-.45*gs)+' '+(-.45*gs)+'z" fill="#FFFDF8" stroke="none"/></g>';
+    if(pt.ic==='crown') deco='<path d="M'+(cx-rr)+' '+(cy+ry*.45)+' L'+(cx-rr)+' '+(cy-ry*.15)+' L'+(cx-rr*.4)+' '+(cy+ry*.1)+' L'+tx+' '+(cy-ry*.4)+' L'+(cx+rr*.4)+' '+(cy+ry*.1)+' L'+(cx+rr)+' '+(cy-ry*.15)+' L'+(cx+rr)+' '+(cy+ry*.45)+' Z" fill="#FFF6D8" stroke="#E8C46A" stroke-width="'+(.18*gs+.08)+'"/>';
+    if(pt.ic==='cloud') deco='<g transform="translate('+tx+','+(cy-.2*gs)+')" fill="#FFFFFF" opacity=".95"><ellipse rx="'+(rr)+'" ry="'+(.62*gs)+'"/><circle cx="'+(-.7*gs)+'" cy="'+(-.5*gs)+'" r="'+(.52*gs)+'"/><circle cx="'+(.3*gs)+'" cy="'+(-.6*gs)+'" r="'+(.6*gs)+'"/></g>';
+    if(pt.ic==='wave') deco='<path d="M'+(cx-rr)+' '+(cy-ry*.25)+' Q'+(cx-rr*.5)+' '+(cy-ry*.55)+' '+tx+' '+(cy-ry*.25)+' Q'+(cx+rr*.5)+' '+(cy+ry*.05)+' '+(cx+rr)+' '+(cy-ry*.25)+' M'+(cx-rr)+' '+(cy+ry*.3)+' Q'+(cx-rr*.5)+' '+(cy)+' '+tx+' '+(cy+ry*.3)+' Q'+(cx+rr*.5)+' '+(cy+ry*.6)+' '+(cx+rr)+' '+(cy+ry*.3)+'" stroke="#FFFDF8" stroke-width="'+(.45*gs+.15)+'" fill="none" opacity=".92"/>';
     var gem='';
-    if(gm.ic==='pearl') gem='<circle cx="'+cx+'" cy="'+(cy-2.4)+'" r=".9" fill="#FFFDF5" stroke="#D8CCE8" stroke-width=".25"/>';
-    if(gm.ic==='diamond') gem='<path d="M'+cx+' '+(cy-3.2)+' l1.1 1.1 -1.1 1.1 -1.1 -1.1z" fill="#E8F7FF" stroke="#9AD8FF" stroke-width=".25"/>';
-    if(gm.ic==='star') gem='<path d="M'+cx+' '+(cy-3.4)+' l.4 .9 1 .1 -.75 .65 .22 1 -.87-.5 -.87 .5 .22-1 -.75-.65 1-.1z" fill="#FFF3B0" stroke="#E8B84B" stroke-width=".2"/>';
-    if(gm.ic==='heart') gem='<path d="M'+cx+' '+(cy-1.9)+' C'+(cx-.9)+' '+(cy-2.8)+' '+(cx-.5)+' '+(cy-3.6)+' '+cx+' '+(cy-3.1)+' C'+(cx+.5)+' '+(cy-3.6)+' '+(cx+.9)+' '+(cy-2.8)+' '+cx+' '+(cy-1.9)+' Z" fill="#FF9EC7" stroke="#FFF" stroke-width=".2"/>';
-    if(gm.ic==='gold') gem='<path d="M'+(cx-1.4)+' '+(cy-2.6)+' l1.8 .8 -1.5 1.1z" fill="#FFD76E"/>';
-    if(gm.ic==='butterfly') gem='<g transform="translate('+cx+','+(cy-2.5)+')"><ellipse cx="-.6" cy="0" rx=".6" ry=".45" fill="#E8F7FF"/><ellipse cx=".6" cy="0" rx=".6" ry=".45" fill="#E8F7FF"/><circle r=".2" fill="#FFD76E"/></g>';
-    if(gm.ic==='rainbow') gem='<path d="M'+(cx-1.1)+' '+(cy-2.1)+' A1.1 1.1 0 0 1 '+(cx+1.1)+' '+(cy-2.1)+'" stroke="#FF9EC7" stroke-width=".4" fill="none"/><path d="M'+(cx-.75)+' '+(cy-2.1)+' A.75 .75 0 0 1 '+(cx+.75)+' '+(cy-2.1)+'" stroke="#A8E6FF" stroke-width=".4" fill="none"/>';
+    if(gm.ic==='pearl') gem='<circle cx="'+tx+'" cy="'+ty+'" r="'+(.9*gs+.1)+'" fill="#FFFDF5" stroke="#D8CCE8" stroke-width=".25"/>';
+    if(gm.ic==='diamond') gem='<path d="M'+tx+' '+(ty-(1.1*gs+.1))+' l'+(1.1*gs+.1)+' '+(1.1*gs+.1)+' '+(-1.1*gs-.1)+' '+(1.1*gs+.1)+' '+(-1.1*gs-.1)+' '+(-1.1*gs-.1)+'z" fill="#E8F7FF" stroke="#9AD8FF" stroke-width=".25"/>';
+    if(gm.ic==='star') gem='<path d="M'+tx+' '+(ty-(1.4*gs+.1))+' l'+(.4*gs)+' '+(.9*gs)+' '+(1*gs)+' '+(.1*gs)+' '+(-.75*gs)+' '+(.65*gs)+' '+(.22*gs)+' '+(1*gs)+' '+(-.87*gs)+' '+(-.5*gs)+' '+(-.87*gs)+' '+(.5*gs)+' '+(.22*gs)+' '+(-1*gs)+' '+(-.75*gs)+' '+(-.65*gs)+' '+(1*gs)+' '+(-.1*gs)+'z" fill="#FFF3B0" stroke="#E8B84B" stroke-width=".2"/>';
+    if(gm.ic==='heart') gem='<path d="M'+tx+' '+(ty+.9*gs)+' C'+(tx-.9*gs)+' '+(ty)+' '+(tx-.5*gs)+' '+(ty-.8*gs)+' '+tx+' '+(ty-.3*gs)+' C'+(tx+.5*gs)+' '+(ty-.8*gs)+' '+(tx+.9*gs)+' '+(ty)+' '+tx+' '+(ty+.9*gs)+' Z" fill="#FF9EC7" stroke="#FFF" stroke-width=".2"/>';
+    if(gm.ic==='gold') gem='<path d="M'+(tx-1.4*gs)+' '+(ty-.5*gs)+' l'+(1.8*gs)+' '+(.8*gs)+' '+(-1.5*gs)+' '+(1.1*gs)+'z" fill="#FFD76E"/>';
+    if(gm.ic==='butterfly') gem='<g transform="translate('+tx+','+ty+')"><ellipse cx="'+(-.6*gs)+'" rx="'+(.6*gs)+'" ry="'+(.45*gs)+'" fill="#E8F7FF"/><ellipse cx="'+(.6*gs)+'" rx="'+(.6*gs)+'" ry="'+(.45*gs)+'" fill="#E8F7FF"/><circle r="'+(.2*gs+.06)+'" fill="#FFD76E"/></g>';
+    if(gm.ic==='rainbow') gem='<path d="M'+(tx-1.1*gs)+' '+ty+' A'+(1.1*gs)+' '+(1.1*gs)+' 0 0 1 '+(tx+1.1*gs)+' '+ty+'" stroke="#FF9EC7" stroke-width="'+(.4*gs+.1)+'" fill="none"/><path d="M'+(tx-.75*gs)+' '+ty+' A'+(.75*gs)+' '+(.75*gs)+' 0 0 1 '+(tx+.75*gs)+' '+ty+'" stroke="#A8E6FF" stroke-width="'+(.4*gs+.1)+'" fill="none"/>';
+    if(gm.ic==='moon') gem='<path d="M'+(tx-.3*gs)+' '+(ty-.9*gs)+' A'+(.95*gs)+' '+(.95*gs)+' 0 1 0 '+(tx+.65*gs)+' '+(ty+.6*gs)+' A'+(.75*gs)+' '+(.75*gs)+' 0 1 1 '+(tx-.3*gs)+' '+(ty-.9*gs)+' Z" fill="#FFF3C8" stroke="#E8C46A" stroke-width=".2"/>';
+    if(gm.ic==='flower') gem='<g transform="translate('+tx+','+ty+')" fill="#FFC9E2"><circle cy="'+(-.5*gs)+'" r="'+(.42*gs+.06)+'"/><circle cx="'+(.5*gs)+'" r="'+(.42*gs+.06)+'"/><circle cy="'+(.5*gs)+'" r="'+(.42*gs+.06)+'"/><circle cx="'+(-.5*gs)+'" r="'+(.42*gs+.06)+'"/><circle cx="'+(.35*gs)+'" cy="'+(.35*gs)+'" r="'+(.42*gs+.06)+'"/><circle r="'+(.28*gs+.06)+'" fill="#FFE08A"/></g>';
+    if(gm.ic==='crown') gem='<path d="M'+(tx-.8*gs)+' '+(ty+.55*gs)+' L'+(tx-.8*gs)+' '+(ty-.3*gs)+' L'+(tx-.35*gs)+' '+(ty-.05*gs)+' L'+tx+' '+(ty-.7*gs)+' L'+(tx+.35*gs)+' '+(ty-.05*gs)+' L'+(tx+.8*gs)+' '+(ty-.3*gs)+' L'+(tx+.8*gs)+' '+(ty+.55*gs)+' Z" fill="#FFE9A8" stroke="#E8B84B" stroke-width=".18"/>';
+    if(gm.ic==='chain') gem='<circle cx="'+(tx-.8*gs)+'" cy="'+(ty+.5*gs)+'" r="'+(.32*gs+.06)+'" fill="#E8F7FF" stroke="#9AD8FF" stroke-width=".15"/><circle cx="'+tx+'" cy="'+ty+'" r="'+(.4*gs+.08)+'" fill="#FFF3B0" stroke="#E8B84B" stroke-width=".15"/><circle cx="'+(tx+.8*gs)+'" cy="'+(ty-.5*gs)+'" r="'+(.32*gs+.06)+'" fill="#FFE0F0" stroke="#F08CC8" stroke-width=".15"/>';
     s+='<g transform="rotate('+f.r+' '+cx+' '+cy+')"><g class="mk-nail" data-f="'+k+'" style="cursor:pointer">'
       +'<path d="'+pth+'" fill="url(#nk'+(n.c||0)+')" stroke="rgba(255,255,255,.9)" stroke-width=".35"/>'
       +'<path d="M'+(cx-rx*.45)+' '+(cy-ry*.45)+' Q'+cx+' '+(cy-ry*.85)+' '+(cx+rx*.45)+' '+(cy-ry*.5)+'" stroke="#FFFFFF" stroke-width=".5" opacity=".7" fill="none" stroke-linecap="round"/>'
@@ -2289,7 +2335,7 @@ function arGameE(G,stage){
     +'<div class="mk-cats" id="mkCats"></div>'
     +'<div class="mk-opts" id="mkOpts"></div>'
     +'<div class="mk-actions"><button class="btn pink" id="mkDone">✨ 完成主题妆</button><button class="btn ghost sm" id="mkHint">💡 提示</button></div>'
-    +'<div class="ar-tip" id="mkTip">共 <b>82 款面部彩妆 + 45 款美甲设计</b>！点一下就立刻上妆，美甲可单指涂或一键全涂；完成主题妆赢美妆经验，<b>升到 Lv.8 解锁全套公主款式</b>～</div>'
+    +'<div class="ar-tip" id="mkTip">共 <b>82 款面部彩妆 + 65 款美甲设计 + 9 套一键搭配</b>！甲色 28 / 花纹 18 / 贴钻 12 / 甲型 7，套装一点整套换好，美甲可单指涂或一键全涂；完成主题妆赢美妆经验，<b>升到 Lv.8 解锁全套公主款式</b>～</div>'
     +'</div></div>');
   var CATS_FACE=[
     {k:'eye',n:'眼影',arr:MK_EYE,type:'c1'},
@@ -2300,6 +2346,7 @@ function arGameE(G,stage){
     {k:'deco',n:'发饰',arr:MK_DECO,type:'ic'}
   ];
   var CATS_NAIL=[
+    {k:'set',n:'套装',arr:MK_SETS,type:'set'},
     {k:'nc',n:'甲色',arr:MK_NAILC,type:'c1'},
     {k:'np',n:'花纹',arr:MK_PAT,type:'ic'},
     {k:'ng',n:'贴钻',arr:MK_GEM,type:'ic'},
@@ -2333,7 +2380,7 @@ function arGameE(G,stage){
       el.innerHTML=mkDollSVG(cur);
     }else{
       el.className='mk-canvas nails';
-      el.innerHTML=mkNailSVG(cur.nails,cur.shape===0?'round':(cur.shape===1?'squoval':'almond'));
+      el.innerHTML=mkNailSVG(cur.nails,(MK_SHAPE[cur.shape]||MK_SHAPE[0]).k);
       var ns=el.querySelectorAll('.mk-nail');
       for(var i=0;i<ns.length;i++){
         (function(g){ g.addEventListener('click',function(){
@@ -2365,7 +2412,7 @@ function arGameE(G,stage){
       else if(cat.type==='c') sw='<span class="mk-sw" style="background:'+it.c+'"></span>';
       else if(cat.type==='ic') sw='<span class="mk-sw emoji">'+(it.em||(optCat==='np'?'⬜':(optCat==='ng'?'—':'✨')))+'</span>';
       else sw='<span class="mk-sw emoji">'+(it.em||(optCat==='lash'?'👁️':'💅'))+'</span>';
-      var nowSel=(optCat==='nc')?(pick.c===i):(optCat==='np')?(pick.p===i):(optCat==='ng')?(pick.g===i):(cur[optCat]===i);
+      var nowSel=(optCat==='nc')?(pick.c===i):(optCat==='np')?(pick.p===i):(optCat==='ng')?(pick.g===i):(optCat==='set')?(cur.shape===it.shape&&cur.nails[0].c===it.per[0].c&&cur.nails[0].p===it.per[0].p):(cur[optCat]===i);
       html+='<button class="mk-opt'+(nowSel?' on':'')+(isNeed?' hint':'')+(locked?' lock':'')+'" data-i="'+i+'"'+(locked?' disabled':'')+'>'+sw+'<span>'+escapeHtml(it.n)+'</span>'+(locked?'<em>Lv.'+it.lv+'</em>':'')+'</button>';
     }
     $('mkOpts').innerHTML=html;
@@ -2378,6 +2425,7 @@ function arGameE(G,stage){
           if(optCat==='nc'){ pick.c=i; paintAll(); }
           else if(optCat==='np'){ pick.p=i; paintAll(); }
           else if(optCat==='ng'){ pick.g=i; paintAll(); }
+          else if(optCat==='set'){ var st=MK_SETS[i]; cur.shape=st.shape; for(var z=0;z<5;z++) cur.nails[z]={c:st.per[z].c,p:st.per[z].p,g:st.per[z].g}; pick.c=st.per[0].c; pick.p=st.per[0].p; pick.g=st.per[0].g; }
           else cur[optCat]=i;
           arBeep(700,60);
           renderOpts(); renderCanvas(); renderMission();
