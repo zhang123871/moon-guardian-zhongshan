@@ -846,7 +846,7 @@ img{max-width:100%;height:auto}
 .mc-touch{display:flex;gap:10px;justify-content:space-between;align-items:center;flex:0 0 auto;background:rgba(16,10,38,.66);border-radius:14px;padding:6px 10px}
 .k-pick{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,6,30,.85);border-radius:14px}
 .k-pick-t{font-size:clamp(20px,3.2vw,30px);font-weight:900;color:#FFE9A8;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.k-pick-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:92%}
+.k-pick-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:620px}
 .k-pick button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:15px;font-weight:900;color:#FFF;background:rgba(60,40,110,.9);border:2px solid #9176D8;border-radius:16px;padding:10px 12px;cursor:pointer}
 .k-pick button:hover{background:rgba(96,66,170,.95);transform:translateY(-2px)}
 .k-pick button span{letter-spacing:1px}
@@ -3089,7 +3089,7 @@ function arGameF(G,stage){
   var cvs=document.createElement('canvas'); cvs.className='ar-cv pvz-cv'; cvs.width=W; cvs.height=H;
   box.appendChild(cvs);
   var tip=document.createElement('div'); tip.className='ar-tip';
-  tip.innerHTML='☀️ 点阳光收集 → 选植物卡 → 点草坪种植　·　🌻产阳光 🌙打僵尸 🌰挡路 🚜小推车兜底　·　挡住全部波次过关';
+  tip.innerHTML='☀️ 阳光落地自动收取（点击可立即收）→ 选植物卡 → 点草坪种植　·　🌻产阳光 🌙打僵尸 🌰挡路 🚜小推车兜底　·　挡住全部波次过关（最后一波有巨无霸BOSS！）';
   stage.appendChild(bar); stage.appendChild(box); stage.appendChild(tip);
   function fitPvz(){
     var bw=box.clientWidth, bh=box.clientHeight;
@@ -3122,20 +3122,22 @@ function arGameF(G,stage){
   var sun=100, hearts=3, plants=[{k:'sun',c:0,r:2,hp:130,maxhp:130,t:0,cd:0,seed:1,shootT:0,hurtT:0},
       {k:'pea',c:1,r:2,hp:160,maxhp:160,t:0,cd:0,seed:2,shootT:0,hurtT:0}],
     zoms=[], dying=[], bullets=[], suns=[], parts=[], mowers=[], cd={}, sel='pea', hover=null;
-  var totalWaves=Math.min(8,3+G.level), wave=0, spawned=0, waveQueue=[], waveTimer=1.8, banner='', bannerT=0, allClear=false;
+  var totalWaves=Math.min(10,4+G.level), wave=0, spawned=0, waveQueue=[], waveTimer=1.8, banner='', bannerT=0, allClear=false;
   var shakeT=0, shakeAmp=0, last=0, acc=0, T=0, shovel=false, prevSel='pea', barSig='', sunPulse=0, flashRed=0;
   for(var mr=0;mr<ROWS;mr++) mowers.push({r:mr,x:X0-44*S,on:false,used:false,spin:0});
   function unlocked(p){ return G.level>=p.lv; }
   function defOf(k){ for(var i=0;i<PVZ_PLANTS.length;i++) if(PVZ_PLANTS[i].k===k) return PVZ_PLANTS[i]; return PVZ_PLANTS[0]; }
 
   function buildWave(w){
-    var q=[], n=4+G.level*2+w*3;
+    var q=[], n=7+G.level*3+w*4;
     for(var i=0;i<n;i++){
       var r=Math.random(), kind='normal';
-      if(r<0.18+G.level*0.02) kind='cone';
-      if(G.level>=2 && r>=0.32 && r<0.48) kind='runner';
-      if(G.level>=3 && i===n-1 && (w===totalWaves-1||Math.random()<0.3)) kind='boss';
-      q.push({kind:kind,t:i*Math.max(0.75,1.85-Math.min(0.9,(G.level+w)*0.09))});
+      if(r<0.22+G.level*0.02) kind='cone';
+      if(G.level>=2 && r>=0.34 && r<0.52) kind='runner';
+      /* 每关最后一波固定压轴 BOSS 巨无霸；高关卡其他波也有概率出现小 BOSS */
+      if(i===n-1 && w===totalWaves-1) kind='boss';
+      else if(G.level>=3 && i===n-1 && Math.random()<0.3) kind='boss';
+      q.push({kind:kind,t:i*Math.max(0.55,1.5-Math.min(0.8,(G.level+w)*0.09))});
     }
     return q;
   }
@@ -3145,7 +3147,7 @@ function arGameF(G,stage){
     var r=cvs.getBoundingClientRect();
     return {x:(e.clientX-r.left)*(W/r.width), y:(e.clientY-r.top)*(H/r.height)};
   }
-  function addSun(x,y,auto){ suns.push({x:x,y:y,targetY:Y0+Math.random()*(ROWS*CH*0.85),life:auto?0:9.5,t:0,auto:!!auto,v:1.1,pop:0}); }
+  function addSun(x,y,auto){ suns.push({x:x,y:y,targetY:Y0+Math.random()*(ROWS*CH*0.85),life:0,t:0,auto:!!auto,v:1.1,pop:0,rest:0}); }
   function cellAt(x,y){
     var c=Math.floor((x-X0)/CW), r=Math.floor((y-Y0)/CH);
     if(c<0||c>=COLS||r<0||r>=ROWS) return null;
@@ -3419,10 +3421,10 @@ function arGameF(G,stage){
       sg.addColorStop(0,'#FFFBE0'); sg.addColorStop(0.6,'#FFD447'); sg.addColorStop(1,'rgba(255,180,40,0)');
       ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(su.x,su.y,22*pu,0,6.28); ctx.fill();
       ctx.fillStyle='#FFF8C8'; ctx.beginPath(); ctx.arc(su.x,su.y,10*S,0,6.28); ctx.fill();
-      /* 剩余时间圈 */
-      if(!su.auto&&su.life>0){
+      /* 剩余时间圈（落地后倒计时到自动收取） */
+      if(su.y>=su.targetY){
         ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=2.2;
-        ctx.beginPath(); ctx.arc(su.x,su.y,26*S,-1.57,-1.57+6.28*Math.max(0,1-su.life/9.5)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(su.x,su.y,26*S,-1.57,-1.57+6.28*Math.max(0,1-(su.rest||0)/0.9)); ctx.stroke();
       }
     }
     /* 波次进度条（PvZ 风格：小僵尸头往前爬） */
@@ -3483,10 +3485,13 @@ function arGameF(G,stage){
       if(!allClear&&acc>Math.max(3.2,6.2-p*1.0-Math.min(1.2,(G.level-1)*0.2))*G.slow){ acc=0; addSun(X0+40+Math.random()*(COLS*CW-80),-24,false); }
       for(var si=suns.length-1;si>=0;si--){
         var su=suns[si];
-        if(su.y<su.targetY) su.y+=su.v*70*S*dt;
+        if(su.y<su.targetY){ su.y+=su.v*70*S*dt; su.rest=0; }
+        else su.rest=(su.rest||0)+dt;   /* 落地后 0.9 秒自动收取 */
         if(su.pop>0) su.pop-=dt*4;
         su.life+=dt;
-        if(su.life>9.5){ sun+=25; pop(su.x,su.y-16,'+25','#FFE27A'); suns.splice(si,1); sunPulse=1; }
+        if(su.life>14||(su.rest||0)>0.9){
+          sun+=25; pop(su.x,su.y-16,'+25','#FFE27A'); suns.splice(si,1); sunPulse=1; arBeep(920,50,'sine');
+        }
       }
       /* 植物行为 */
       for(var i=plants.length-1;i>=0;i--){
@@ -3557,9 +3562,14 @@ function arGameF(G,stage){
           var q=waveQueue.shift();
           var zd=PVZ_ZOM.filter(function(x){return x.k===q.kind;})[0];
           var hpScale=1.15+(G.level-1)*0.22, spScale=1+(G.level-1)*0.07;
+          if(zd.k==='boss') hpScale=1.3+(G.level-1)*0.28;
           zoms.push({k:zd.k,r:Math.floor(Math.random()*ROWS),x:W+36,hp:zd.hp*hpScale,maxhp:zd.hp*hpScale,
             sp:zd.sp*spScale,dmg:zd.dmg,slow:0,hurt:0,seed:Math.random()*6.28,drop:1,eat:0});
           spawned++;
+          if(zd.k==='boss'){
+            banner='👑 巨无霸BOSS 出现！集火攻击！'; bannerT=2.2;
+            arBeep(140,420,'sawtooth'); shake(6,0.4);
+          }
         }
         for(var q2=0;q2<waveQueue.length;q2++) waveQueue[q2].t-=dt;
       }else if(zoms.length===0&&dying.length===0){
@@ -3579,7 +3589,7 @@ function arGameF(G,stage){
           if(nextPlant) unlockMsg='新植物解锁：'+nextPlant.ic+' '+nextPlant.n+'！';
           setTimeout(function(){
             arLevelUp(G,lv,bonus,function(){
-              wave=0; totalWaves=Math.min(8,3+G.level); waveQueue=buildWave(0);
+              wave=0; totalWaves=Math.min(10,4+G.level); waveQueue=buildWave(0);
               spawned=0; allClear=false; waveTimer=1.8;
               banner=(G.level===2&&unlockMsg)?unlockMsg:'🚩 第 '+G.level+' 关 · 第 1 波开始！'; bannerT=2.2;
               plants=[{k:'sun',c:0,r:2,hp:130,maxhp:130,t:0,cd:0,seed:1,shootT:0,hurtT:0},
@@ -4172,26 +4182,39 @@ function arGameH(G,stage){
   if(window.ResizeObserver){ try{ new ResizeObserver(fitK).observe(box); }catch(e){} }
   window.addEventListener('resize',fitK);
 
-  /* —— 开局选车（5 款涂装，点选后立即生效） —— */
+  /* —— 开局选车（8 款造型各异赛车，专属徽章，点选后立即生效） —— */
   var KSTYLES=[
-    {n:'樱花粉',body:'#FF7FB4',trim:'#FFD76E'},
-    {n:'星星黄',body:'#FFD76E',trim:'#FFFDF0'},
-    {n:'月光蓝',body:'#6BA8E8',trim:'#C9F0FF'},
-    {n:'薄荷绿',body:'#6BC48A',trim:'#DFFFDF'},
-    {n:'葡萄紫',body:'#9A6CE8',trim:'#E4D0FF'}
+    {n:'樱花粉·爱心',body:'#FF7FB4',trim:'#FFD9EC',deco:'heart'},
+    {n:'星星黄·五角',body:'#FFD24E',trim:'#FFF3C8',deco:'star'},
+    {n:'月光蓝·弯月',body:'#5FA8F2',trim:'#CFEBFF',deco:'moon'},
+    {n:'薄荷绿·四叶',body:'#5FC48E',trim:'#DFFFDF',deco:'leaf'},
+    {n:'葡萄紫·宝石',body:'#9A6CE8',trim:'#E4D0FF',deco:'gem'},
+    {n:'烈焰红·火苗',body:'#F25A4E',trim:'#FFD0A8',deco:'flame'},
+    {n:'云朵白·彩虹',body:'#F4F1FF',trim:'#FF9FC5',deco:'rainbow'},
+    {n:'夜空黑·星尘',body:'#3A3560',trim:'#8FE8FF',deco:'night'}
   ];
   var KSTYLE=KSTYLES[0];
-  function kartMini(st){
-    return '<svg viewBox="0 0 120 80" width="96" height="64">'
-      +'<rect x="14" y="46" width="18" height="24" rx="8" fill="#241C33"/><rect x="88" y="46" width="18" height="24" rx="8" fill="#241C33"/>'
-      +'<rect x="22" y="24" width="76" height="30" rx="12" fill="'+st.body+'" stroke="#FFF" stroke-width="2.5"/>'
-      +'<rect x="8" y="16" width="104" height="9" rx="4.5" fill="'+st.trim+'"/>'
-      +'<circle cx="60" cy="21" r="11" fill="#FFF"/><path d="M49 15 A11 11 0 0 1 71 15 L60 21 Z" fill="'+st.trim+'"/>'
-      +'<rect x="46" y="60" width="12" height="5" rx="2.5" fill="#9A93B4"/><rect x="62" y="60" width="12" height="5" rx="2.5" fill="#9A93B4"/></svg>';
+  function kartMini(st,i){
+    var g='kg'+i;
+    return '<svg viewBox="0 0 120 84" width="108" height="76">'
+      +'<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1">'
+      +'<stop offset="0" stop-color="'+st.body+'"/><stop offset="1" stop-color="'+st.body+'" stop-opacity="0.5"/></linearGradient></defs>'
+      +'<ellipse cx="60" cy="77" rx="46" ry="5" fill="rgba(0,0,0,.16)"/>'
+      +'<rect x="16" y="48" width="21" height="27" rx="9" fill="#241C33"/><rect x="21" y="53" width="11" height="17" rx="5" fill="#C9C2DC"/>'
+      +'<rect x="83" y="48" width="21" height="27" rx="9" fill="#241C33"/><rect x="88" y="53" width="11" height="17" rx="5" fill="#C9C2DC"/>'
+      +'<rect x="14" y="26" width="92" height="7" rx="3.5" fill="'+st.trim+'"/>'
+      +'<rect x="34" y="32" width="6" height="15" fill="#3A2C55"/><rect x="80" y="32" width="6" height="15" fill="#3A2C55"/>'
+      +'<rect x="24" y="30" width="72" height="27" rx="13" fill="url(#'+g+')" stroke="#FFF" stroke-width="2"/>'
+      +'<rect x="28" y="33" width="64" height="6" rx="3" fill="rgba(255,255,255,.4)"/>'
+      +'<path d="M46 32 L60 15 L74 32 Z" fill="'+st.body+'" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>'
+      +'<circle cx="60" cy="20" r="8" fill="#FFF"/><rect x="52" y="12" width="16" height="6" rx="3" fill="'+st.trim+'"/>'
+      +'<circle cx="60" cy="44" r="6.5" fill="#FFF"/>'
+      +'<path d="M60 39.5 L61.8 42.6 L65.3 43.1 L62.8 45.5 L63.4 49 L60 47.4 L56.6 49 L57.2 45.5 L54.7 43.1 L58.2 42.6 Z" fill="'+st.body+'"/>'
+      +'<rect x="30" y="57" width="10" height="4" rx="2" fill="#9A93B4"/><rect x="80" y="57" width="10" height="4" rx="2" fill="#9A93B4"/></svg>';
   }
   var kpick=document.createElement('div'); kpick.className='k-pick';
-  kpick.innerHTML='<div class="k-pick-t">🏎 选一辆你的卡丁车吧！</div><div class="k-pick-row">'
-    +KSTYLES.map(function(st,i){ return '<button data-ki="'+i+'">'+kartMini(st)+'<span>'+st.n+'</span></button>'; }).join('')+'</div>';
+  kpick.innerHTML='<div class="k-pick-t">🏎 8 辆赛车任你选，挑一辆最帅的吧！</div><div class="k-pick-row">'
+    +KSTYLES.map(function(st,i){ return '<button data-ki="'+i+'">'+kartMini(st,i)+'<span>'+st.n+'</span></button>'; }).join('')+'</div>';
   stage.appendChild(kpick);
   kpick.addEventListener('click',function(e){
     var b=e.target.closest('[data-ki]'); if(!b) return;
@@ -4226,14 +4249,16 @@ function arGameH(G,stage){
   }
   function buildTrack(){
     segs=[]; var y=0, ops=OPS[(G.level-1)%OPS.length], k, o, i, c=0;
+    /* 赛道长度 2.3 倍：一局路程大幅拉长，不再几十秒跑完 */
+    var LSCALE=2.3;
     for(k=0;k<ops.length;k++){
       o=ops[k];
-      var len=o[1], easeIn=o[0]==='c'||o[0]==='sc';
+      var len=Math.round(o[1]*LSCALE), easeIn=o[0]==='c'||o[0]==='sc';
       for(i=0;i<len;i++){
         var p=i/len, curve=0, dy=0;
         if(o[0]==='s'){ curve=0; }
         else if(o[0]==='c'){ curve=o[2]*(easeIn?(0.3+0.7*Math.sin(p*Math.PI)):1); }
-        else if(o[0]==='h'){ dy=o[2]/len; }
+        else if(o[0]==='h'){ dy=o[2]*LSCALE/len; }
         else if(o[0]==='sc'){ curve=o[2]*Math.sin(p*Math.PI*2); }
         addSeg(curve*(1+Math.min(1.2,(G.level-1)*0.14)),y);
         y+=dy;
@@ -4241,11 +4266,11 @@ function arGameH(G,stage){
     }
     /* 回程坡度闭合 */
     var back=-y;
-    for(i=0;i<30;i++){ addSeg(0,y); y+=back/30; }
-    for(i=0;i<20;i++) addSeg(0,0);
+    for(i=0;i<60;i++){ addSeg(0,y); y+=back/60; }
+    for(i=0;i<40;i++) addSeg(0,0);
     trackLen=segs.length*SEG;
-    /* 道具箱（每 ~40 段一排，更密的补给节奏）与香蕉点位 */
-    for(i=40;i<segs.length-25;i+=40){
+    /* 道具箱（随赛道加长加密补给）与香蕉点位 */
+    for(i=40;i<segs.length-30;i+=55){
       segs[i].item=1; segs[i+1].item=1; segs[i+2].item=1;
     }
   }
@@ -4270,14 +4295,16 @@ function arGameH(G,stage){
     rivals=[];
     for(var i=0;i<N_AI;i++){
       rivals.push({name:AI_NAMES[i%AI_NAMES.length],x:(i%2?0.52:-0.52)*(0.7+(i%3)*0.25),
-        z:220+i*180,spd:0,base:(0.80+(i%4)*0.045)*diff,pace:0.92+(i%3)*0.04,
-        lane:(i%3-1)*0.45,spin:0,turbo:0,shield:0,star:0,item:null,color:['#FF7FB4','#7FD8FF','#FFD76E','#9CE8A8','#C99BFF','#FFA46E','#F2F4FF'][i%7]});
+        z:260+i*260,spd:0,base:(0.80+(i%4)*0.045)*diff,pace:0.92+(i%3)*0.04,
+        lane:(i%3-1)*0.45,spin:0,turbo:0,shield:0,star:0,item:null,
+        deco:['heart','star','moon','gem','flame','leaf','night'][i%7],
+        color:['#FF7FB4','#7FD8FF','#FFD76E','#9CE8A8','#C99BFF','#FFA46E','#F2F4FF'][i%7]});
     }
     itemBox=null; bananas=[]; parts=[]; countdown=2.6; finished=false; goT=0; banner=''; bannerT=0;
   }
   resetRace();
 
-  var LAPS=4;
+  var LAPS=5;
   function totalZ(p){ return p.z; }
   function rankOf(){
     var r=1,z=player.z;
@@ -4513,43 +4540,106 @@ function arGameH(G,stage){
     ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill();
   }
   function rnd(x,y,w,h,r){ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); }
-  function drawKart(x,y,sc,color,isPlayer,spin,star,tilt){
+  /* 车头专属徽章（每辆车一个图案） */
+  function drawDeco(st,px,py){
+    var t=st.trim||'#FFF', d=st.deco, body=st.body||'#F8F';
+    ctx.save(); ctx.translate(px,py);
+    if(d==='heart'){
+      ctx.fillStyle='#FFF'; ctx.beginPath();
+      ctx.moveTo(0,3.6); ctx.bezierCurveTo(-6,-1.5,-4.6,-7,0,-3); ctx.bezierCurveTo(4.6,-7,6,-1.5,0,3.6); ctx.fill();
+      ctx.fillStyle='#FF5E8A'; ctx.beginPath(); ctx.arc(-1.4,-2.4,1.2,0,6.283); ctx.fill();
+    }else if(d==='star'){
+      ctx.fillStyle=t; ctx.beginPath();
+      for(var i2=0;i2<5;i2++){ var a=-Math.PI/2+i2*1.2566, a2=a+0.6283;
+        ctx.lineTo(Math.cos(a)*5,Math.sin(a)*5); ctx.lineTo(Math.cos(a2)*2.1,Math.sin(a2)*2.1); }
+      ctx.closePath(); ctx.fill();
+    }else if(d==='moon'){
+      ctx.fillStyle=t; ctx.beginPath(); ctx.arc(0,0,4.6,0,6.283); ctx.fill();
+      ctx.fillStyle=body; ctx.beginPath(); ctx.arc(2,-0.8,3.6,0,6.283); ctx.fill();
+      ctx.fillStyle='#FFF'; ctx.fillRect(-3.4,-4.2,1.4,1.4); ctx.fillRect(3.2,2.6,1.2,1.2);
+    }else if(d==='leaf'){
+      ctx.fillStyle=t;
+      ctx.beginPath(); ctx.arc(-2.2,-2,2,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(2.2,-2,2,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(0,1.8,2,0,6.283); ctx.fill();
+      ctx.strokeStyle='#3E8A50'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,3); ctx.lineTo(0,-3.4); ctx.stroke();
+    }else if(d==='gem'){
+      ctx.fillStyle=t; ctx.beginPath();
+      ctx.moveTo(0,-5); ctx.lineTo(4.4,-1.2); ctx.lineTo(0,5); ctx.lineTo(-4.4,-1.2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.moveTo(-4.4,-1.2); ctx.lineTo(4.4,-1.2); ctx.moveTo(0,-5); ctx.lineTo(0,5); ctx.stroke();
+    }else if(d==='flame'){
+      ctx.fillStyle='#FF9A3E'; ctx.beginPath();
+      ctx.moveTo(0,-6); ctx.bezierCurveTo(5,-1,3.6,4.6,0,5.6); ctx.bezierCurveTo(-3.6,4.6,-5,-1,0,-6); ctx.fill();
+      ctx.fillStyle='#FFE27A'; ctx.beginPath();
+      ctx.moveTo(0,-2); ctx.bezierCurveTo(2.6,0.4,2,3,0,3.6); ctx.bezierCurveTo(-2,3,-2.6,0.4,0,-2); ctx.fill();
+    }else if(d==='rainbow'){
+      var rc=['#FF7FB4','#FFD24E','#7FD8FF'];
+      for(var r2=0;r2<3;r2++){ ctx.strokeStyle=rc[r2]; ctx.lineWidth=1.7;
+        ctx.beginPath(); ctx.arc(0,3.4,4.6-r2*1.7,Math.PI*1.15,Math.PI*1.85); ctx.stroke(); }
+    }else if(d==='night'){
+      ctx.fillStyle='#FFF'; ctx.beginPath(); ctx.arc(0,-1.6,1.6,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(3.4,2.2,1.1,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(-3.6,2.4,0.9,0,6.283); ctx.fill();
+      ctx.fillStyle=t; ctx.beginPath();
+      for(var s2=0;s2<4;s2++){ var a3=-Math.PI/2+s2*1.5708;
+        ctx.lineTo(Math.cos(a3)*3.2,Math.sin(a3)*3.2); ctx.lineTo(Math.cos(a3+0.785)*1.1,Math.sin(a3+0.785)*1.1); }
+      ctx.closePath(); ctx.globalAlpha=0.65; ctx.fill(); ctx.globalAlpha=1;
+    }
+    ctx.restore();
+  }
+  function drawKart(x,y,sc,st,isPlayer,spin,star,tilt){
     ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc);
     if(spin>0) ctx.rotate(spin*8);
     if(tilt) ctx.rotate(tilt*0.09);
+    var body=st.body, trim=st.trim||'#FFFFFF';
     /* 地面阴影 */
-    ctx.fillStyle='rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(0,10,62,13,0,0,6.283); ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(0,10,64,13,0,0,6.283); ctx.fill();
     if(star>0) glow(0,-26,84,'rgba(255,215,110,.65)');
     var dk='#241C33', rim='#C9C2DC';
     function wheel(wx,wy,rw,rh){
-      ctx.fillStyle=dk; ctx.beginPath(); ctx.roundRect(wx-rw/2,wy-rh/2,rw,rh,rh*0.45); ctx.fill();
-      ctx.fillStyle=rim; ctx.beginPath(); ctx.roundRect(wx-rw*0.22,wy-rh*0.3,rw*0.44,rh*0.6,3); ctx.fill();
+      ctx.fillStyle=dk; ctx.beginPath(); ctx.roundRect(wx-rw/2,wy-rh/2,rw,rh,rh*0.42); ctx.fill();
+      ctx.fillStyle='#443C54'; ctx.beginPath(); ctx.roundRect(wx-rw/2+3,wy-rh/2+3,rw-6,rh-6,rh*0.32); ctx.fill();
+      ctx.fillStyle=rim; ctx.beginPath(); ctx.arc(wx,wy,Math.min(rw,rh)*0.24,0,6.283); ctx.fill();
     }
     /* 后轮（大）+ 前轮（小） */
-    wheel(-54,-6,26,34); wheel(54,-6,26,34);
-    wheel(-44,0,18,24); wheel(44,0,18,24);
-    /* 底盘 */
-    ctx.fillStyle='#3A2C55'; ctx.beginPath(); ctx.roundRect(-40,-14,80,20,8); ctx.fill();
-    /* 车身外壳（带光泽渐变） */
-    var g=ctx.createLinearGradient(0,-54,0,10);
-    g.addColorStop(0,color); g.addColorStop(0.62,color); g.addColorStop(1,'rgba(20,10,40,.55)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(-48,-46,96,42,16); ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=2.5; ctx.stroke();
-    /* 前鼻锥 */
-    ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(-14,-38); ctx.lineTo(0,-58); ctx.lineTo(14,-38); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=1.6; ctx.stroke();
+    wheel(-55,-6,27,36); wheel(55,-6,27,36);
+    wheel(-44,0,19,25); wheel(44,0,19,25);
+    /* 底盘 + 侧箱 */
+    ctx.fillStyle='#3A2C55'; ctx.beginPath(); ctx.roundRect(-44,-14,88,20,9); ctx.fill();
+    ctx.fillStyle='#4A3A6E';
+    ctx.beginPath(); ctx.roundRect(-53,-21,17,17,6); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(36,-21,17,17,6); ctx.fill();
+    /* 车身外壳（高光渐变，顶部提亮更像烤漆） */
+    var g=ctx.createLinearGradient(0,-56,0,10);
+    g.addColorStop(0,'#FFFFFF'); g.addColorStop(0.18,body); g.addColorStop(0.66,body); g.addColorStop(1,'rgba(20,10,40,.55)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(-50,-48,100,44,18); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=2.5; ctx.stroke();
+    /* 烤漆高光带 */
+    ctx.fillStyle='rgba(255,255,255,.32)';
+    ctx.beginPath(); ctx.roundRect(-42,-44,84,8,4); ctx.fill();
+    /* 前鼻锥 + 头灯 */
+    ctx.fillStyle=body; ctx.beginPath(); ctx.moveTo(-15,-40); ctx.lineTo(0,-62); ctx.lineTo(15,-40); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.65)'; ctx.lineWidth=1.6; ctx.stroke();
+    ctx.fillStyle='#FFE9A8';
+    ctx.beginPath(); ctx.arc(-9,-43,3.2,0,6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(9,-43,3.2,0,6.283); ctx.fill();
+    /* 车头徽章 */
+    drawDeco(st,0,-50);
     /* 尾翼（支架+翼板） */
     ctx.fillStyle='#3A2C55'; ctx.fillRect(-40,-52,7,12); ctx.fillRect(33,-52,7,12);
-    ctx.fillStyle=isPlayer?KSTYLE.trim:'rgba(255,255,255,.88)';
-    ctx.beginPath(); ctx.roundRect(-52,-56,104,9,4); ctx.fill();
+    ctx.fillStyle=isPlayer?trim:'rgba(255,255,255,.88)';
+    ctx.beginPath(); ctx.roundRect(-52,-57,104,9,4.5); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.4)';
+    ctx.beginPath(); ctx.roundRect(-48,-56,96,3,1.5); ctx.fill();
     /* 座舱 */
     ctx.fillStyle='#2A1F40'; ctx.beginPath(); ctx.ellipse(0,-38,26,13,0,0,6.283); ctx.fill();
-    /* 车手身体 + 头盔 */
+    /* 车手身体 + 头盔（头盔带车色条纹） */
     ctx.fillStyle=isPlayer?'#5B7EE0':'#8A6FD0';
     ctx.beginPath(); ctx.roundRect(-15,-58,30,22,9); ctx.fill();
     ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(0,-70,15,0,6.283); ctx.fill();
     ctx.fillStyle='#1D1633'; ctx.beginPath(); ctx.roundRect(-10,-75,22,9,4); ctx.fill();
-    ctx.fillStyle=isPlayer?KSTYLE.trim:'#7FD8FF';
+    ctx.fillStyle=isPlayer?trim:'#7FD8FF';
     ctx.beginPath(); ctx.arc(0,-70,15,Math.PI*1.12,Math.PI*1.88); ctx.lineTo(0,-70); ctx.closePath(); ctx.fill();
     /* 方向盘 */
     ctx.strokeStyle='#3A2C55'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(0,-45,8,0,6.283); ctx.stroke();
@@ -4714,7 +4804,7 @@ function arGameH(G,stage){
         ctx.beginPath(); ctx.ellipse(o.x-o.s*0.16,o.y-o.s*2.5,o.s*0.14,o.s*0.2,0,0,6.283); ctx.fill();
       }else if(o.kind==='rival'){
         /* 对手车贴近镜头时不再绘制，避免超大贴脸挡住 HUD */
-        if(o.y<H*0.9) drawKart(o.x,o.y-o.s*0.25,Math.min(1.02,o.s/58),o.data.color,false,o.data.spin,o.data.star,0);
+        if(o.y<H*0.9) drawKart(o.x,o.y-o.s*0.25,Math.min(1.02,o.s/58),{body:o.data.color,trim:'#FFFFFF',deco:o.data.deco||'star'},false,o.data.spin,o.data.star,0);
       }
     }
     /* 玩家卡丁车（大号，随转向/漂移摆动） */
@@ -4724,7 +4814,7 @@ function arGameH(G,stage){
     if(player.drift) glow(carX,carY+6*S,70*S,'rgba(255,215,110,.35)');
     if(player.star>0) glow(carX,carY-28*S,95*S,'rgba(255,215,110,.55)');
     if(player.shield>0){ ctx.strokeStyle='rgba(127,216,255,.75)'; ctx.lineWidth=4*S; ctx.beginPath(); ctx.arc(carX,carY-30*S,74*S,0,6.283); ctx.stroke(); }
-    drawKart(carX,carY,1.5*S,KSTYLE.body,true,player.spin,player.star,sw);
+    drawKart(carX,carY,1.5*S,KSTYLE,true,player.spin,player.star,sw);
     /* 高速速度线 */
     var sl=Math.min(1,Math.max(0,(player.spd-6400)/2600))*(player.turbo>0?1.4:1);
     if(sl>0.05){
