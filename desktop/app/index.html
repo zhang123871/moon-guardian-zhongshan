@@ -685,6 +685,79 @@ img{max-width:100%;height:auto}
   .rd-teach h4{font-size:18px}
 }
 
+
+/* ===================== v44：化妆间 / 换装 重新摆放——左边图像整面铺满 ===================== */
+.mk-wrap{flex:1;min-height:0;display:flex;flex-direction:row;align-items:stretch;justify-content:center;gap:14px;width:100%;max-width:1560px;margin:0 auto}
+.mk-left{flex:0 1 auto;height:100%;width:auto;aspect-ratio:4/5;max-width:54%;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0}
+.mk-right{flex:1 1 0;min-width:0;max-width:none;min-height:0;display:flex;flex-direction:column;gap:9px}
+.mk-head{flex:0 0 auto;display:flex;flex-direction:column;gap:6px}
+.mk-lvbar{gap:8px}
+.mk-badge{font-size:18px;padding:5px 16px}
+.mk-exp{font-size:16px}
+.mk-bar{height:9px}
+.mk-mission{padding:7px 12px;border-radius:14px;font-size:16px;line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.mk-th{font-size:19px;margin:0}
+.mk-reqs{gap:6px}
+.mk-req{font-size:15px;padding:3px 11px}
+.mk-canvas{flex:1;min-height:0;height:auto;width:100%;padding:0;display:flex;align-items:center;justify-content:center;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 12px 34px rgba(10,4,30,.45),inset 0 0 0 3px rgba(255,255,255,.1)}
+.mk-photo{flex:0 0 auto;height:auto;max-width:none;margin:0;border-radius:0;box-shadow:none}
+.mk-tabs{flex:0 0 auto;gap:8px}
+.mk-tabs button{font-size:20px;padding:11px 4px;border-radius:14px}
+.mk-cats{flex:0 0 auto;gap:7px}
+.mk-cats button{font-size:17px;padding:7px 15px}
+.mk-opts{flex:1 1 auto;min-height:0;max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-auto-rows:max-content;gap:9px;overflow-y:auto;align-content:start;padding:0 6px 4px 0}
+.mk-opt{padding:9px 4px;font-size:15px;border-radius:14px;gap:5px;min-height:94px}
+.mk-opt .mk-sw{width:54px;height:54px;border-radius:14px}
+.mk-opt .mk-sw.emoji{font-size:32px;line-height:54px}
+.mk-actions{flex:0 0 auto;gap:8px}
+.mk-actions .btn.pink{font-size:21px;min-height:56px}
+.mk-actions .btn.ghost{font-size:17px;min-height:56px;padding:0 18px}
+.mk-right .ar-tip{display:none}
+.mk-opts::-webkit-scrollbar,.ar-dz-opts::-webkit-scrollbar{width:10px}
+.mk-opts::-webkit-scrollbar-thumb,.ar-dz-opts::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:99px}
+.ar-dz{flex:1;min-height:0;display:flex;flex-direction:row;gap:14px;width:100%;max-width:1560px;margin:0 auto;align-items:stretch;justify-content:center}
+.ar-dz-left{flex:0 1 auto;height:100%;width:auto;aspect-ratio:2/3;max-width:46%;min-width:0;min-height:0;display:flex;flex-direction:column;gap:0}
+.ar-dz-right{flex:1 1 0;max-width:none;min-width:0;min-height:0;display:flex;flex-direction:column;gap:9px}
+.ar-dz-mission{flex:0 0 auto;font-size:19px;padding:8px 14px;border-radius:16px;line-height:1.4}
+.ar-dz-doll{flex:1;min-height:0;height:auto;width:100%;display:flex;align-items:center;justify-content:center;padding:0;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(10,4,30,.45),inset 0 0 0 3px rgba(255,255,255,.1)}
+.dz-photo{flex:0 0 auto;height:auto;margin:0;border-radius:0;box-shadow:none}
+.ar-dz-tabs{flex:0 0 auto;grid-template-columns:repeat(2,1fr);gap:9px}
+.ar-dz-tabs button{font-size:20px;padding:11px 4px;border-radius:14px}
+.ar-dz-opts{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;align-content:start;overflow-y:auto;padding:0 6px 4px 0}
+.ar-dz-opt{padding:10px 6px;font-size:16px;border-radius:16px}
+.ar-dz-opt .sw{height:104px;font-size:50px;line-height:104px}
+.ar-dz-right .btn.pink{flex:0 0 auto;font-size:22px;min-height:58px;border-radius:18px}
+.ar-dz-right .ar-tip{display:none}
+@media(max-width:720px){
+  .mk-wrap{flex-direction:column;gap:8px}
+  .mk-left{flex:0 0 auto;width:100%;height:40vh;max-width:100%;aspect-ratio:auto}
+  .mk-right{flex:1 1 auto;min-height:0}
+  .mk-head{gap:4px}
+  .mk-badge{font-size:14px;padding:4px 10px}
+  .mk-exp{font-size:13px}
+  .mk-mission{font-size:14px;padding:5px 9px}
+  .mk-th{font-size:16px}
+  .mk-req{font-size:12.5px;padding:2px 8px}
+  .mk-tabs button{font-size:16px;padding:9px 2px}
+  .mk-cats button{font-size:14px;padding:6px 11px}
+  .mk-opts{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+  .mk-opt{min-height:80px;font-size:13px;padding:6px 3px}
+  .mk-opt .mk-sw{width:42px;height:42px}
+  .mk-opt .mk-sw.emoji{font-size:26px;line-height:42px}
+  .mk-actions .btn.pink{font-size:17px;min-height:50px}
+  .mk-actions .btn.ghost{font-size:15px;min-height:50px;padding:0 12px}
+  .mk-right .ar-tip{display:none}
+  .ar-dz{flex-direction:column;gap:8px}
+  .ar-dz-left{flex:0 0 auto;width:100%;height:36vh;max-width:100%;aspect-ratio:auto}
+  .ar-dz-right{flex:1 1 auto;min-height:0}
+  .ar-dz-mission{font-size:14px;padding:6px 10px}
+  .ar-dz-tabs button{font-size:16px;padding:9px 2px}
+  .ar-dz-opts{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+  .ar-dz-opt{font-size:13px;padding:6px 4px}
+  .ar-dz-opt .sw{height:62px;font-size:34px;line-height:62px}
+  .ar-dz-right .btn.pink{font-size:17px;min-height:50px}
+  .ar-dz-right .ar-tip{display:none}
+}
 </style>
 </head>
 <body>
@@ -2149,23 +2222,27 @@ function arDrawTime(G){
   if(G.left<=60) el.classList.add('hot');
 }
 /* v43：在有限区域里把画布/图片撑到最大（等比适配，指针换算不受影响） */
-function arFitBox(box, el, w, h){
+function arFitBox(box, el, w, h, mode){
   if(!box||!el) return function(){};
+  /* 每次调用只更新「当前要适配的元素」，观察器/监听只建一次并回调最新的 fit，
+     避免切换标签页或窗口缩放后照片仍用旧尺寸（画面缩成一小块）。 */
+  box._fitTarget={el:el,w:w,h:h,mode:mode||''};
   function fit(){
+    var t=box._fitTarget; if(!t||!t.el||!t.el.parentNode) return;
     var bw=box.clientWidth, bh=box.clientHeight;
     if(!bw||!bh) return;
-    var sc=Math.min(bw/w, bh/h);
-    el.style.width=Math.round(w*sc)+'px';
-    el.style.height=Math.round(h*sc)+'px';
+    var sc=((t.mode==='cover')||(t.mode==='smart'&&bw/bh>=0.72))?Math.max(bw/t.w, bh/t.h):Math.min(bw/t.w, bh/t.h);
+    t.el.style.width=Math.round(t.w*sc)+'px';
+    t.el.style.height=Math.round(t.h*sc)+'px';
   }
   fit();
   setTimeout(fit, 30); setTimeout(fit, 200);
   if(window.ResizeObserver && !box._fitRo){
-    try{ box._fitRo=new ResizeObserver(fit); box._fitRo.observe(box); }catch(e){}
+    try{ box._fitRo=new ResizeObserver(function(){ if(box._fitFn) box._fitFn(); }); box._fitRo.observe(box); }catch(e){}
   }
   if(!box._fitWin){
     box._fitWin=true;
-    window.addEventListener('resize', fit);
+    window.addEventListener('resize', function(){ if(box._fitFn) box._fitFn(); });
   }
   box._fitFn=fit;
   return fit;
@@ -2658,13 +2735,15 @@ function arGameE(G,stage){
   stage.insertAdjacentHTML('beforeend',
     '<div class="mk-wrap">'
     +'<div class="mk-left">'
+    +'<div class="mk-canvas'+(mkTab==='face'?'':' nails')+'" id="mkCanvas"></div>'
+    +'</div>'
+    +'<div class="mk-right">'
+    +'<div class="mk-head">'
     +'<div class="mk-lvbar"><span class="mk-badge">💄 Lv.'+lv+' '+MK_TITLES[lv-1]+'</span>'
     +'<span class="mk-exp" id="mkExp">美妆经验 '+mkExp()+(lv<8?' / '+mkNeedFor(lv+1):' · 已满级')+'</span></div>'
     +'<div class="mk-bar"><span id="mkBarFill" style="width:'+(lv>=8?100:Math.min(100,Math.round(mkExp()/mkNeedFor(lv+1)*100)))+'%"></span></div>'
     +'<div class="mk-mission" id="mkMission"></div>'
-    +'<div class="mk-canvas'+(mkTab==='face'?'':' nails')+'" id="mkCanvas"></div>'
     +'</div>'
-    +'<div class="mk-right">'
     +'<div class="mk-tabs" id="mkTabs"><button class="on" data-t="face">💄 面部妆容</button><button data-t="nail">💅 美甲设计</button></div>'
     +'<div class="mk-cats" id="mkCats"></div>'
     +'<div class="mk-opts" id="mkOpts"></div>'
@@ -2709,7 +2788,8 @@ function arGameE(G,stage){
   }
   function fitPhoto(){
     var el=$('mkCanvas'), ph=el&&el.querySelector('.mk-photo'); if(!el||!ph) return;
-    arFitBox(el, ph, 1728, 2368);
+    /* 电脑/大屏：左边整面铺满（超出一点点上下裁边），手机竖屏：完整显示不裁 */
+    arFitBox(el, ph, 1728, 2368, 'smart');
   }
   function renderCanvas(){
     var el=$('mkCanvas');
@@ -2800,7 +2880,7 @@ function arGameE(G,stage){
     $('mkExp').textContent='美妆经验 '+mkExp()+(mkLv()<8?' / '+mkNeedFor(mkLv()+1):' · 已满级');
     $('mkBarFill').style.width=(mkLv()>=8?100:Math.min(100,Math.round(mkExp()/mkNeedFor(mkLv()+1)*100)))+'%';
     if(up){
-      var bd=$('mkCanvas').parentNode.querySelector('.mk-badge');
+      var bd=document.querySelector('.mk-badge');
       if(bd) bd.textContent='💄 Lv.'+up+' '+MK_TITLES[up-1];
       arComboTxt('🎉 美妆升级！Lv.'+up+' '+MK_TITLES[up-1]);
       speak('太棒啦！美妆等级升到'+up+'级，解锁了更多漂亮款式！');
@@ -4016,9 +4096,8 @@ function arGameB(G,stage){
   var cur={hair:0,dress:0,acc:5,scene:0}, tab='hair', mission=null;
   stage.insertAdjacentHTML('beforeend',
     '<div class="ar-dz">'
-    +'<div class="ar-dz-left"><div class="ar-dz-mission" id="dzMission"></div>'
-    +'<div class="ar-dz-doll sc-moon" id="dzDoll"></div></div>'
-    +'<div class="ar-dz-right"><div class="ar-dz-tabs" id="dzTabs"></div>'
+    +'<div class="ar-dz-left"><div class="ar-dz-doll sc-moon" id="dzDoll"></div></div>'
+    +'<div class="ar-dz-right"><div class="ar-dz-mission" id="dzMission"></div><div class="ar-dz-tabs" id="dzTabs"></div>'
     +'<div class="ar-dz-opts" id="dzOpts"></div>'
     +'<button class="btn pink" id="dzDone">✨ 完成造型</button>'
     +'<div class="ar-tip">点一下喜欢的头饰/裙子/配饰，<b>立刻穿到公主身上</b>！搭好后点「完成造型」，和任务卡一致就过关～</div></div></div>');
